@@ -44,6 +44,8 @@ Pendaftaran akun memakai [Supabase](https://supabase.com). Selama `akun.json` ko
 5. Isi `akun.json` dengan alamat proyek (`url`) dan **publishable key** (`kunci`).
 6. Daftar di MesaRAB, lalu jalankan `database/pengelola.sql` dengan email Anda supaya daftar semua akun terlihat di halaman Akun.
 
+Dengan `wajibMasuk` bernilai `true`, pengunjung harus masuk dulu sebelum memakai MesaRAB. Ubah ke `false` supaya bisa dipakai tanpa akun. Ini hanya mengatur tampilan: kode dan data AHSP di repositori publik tetap bisa dilihat siapa saja.
+
 Publishable key memang boleh terlihat umum. **Jangan pernah** menaruh secret key (`sb_secret_…`) atau `service_role` di repositori ini.
 
 Tiap pengguna hanya bisa membuka proyeknya sendiri. Pengelola melihat nama, perusahaan, email, dan tanggal daftar di aplikasi. Pemilik proyek Supabase bisa melihat semua isi database lewat dasbor Supabase.
