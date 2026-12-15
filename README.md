@@ -21,6 +21,7 @@ Unduhan Excel dan PDF memerlukan internet untuk memuat ExcelJS dan jsPDF dari js
 | `harga-dasar.json` | Harga upah, bahan, dan alat |
 | `akun.json` | Alamat dan kunci publik untuk akun pengguna |
 | `database/` | Skema database dan aturan aksesnya |
+| `email/` | Template email berbahasa Indonesia |
 | `pustaka/` | supabase-js 2.120.0 (lisensi MIT) |
 | `sumber/` | Kode sumber |
 | `susun.sh` | Menggabungkan `sumber/` menjadi `index.html` |
@@ -34,9 +35,12 @@ Pendaftaran akun memakai [Supabase](https://supabase.com). Selama `akun.json` ko
 1. Buat proyek di Supabase.
 2. Buka SQL Editor, tempel isi `database/skema.sql`, lalu Run.
 3. Di Authentication → URL Configuration, isi Site URL dan Redirect URLs dengan alamat MesaRAB, misalnya `https://mesakistudio-ops.github.io/MesaRAB/`.
-4. Atur email di Authentication. Pengirim bawaan Supabase hanya mengirim ke anggota tim proyek. Pilih salah satu:
-   - pasang SMTP sendiri, lalu ubah `lupaSandi` di `akun.json` menjadi `true`; atau
-   - matikan Confirm email. Orang bisa langsung masuk, tetapi kepemilikan email tidak diperiksa dan lupa kata sandi tidak tersedia.
+4. Di Authentication → Emails → SMTP Settings, nyalakan Enable custom SMTP. Pengirim bawaan Supabase hanya mengirim ke anggota tim proyek.
+   - **Punya domain sendiri:** daftarkan domain di layanan email seperti Brevo, lalu isi Host `smtp-relay.brevo.com`, Port `587`, Username email akun Brevo, dan Password SMTP key.
+   - **Belum punya domain:** pakai Gmail. Host `smtp.gmail.com`, Port `587`, Username alamat Gmail, dan Password berupa App Password (perlu Verifikasi 2 Langkah).
+   - Di Authentication → Rate Limits, sesuaikan batas email per jam.
+   - Di Authentication → Emails → Templates, tempel `email/konfirmasi.html` ke **Confirm signup** dan `email/lupa-sandi.html` ke **Reset password**. Judulnya misalnya "Konfirmasi email MesaRAB" dan "Buat kata sandi baru MesaRAB".
+   - Biarkan Confirm email tetap menyala.
 5. Isi `akun.json` dengan alamat proyek (`url`) dan **publishable key** (`kunci`).
 6. Daftar di MesaRAB, lalu jalankan `database/pengelola.sql` dengan email Anda supaya daftar semua akun terlihat di halaman Akun.
 

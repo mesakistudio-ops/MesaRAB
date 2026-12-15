@@ -300,8 +300,8 @@ async function mulai(d){const v=$('#view');
   await ak;S.siap=1;
   try{d=d?.P&&Object.keys(d.P).length?d:JSON.parse(localStorage.getItem(KEY)||'{}')}catch{d={}}
   for(const k in d.P||{})try{S.P[k]={...sehat(d.P[k]),id:k}}catch{}
-  if(!Object.keys(S.P).length){const c=contoh();S.P[c.id]=c}
+  bawaTamu();if(!Object.keys(S.P).length){const c=contoh();S.P[c.id]=c}
   S.W=v.clientWidth;pilih(S.P[d.cur]?d.cur:Object.keys(S.P)[0]);lalu='';arah();
-  const ro=new ResizeObserver(()=>{const w=v.clientWidth;if(Math.abs(w-S.W)>4){S.W=w;render()}});ro.observe(v);sambung()}
+  const ro=new ResizeObserver(()=>{const w=v.clientWidth;if(Math.abs(w-S.W)>4){S.W=w;render()}});ro.observe(v);sambung();periksaTautan()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S.siap?{cur:S.cur,P:S.P}:undefined);
 hot?.ready?hot.ready(mulai):mulai(hot?.data);

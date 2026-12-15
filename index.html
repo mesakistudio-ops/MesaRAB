@@ -662,6 +662,15 @@ async function siapAkun(){
     AK.sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>gantiAkun(ev,s),0));
     const r2=await Promise.race([AK.sb.auth.getSession(),new Promise(k=>setTimeout(k,4000))]),u=r2?.data?.session?.user;if(u){AK.uid=u.id;AK.email=u.email||'';KEY=kunciLokal(u.id)}
   }catch(e){console.warn('Akun tidak tersedia',e)}}
+/* tautan dari email: ?token_hash=…&type=email|recovery, berlaku juga di perangkat lain */
+const ALAMAT=new URLSearchParams(location.search);
+async function periksaTautan(){if(!AK.on)return;const t=ALAMAT.get('token_hash'),y=ALAMAT.get('type'),g=ALAMAT.get('error_code')||ALAMAT.get('error');if(!t&&!g)return;
+  history.replaceState(null,'',location.pathname+'#akun');let e=g;
+  if(t)try{({error:e}=await AK.sb.auth.verifyOtp({token_hash:t,type:y==='recovery'?'recovery':'email'}))}catch(x){e=x}
+  ke('akun');if(e){AK.salah=/fetch/i.test(e.message||'')?pesan(e):y==='recovery'?'Tautan ini sudah tidak berlaku. Minta tautan baru lewat Lupa kata sandi.':'Tautan ini sudah dipakai atau tidak berlaku lagi. Kalau email sudah dikonfirmasi, langsung masuk saja.';render()}
+  else if(y!=='recovery')toast('Email dikonfirmasi. Anda sudah masuk.')}
+/* proyek yang dibuat sebelum masuk ikut dibawa ke akun */
+function bawaTamu(){if(!AK.uid)return;let n=0;try{const d=JSON.parse(localStorage.getItem('rab.v1')||'{}');for(const k in d.P||{}){const p=d.P[k];if(p.contoh||S.P[k])continue;S.P[k]={...sehat(p),id:k};delete S.P[k].syn;n++}localStorage.removeItem('rab.v1')}catch{}if(n)toast(`${n} proyek di browser ini dipindahkan ke akun Anda`)}
 /* berpindah antara proyek tanpa akun dan proyek milik akun */
 const bacaLokal=()=>{let d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}S.P={};for(const k in d.P||{})try{S.P[k]={...sehat(d.P[k]),id:k}}catch{}return d};
 function gantiAkun(ev,s){
@@ -717,7 +726,7 @@ async function kirimAkun(form){if(AK.sibuk)return;const f=new FormData(form),m=f
     if(m==='masuk')({error:e}=await A.signInWithPassword({email:v('email'),password:String(f.get('sandi'))}));
     if(m==='daftar'){const{data,error}=await A.signUp({email:v('email'),password:String(f.get('sandi')),options:{emailRedirectTo:alamat,data:{nama:v('nama'),perusahaan:v('perusahaan')}}});e=error;
       if(!e&&!data.session){AK.mode='masuk';AK.info='Periksa email Anda, lalu buka tautan konfirmasinya sebelum masuk. Kalau email ini sudah pernah terdaftar, langsung masuk saja.'}}
-    if(m==='lupa'){({error:e}=await A.resetPasswordForEmail(v('email'),{redirectTo:alamat}));if(!e)AK.info='Kalau email ini terdaftar, tautannya sudah dikirim. Buka tautan itu di browser yang sama.'}
+    if(m==='lupa'){({error:e}=await A.resetPasswordForEmail(v('email'),{redirectTo:alamat}));if(!e)AK.info='Kalau email ini terdaftar, tautannya sudah dikirim. Periksa juga folder spam.'}
     if(m==='sandi'){({error:e}=await A.updateUser({password:String(f.get('sandi'))}));if(!e){AK.mode='masuk';AK.info='Kata sandi sudah diganti.'}}
     if(m==='profil'){const p={nama:v('nama'),perusahaan:v('perusahaan')};({error:e}=await AK.sb.from('profil').update(p).eq('id',AK.uid));if(!e){AK.profil=p;AK.info='Profil tersimpan.';const a=AK.daftar?.find(x=>x.id===AK.uid);if(a)Object.assign(a,p)}}
   }catch(x){e=x}
@@ -1028,9 +1037,9 @@ async function mulai(d){const v=$('#view');
   await ak;S.siap=1;
   try{d=d?.P&&Object.keys(d.P).length?d:JSON.parse(localStorage.getItem(KEY)||'{}')}catch{d={}}
   for(const k in d.P||{})try{S.P[k]={...sehat(d.P[k]),id:k}}catch{}
-  if(!Object.keys(S.P).length){const c=contoh();S.P[c.id]=c}
+  bawaTamu();if(!Object.keys(S.P).length){const c=contoh();S.P[c.id]=c}
   S.W=v.clientWidth;pilih(S.P[d.cur]?d.cur:Object.keys(S.P)[0]);lalu='';arah();
-  const ro=new ResizeObserver(()=>{const w=v.clientWidth;if(Math.abs(w-S.W)>4){S.W=w;render()}});ro.observe(v);sambung()}
+  const ro=new ResizeObserver(()=>{const w=v.clientWidth;if(Math.abs(w-S.W)>4){S.W=w;render()}});ro.observe(v);sambung();periksaTautan()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S.siap?{cur:S.cur,P:S.P}:undefined);
 hot?.ready?hot.ready(mulai):mulai(hot?.data);
 }</script></body></html>
