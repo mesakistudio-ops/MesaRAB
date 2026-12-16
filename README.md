@@ -42,7 +42,17 @@ Pendaftaran akun memakai [Supabase](https://supabase.com). Selama `akun.json` ko
    - Di Authentication → Emails → Templates, tempel `email/konfirmasi.html` ke **Confirm signup** dan `email/lupa-sandi.html` ke **Reset password**. Judulnya misalnya "Konfirmasi email MesaRAB" dan "Buat kata sandi baru MesaRAB".
    - Biarkan Confirm email tetap menyala.
 5. Isi `akun.json` dengan alamat proyek (`url`) dan **publishable key** (`kunci`).
-6. Daftar di MesaRAB, lalu jalankan `database/pengelola.sql` dengan email Anda supaya daftar semua akun terlihat di halaman Akun.
+6. Jalankan `database/pengelola.sql` dengan email Anda. Akun dengan email itu otomatis menjadi pengelola setelah dikonfirmasi.
+
+### Mengelola pendaftar
+
+Pengelola membuka halaman Akun di MesaRAB, bagian Kelola pendaftar:
+
+- **Cara pendaftaran:** Otomatis (langsung aktif setelah konfirmasi email), Perlu disetujui, atau Ditutup.
+- **Akun:** setujui, tolak, nonaktifkan, aktifkan lagi, atau hapus. Akun nonaktif tidak bisa membuka proyeknya. Hanya akun yang sudah nonaktif yang bisa dihapus.
+- **Pembersihan otomatis:** bila dinyalakan, setiap hari menghapus pendaftar yang tidak mengonfirmasi email selama 7 hari. Awalnya mati. Memakai `pg_cron`.
+
+Semua aturan ini diperiksa di database. Kalau `database/skema.sql` diperbarui, jalankan lagi di SQL Editor; data dan pengaturan yang ada tidak berubah.
 
 Dengan `wajibMasuk` bernilai `true`, pengunjung harus masuk dulu sebelum memakai MesaRAB. Ubah ke `false` supaya bisa dipakai tanpa akun. Ini hanya mengatur tampilan: kode dan data AHSP di repositori publik tetap bisa dilihat siapa saja.
 

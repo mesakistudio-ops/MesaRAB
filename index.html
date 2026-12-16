@@ -40,7 +40,7 @@ table{border-collapse:collapse;width:100%}th{font-size:14px;font-weight:600;colo
 .lk{background:none;border:0;padding:6px 0;text-align:start;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:4px}.lk:hover{text-decoration-color:currentColor}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:4px;background:var(--pn);white-space:nowrap}.tag.P{background:light-dark(#dcebdc,#21402a)}.tag.K{background:light-dark(#d8e8f0,#12405a)}
 .bar{height:10px;background:var(--pn);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--bx)}
-.b.ada{background:var(--bp);border-color:var(--bp);color:#fff}.aku{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.5fr) 120px;gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--ln);align-items:baseline}.aku .em{overflow-wrap:anywhere}.aku>:last-child{text-align:right}@media(max-width:640px){.aku{grid-template-columns:minmax(0,1fr) auto}.aku .em,.aku>:nth-child(2){grid-column:1}.aku>:last-child{grid-column:2;grid-row:1}}
+.b.ada{background:var(--bp);border-color:var(--bp);color:#fff}.tag.W{background:var(--soft)}.aku{display:grid;grid-template-columns:minmax(0,1fr) 190px 190px 250px;gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--ln);align-items:center}.aku .em{overflow-wrap:anywhere}.aku .tgl{font-size:14.5px}.aku .ak{justify-content:end}.aku .tag{white-space:normal}@media(max-width:940px){.aku{grid-template-columns:minmax(0,1fr) auto}.aku .tgl{grid-column:1}.aku .ak{grid-column:1/-1;justify-content:start}}
 .nt{background:var(--pn);border-radius:8px;padding:14px 18px;font-size:15px}.nt p+p{margin-top:8px}
 </style>
 <div class="top"><div class="t1"><div class="logo"><svg viewBox="275 858 530 532" role="img" aria-label="Logo MesaRAB"><g id="lg"><g transform="matrix(.5 .5 .5 -.5 0 0)"><path fill="var(--lg1)" d="M1438 -828h12v517h-12zM1408 -828h42v61h-42zM1370 -358h198v12h-198z"/><path fill="var(--lg1)" fill-rule="evenodd" d="M1548 -751h222a72 72 0 0 1 72 72v223a72 72 0 0 1 -72 72h-222a72 72 0 0 1 -72 -72v-223a72 72 0 0 1 72 -72zM1601 -720a33 33 0 0 0 -33 33v239a33 33 0 0 0 33 33h117a33 33 0 0 0 33 -33v-239a33 33 0 0 0 -33 -33z"/><path fill="var(--lg2)" d="M1462 -828h488v457h-90v-396h-398z"/></g></g></svg><span>MesaRAB</span></div><div id="t1" style="display:contents"></div><claude-comment></claude-comment><claude-share></claude-share></div><nav id="nav" aria-label="Halaman"></nav></div>
@@ -648,12 +648,15 @@ function buatPDF(PDF,p){
   return new Uint8Array(d.output('arraybuffer'))}
 /* ---------- Akun pengguna (Supabase), hanya di luar Claude ---------- */
 /* Diatur lewat akun.json. Tanpa alamat dan kunci, MesaRAB berjalan seperti biasa tanpa akun. */
-const AK={on:0,sb:null,uid:'',email:'',mode:'masuk',salah:'',info:'',sibuk:0,profil:null,kelola:0,daftar:null,tulis:0,lupa:0,wajib:0,cari:''};
+const AK={on:0,sb:null,uid:'',email:'',mode:'masuk',salah:'',info:'',sibuk:0,profil:null,kelola:0,daftar:null,tulis:0,lupa:0,wajib:0,cari:'',status:'',cara:'otomatis',atur:null,saring:'semua',kerja:0,gagal:0};
 /* wajibMasuk di akun.json: halaman lain baru terbuka setelah masuk */
-const terkunci=()=>!!(AK.on&&AK.wajib&&!AK.uid);
+const ditahan=()=>!!AK.uid&&(AK.status==='menunggu'||AK.status==='nonaktif');
+const terkunci=()=>!!AK.on&&(AK.wajib&&!AK.uid||ditahan());
 const pernah=()=>{try{return!!localStorage.getItem('rab.akun')}catch{return false}},tandai=()=>{try{localStorage.setItem('rab.akun','1')}catch{}};
 const PESAN={invalid_credentials:'Email atau kata sandi salah.',email_not_confirmed:'Email belum dikonfirmasi. Buka tautan di email Anda dulu.',user_already_exists:'Email ini sudah terdaftar. Silakan masuk.',email_exists:'Email ini sudah terdaftar. Silakan masuk.',weak_password:'Kata sandi terlalu mudah ditebak. Pakai yang lebih panjang.',same_password:'Kata sandi baru harus berbeda dari yang lama.',signup_disabled:'Pendaftaran sedang ditutup oleh pengelola.',email_provider_disabled:'Pendaftaran dengan email sedang ditutup oleh pengelola.',over_email_send_rate_limit:'Terlalu banyak email dikirim. Coba lagi nanti.',over_request_rate_limit:'Terlalu banyak percobaan. Tunggu beberapa menit.',email_address_not_authorized:'Email konfirmasi tidak bisa dikirim. Hubungi pengelola MesaRAB.',email_address_invalid:'Alamat email tidak benar.',validation_failed:'Alamat email atau kata sandi tidak benar.',user_banned:'Akun ini dinonaktifkan oleh pengelola.'};
-const pesan=e=>PESAN[e?.code]||(e?.name==='AuthRetryableFetchError'||/fetch/i.test(e?.message||'')?'Tidak bisa terhubung. Periksa koneksi internet Anda.':'Terjadi kesalahan. Coba lagi.');
+/* galat dari fungsi database */
+const PESAN_DB=[[/pendaftaran_ditutup/,'Pendaftaran sedang ditutup oleh pengelola.'],[/akun_pengelola/,'Akun pengelola tidak bisa diubah dari sini.'],[/masih_aktif/,'Nonaktifkan akunnya dulu sebelum menghapus.'],[/bukan_pengelola/,'Hanya pengelola yang bisa melakukan ini.']];
+const pesan=e=>PESAN[e?.code]||PESAN_DB.find(x=>x[0].test(e?.message||''))?.[1]||(e?.name==='AuthRetryableFetchError'||/fetch/i.test(e?.message||'')?'Tidak bisa terhubung. Periksa koneksi internet Anda.':'Terjadi kesalahan. Coba lagi.');
 const kunciLokal=u=>u?'rab.v1.'+u:'rab.v1';
 /* kunci rahasia tidak boleh sampai dipakai di halaman yang bisa dibaca semua orang */
 const kunciRahasia=k=>{if(/^sb_secret_/.test(k))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'}catch{return false}};
@@ -662,7 +665,7 @@ async function siapAkun(){
   try{const r=await fetch('akun.json',{cache:'no-cache'});if(!r.ok)return;const a=await r.json(),url=String(a.url||'').trim().replace(/\/+$/,''),k=String(a.kunci||'').trim();if(!url||!k)return;
     if(kunciRahasia(k)){console.error('akun.json berisi kunci rahasia. Ganti dengan publishable key, lalu nonaktifkan kunci rahasia itu di Supabase.');return}
     AK.lupa=a.lupaSandi===true;AK.wajib=a.wajibMasuk===true;AK.mode=pernah()?'masuk':'daftar';await muat('pustaka/supabase.js','supabase');
-    AK.sb=supabase.createClient(url,k,{auth:{flowType:'pkce'}});AK.on=1;VW.push(['akun','Akun']);V.akun=halAkun;
+    AK.sb=supabase.createClient(url,k,{auth:{flowType:'pkce'}});AK.on=1;caraDaftar();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-AK.lihat>20000){if(AK.uid)muatProfil();else caraDaftar()}});VW.push(['akun','Akun']);V.akun=halAkun;
     AK.sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>gantiAkun(ev,s),0));
     const r2=await Promise.race([AK.sb.auth.getSession(),new Promise(k=>setTimeout(k,4000))]),u=r2?.data?.session?.user;if(u){AK.uid=u.id;AK.email=u.email||'';AK.mode='masuk';KEY=kunciLokal(u.id);tandai()}
   }catch(e){console.warn('Akun tidak tersedia',e)}}
@@ -683,7 +686,7 @@ function gantiAkun(ev,s){
   const u=s?.user,id=u?.id||'',baru=id&&terkunci();if(id===AK.uid)return;if(id)tandai();
   clearTimeout(wkt);COL=null;kotor.clear();lepas();simpanLokal();
   const tamu=id&&!AK.uid?Object.values(S.P).filter(p=>!p.contoh):[];
-  Object.assign(AK,{uid:id,email:u?.email||'',profil:null,kelola:0,daftar:null,salah:'',cari:''});if(AK.mode!=='sandi')AK.mode='masuk';KEY=kunciLokal(id);const d=bacaLokal();
+  Object.assign(AK,{uid:id,email:u?.email||'',profil:null,kelola:0,daftar:null,atur:null,status:'',saring:'semua',salah:'',cari:''});if(AK.mode!=='sandi')AK.mode='masuk';KEY=kunciLokal(id);const d=bacaLokal();
   for(const p of tamu){delete p.syn;S.P[p.id]=p}
   if(!Object.keys(S.P).length){const c=contoh();S.P[c.id]=c}
   pilih(S.P[d.cur]?d.cur:Object.values(S.P).sort((a,b)=>b.upd-a.upd)[0].id);simpanLokal();
@@ -704,30 +707,60 @@ const kolAkun=uid=>{const T=()=>AK.sb.from('proyek');return{
     return()=>{mati=1;document.removeEventListener('visibilitychange',lihat);removeEventListener('online',ambil)}},
   doc:id=>({async set(v){AK.tulis++;try{const{error}=await T().upsert({pemilik:uid,id,...v},{onConflict:'pemilik,id'});if(error)throw galat(error)}finally{AK.tulis++}},
     async delete(){AK.tulis++;try{const{error}=await T().delete().eq('id',id);if(error)throw galat(error)}finally{AK.tulis++}}})}};
-async function muatProfil(){const id=AK.uid;try{const[a,b]=await Promise.all([AK.sb.from('profil').select('nama,perusahaan').eq('id',id).maybeSingle(),AK.sb.rpc('saya_pengelola')]);if(id!==AK.uid)return;
-    AK.profil=a.data||{nama:'',perusahaan:''};AK.kelola=b.data===true;
-    if(AK.kelola){const{data}=await AK.sb.from('profil').select('id,nama,perusahaan,email,dibuat').order('dibuat',{ascending:false}).limit(1000);if(id!==AK.uid)return;AK.daftar=data||[]}
-    if(hal==='akun')render()}catch(e){console.warn(e)}}
+/* cara pendaftaran yang dipilih pengelola: otomatis, persetujuan, atau tutup */
+async function caraDaftar(){AK.lihat=Date.now();try{const{data}=await AK.sb.rpc('cara_daftar');if(!data)return;AK.cara=data;if(data==='tutup'&&AK.mode==='daftar')AK.mode='masuk';if(S.siap&&!AK.uid&&hal==='akun')render()}catch{}}
+async function muatProfil(){const id=AK.uid,dulu=ditahan();AK.lihat=Date.now();try{const[a,b]=await Promise.all([AK.sb.from('profil').select('nama:Nama,perusahaan:Perusahaan,status').eq('id',id).maybeSingle(),AK.sb.rpc('saya_pengelola')]);if(id!==AK.uid)return;
+    if(a.data){AK.profil={nama:a.data.nama,perusahaan:a.data.perusahaan};AK.status=a.data.status}else AK.profil??={nama:'',perusahaan:''};AK.kelola=b.data===true;
+    if(AK.kelola)await muatKelola();if(id!==AK.uid)return;
+    if(dulu&&!ditahan()){langganan(kolAkun(id));ke('otomatis');toast('Akun Anda sudah aktif. Atur ukuran bangunan untuk mulai menghitung.')}
+    if(ditahan())$('#toast').hidden=true;
+    if(hal==='akun'||terkunci()||AK.kelola)render()}catch(e){console.warn(e)}}
+
+/* ---------- Kelola pendaftar (khusus pengelola, diperiksa lagi di database) ---------- */
+const SR={semua:['Semua akun',()=>1],menunggu:['Menunggu persetujuan',a=>a.status==='menunggu'],aktif:['Aktif',a=>a.status==='aktif'&&a.terkonfirmasi],email:['Belum konfirmasi email',a=>!a.terkonfirmasi],nonaktif:['Nonaktif',a=>a.status==='nonaktif']};
+const CR=[['otomatis','Otomatis','Orang langsung bisa memakai MesaRAB setelah mengonfirmasi email.'],['persetujuan','Perlu disetujui','Pendaftar baru menunggu sampai Anda menyetujuinya di bawah.'],['tutup','Ditutup','Tidak ada pendaftar baru. Akun yang sudah ada tetap bisa masuk.']];
+async function muatKelola(){const[a,b]=await Promise.all([AK.sb.rpc('kelola_daftar'),AK.sb.rpc('kelola_pengaturan')]);AK.gagal=a.error||b.error?1:0;if(a.error||b.error){console.warn(a.error||b.error);return}
+  AK.daftar=a.data;AK.atur=b.data[0];const n=AK.daftar.filter(SR.menunggu[1]).length;VW.find(x=>x[0]==='akun')[1]=n?`Akun (${n})`:'Akun'}
+/* jalankan satu perintah, lalu ambil ulang datanya dari database */
+async function kelola(nama,isi,kabar){if(AK.kerja)return;AK.kerja=1;render();let e;try{({error:e}=await AK.sb.rpc(nama,isi));await muatKelola()}catch(x){e=x}AK.kerja=0;render();toast(e?pesan(e):kabar)}
+const akunDari=id=>AK.daftar.find(a=>a.id===id),sebut=a=>a.nama||a.email;
+const tKelola={
+  cara:c=>{if(c!==AK.atur.pendaftaran)kelola('kelola_atur',{cara:c,hapus_basi:AK.atur.bersih},'Cara pendaftaran: '+CR.find(x=>x[0]===c)[1].toLowerCase())},
+  bersih:v=>{const f=()=>kelola('kelola_atur',{cara:AK.atur.pendaftaran,hapus_basi:v},v?'Pembersihan otomatis menyala':'Pembersihan otomatis dimatikan');
+    if(v)buka('yakin',{j:'Nyalakan pembersihan otomatis?',p:'Setiap hari, akun yang tidak mengonfirmasi email selama 7 hari dan belum pernah masuk dihapus permanen. Orangnya bisa mendaftar lagi.',b:'Nyalakan',f});else f()},
+  setuju:id=>kelola('kelola_status',{akun:id,jadi:'aktif'},sebut(akunDari(id))+' sekarang aktif'),
+  blokir:id=>{const a=akunDari(id);buka('yakin',{j:`Nonaktifkan ${sebut(a)}?`,p:'Orang ini tidak bisa membuka atau menyimpan proyeknya sampai diaktifkan lagi. Proyeknya tidak dihapus.',b:'Nonaktifkan',f:()=>kelola('kelola_status',{akun:id,jadi:'nonaktif'},sebut(a)+' dinonaktifkan')})},
+  hapus:id=>{const a=akunDari(id);buka('yakin',{j:`Hapus akun ${sebut(a)}?`,p:`Akun ${a.email} dan semua proyeknya dihapus permanen dan tidak bisa dikembalikan.`,b:'Hapus permanen',f:()=>kelola('kelola_hapus',{akun:id},'Akun dihapus')})},
+  ulang:()=>{AK.gagal=0;muatProfil();toast('Memuat daftar terbaru')}};
+const barisAkun=a=>{const t=a.pengelola?'<span class="tag K">Pengelola</span>':a.status==='menunggu'?'<span class="tag W">Menunggu</span>':a.status==='nonaktif'?'<span class="tag W">Nonaktif</span>':!a.terkonfirmasi?'<span class="tag">Belum konfirmasi email</span>':'<span class="tag P">Aktif</span>',d=AK.kerja?'disabled':'',
+    b=a.pengelola?'':a.status==='aktif'?B('kl','Nonaktifkan','blokir|'+a.id,'',d):(B('kl',a.status==='menunggu'?'Setujui':'Aktifkan','setuju|'+a.id,'p',d)+(a.status==='menunggu'?B('kl','Tolak','blokir|'+a.id,'',d):B('kl','Hapus','hapus|'+a.id,'d',d)));
+  return`<div class="aku"><div><b>${h(a.nama||'Tanpa nama')}</b>${a.perusahaan?`<span class="mut">, ${h(a.perusahaan)}</span>`:''}<div class="em">${h(a.email)}</div></div><div>${t}</div><div class="mut tgl">Daftar ${tg(a.dibuat)}<br>${a.terakhir_masuk?'Masuk '+tg(a.terakhir_masuk):'Belum pernah masuk'}</div><div class="row ak">${b}</div></div>`};
+const daftarAkun=()=>{if(AK.gagal)return`<div class="pg" style="margin-top:36px"><span>Daftar pendaftar belum bisa dimuat.</span>${B('kl','Coba lagi','ulang|')}</div>`;if(!AK.daftar||!AK.atur)return'';
+  const g=AK.atur,q=AK.cari.toLowerCase().trim(),C0=k=>AK.daftar.filter(SR[k][1]).length,L=AK.daftar.filter(a=>SR[AK.saring][1](a)&&(!q||`${a.nama} ${a.perusahaan} ${a.email}`.toLowerCase().includes(q)));
+  return`<h2 style="margin:40px 0 14px">Kelola pendaftar</h2><div class="nt" style="max-width:760px"><h3 style="margin-bottom:10px">Cara pendaftaran</h3>${seg('kc',CR.map(c=>[c[0],c[1]]),g.pendaftaran)}<p style="margin-top:8px">${CR.find(c=>c[0]===g.pendaftaran)[2]}</p>
+    <label class="ck" style="margin-top:12px"><input type="checkbox" id="ak-bersih" data-ak="bersih" ${g.bersih?'checked':''} ${g.jadwal&&!AK.kerja?'':'disabled'}> Hapus otomatis pendaftar yang tidak mengonfirmasi email dalam 7 hari</label>${g.jadwal?'':'<p class="mut">Perlu ekstensi pg_cron di Supabase.</p>'}</div>
+  <div class="fl" style="max-width:760px;margin:22px 0 8px"><label><span>Tampilkan</span><select id="ak-saring" data-ak="saring">${Object.keys(SR).map(k=>`<option value="${k}" ${k===AK.saring?'selected':''}>${SR[k][0]}, ${nf(C0(k))}</option>`).join('')}</select></label><label><span>Cari</span><input id="cariAk" data-ak="cari" type="search" placeholder="Nama, perusahaan, atau email" value="${h(AK.cari)}" autocomplete="off"></label></div>
+  ${L.slice(0,200).map(barisAkun).join('')||'<p class="nt">Tidak ada akun di sini.</p>'}${L.length>200?`<p class="mut" style="margin-top:10px">Menampilkan 200 dari ${nf(L.length)}. Ketik nama untuk mempersempit.</p>`:''}<div style="margin-top:14px">${B('kl','Muat ulang daftar','ulang|')}</div>`};
 
 /* ---------- Halaman Akun ---------- */
 const isian=(l,n,t='text',x='')=>`<label><span>${l}</span><input name="${n}" id="ak-${n}" type="${t}" data-bebas ${x}></label>`;
 const pesanT=()=>`<div role="status" aria-live="polite">${AK.salah?`<p class="wr" style="margin-top:12px">${h(AK.salah)}</p>`:''}${AK.info?`<p style="margin-top:12px">${h(AK.info)}</p>`:''}</div>`;
 const kirimT=t=>`<button class="b p" style="margin-top:16px;width:100%" ${AK.sibuk?'disabled':''}>${AK.sibuk?'Memproses…':t}</button>`;
 const tg=d=>new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
-const daftarAkun=()=>{const q=AK.cari.toLowerCase().trim(),L=(AK.daftar||[]).filter(a=>!q||`${a.nama} ${a.perusahaan} ${a.email}`.toLowerCase().includes(q));return`<h2 style="margin:36px 0 10px">Daftar akun (${nf(AK.daftar.length)})</h2><input id="cariAk" data-ak="cari" type="search" placeholder="Cari nama, perusahaan, atau email" aria-label="Cari akun" value="${h(AK.cari)}" autocomplete="off" style="max-width:360px;margin-bottom:8px">
-  ${L.slice(0,200).map(a=>`<div class="aku"><b>${h(a.nama||'Tanpa nama')}${a.id===AK.uid?' <span class="tag K">Anda</span>':''}</b><span>${h(a.perusahaan||'–')}</span><span class="em">${h(a.email)}</span><span class="mut">${tg(a.dibuat)}</span></div>`).join('')||'<p class="nt">Tidak ada akun yang cocok.</p>'}${L.length>200?`<p class="mut" style="margin-top:10px">Menampilkan 200 dari ${nf(L.length)}. Ketik nama untuk mempersempit.</p>`:''}`};
 function halAkun(){const m=AK.mode;
   if(AK.uid&&m==='sandi')return hd('Kata sandi baru',h(AK.email))+`<section style="max-width:420px;margin-inline:0"><form id="fak" data-m="sandi">${isian('Kata sandi baru','sandi','password','required minlength="8" autocomplete="new-password"')}<p class="mut" style="font-size:14.5px;margin-top:6px">Minimal 8 karakter.</p>${kirimT('Simpan kata sandi')}${pesanT()}</form><div style="margin-top:12px">${B('akm','Kembali','masuk')}</div></section>`;
+  if(ditahan()){const t=AK.status==='menunggu';return`<section class="hero gr"><div class="fm"><div class="gi"><h1>${t?'Menunggu persetujuan':'Akun dinonaktifkan'}</h1><p style="margin:12px 0 6px">${t?'Akun Anda sudah terdaftar. Pengelola MesaRAB perlu menyetujuinya sebelum Anda bisa menghitung.':'Pengelola menonaktifkan akun ini. Proyek Anda tidak dihapus. Hubungi pengelola MesaRAB kalau ini keliru.'}</p><p class="mut">${h(AK.email)}</p><div class="row" style="margin-top:20px">${B('kl','Periksa lagi','ulang|','p')}${B('keluar','Keluar')}</div></div></div>${pembuka()}</section>`}
   if(AK.uid)return hd('Akun Anda',h(AK.email),B('akm','Ganti kata sandi','sandi')+B('keluar','Keluar'))+`<section>${AK.profil?`<form id="fak" data-m="profil" style="max-width:640px"><div class="fg w">${isian('Nama','nama','text',`required maxlength="120" autocomplete="name" value="${h(AK.profil.nama)}"`)}${isian('Perusahaan','perusahaan','text',`maxlength="120" autocomplete="organization" value="${h(AK.profil.perusahaan)}"`)}</div><button class="b" style="margin-top:12px" ${AK.sibuk?'disabled':''}>Simpan profil</button>${pesanT()}</form>`:'<p class="mut">Memuat profil…</p>'}
-    <p class="nt" style="margin-top:22px">${nf(Object.values(S.P).filter(p=>!p.contoh).length)} proyek di akun ini. Proyek tersimpan otomatis dan bisa dibuka di perangkat lain dengan akun yang sama.</p>${AK.kelola&&AK.daftar?daftarAkun():''}</section>`;
-  const d=m==='daftar',l=m==='lupa',jd=d?'Daftar akun':l?'Lupa kata sandi':'Masuk',kt=l?'Tautan untuk membuat kata sandi baru dikirim ke email Anda.':AK.wajib?(d?'Buat akun dulu, lalu langsung mulai menghitung RAB.':'Masuk untuk melanjutkan RAB Anda.'):'Simpan proyek RAB di akun Anda dan buka dari perangkat mana pun.';
-  const isiF=`${l?'':`<div style="margin-bottom:18px">${seg('akm',[['masuk','Masuk'],['daftar','Daftar']],m)}</div>`}
+    <p class="nt" style="margin-top:22px">${nf(Object.values(S.P).filter(p=>!p.contoh).length)} proyek di akun ini. Proyek tersimpan otomatis dan bisa dibuka di perangkat lain dengan akun yang sama.</p>${AK.kelola?daftarAkun():''}</section>`;
+  const d=m==='daftar',l=m==='lupa',jd=d?'Daftar akun':l?'Lupa kata sandi':'Masuk',kt=l?'Tautan untuk membuat kata sandi baru dikirim ke email Anda.':AK.wajib?(d?AK.cara==='persetujuan'?'Buat akun dulu. Setelah disetujui pengelola, Anda bisa mulai menghitung RAB.':'Buat akun dulu, lalu langsung mulai menghitung RAB.':'Masuk untuk melanjutkan RAB Anda.'):'Simpan proyek RAB di akun Anda dan buka dari perangkat mana pun.';
+  const isiF=`${l?'':`<div style="margin-bottom:18px" ${AK.cara==='tutup'?'hidden':''}>${seg('akm',[['masuk','Masuk'],['daftar','Daftar']],m)}</div>`}${!l&&AK.cara==='tutup'?'<p class="nt" style="margin-bottom:16px">Pendaftaran akun baru sedang ditutup.</p>':''}
     <form id="fak" data-m="${m}"><div style="display:grid;gap:12px">${d?isian('Nama lengkap','nama','text','required maxlength="120" autocomplete="name"')+isian('Perusahaan (boleh kosong)','perusahaan','text','maxlength="120" autocomplete="organization"'):''}${isian('Email','email','email','required autocomplete="email" inputmode="email"')}${l?'':isian('Kata sandi','sandi','password',`required ${d?'minlength="8" autocomplete="new-password"':'autocomplete="current-password"'}`)}</div>${d?'<p class="mut" style="font-size:14.5px;margin-top:6px">Minimal 8 karakter.</p>':''}${kirimT(d?'Buat akun':l?'Kirim tautan':'Masuk')}${pesanT()}</form>
     ${l?`<div style="margin-top:12px">${B('akm','Kembali','masuk')}</div>`:!d&&AK.lupa?`<button type="button" class="lk" data-act="akm" data-a="lupa" style="margin-top:8px">Lupa kata sandi?</button>`:''}
-    ${d?'<p class="mut" style="font-size:14.5px;margin-top:16px">Nama, perusahaan, email, dan proyek Anda disimpan di database milik pengelola MesaRAB.</p>':''}${!AK.wajib?`<p class="mut" style="font-size:14.5px;margin-top:10px">MesaRAB tetap bisa dipakai tanpa akun. Proyeknya hanya tersimpan di browser ini.</p>`:''}`;
+    ${d?'<p class="mut" style="font-size:14.5px;margin-top:16px">Nama, perusahaan, email, dan proyek Anda disimpan di database milik pengelola MesaRAB. Pengelola juga bisa melihat kapan Anda terakhir masuk.</p>':''}${!AK.wajib?`<p class="mut" style="font-size:14.5px;margin-top:10px">MesaRAB tetap bisa dipakai tanpa akun. Proyeknya hanya tersimpan di browser ini.</p>`:''}`;
   if(!AK.wajib)return hd(jd,kt)+`<section style="max-width:420px;margin-inline:0">${isiF}</section>`;
   /* halaman pembuka: formulir dan contoh hasil hitungan */
-  const W=S.W>=980?S.W*1.15/2.15:S.W;return`<section class="hero gr"><div class="fm"><div class="gi"><h1>${jd}</h1><p class="mut" style="margin:8px 0 20px">${kt}</p>${isiF}</div></div><div class="gb"><h2>RAB bangunan, dihitung dari ukurannya</h2><p>Isi panjang, lebar, dan jumlah lantai. Volume, AHSP SE DJBK 47/2026, harga, sampai Excel dan PDF tersusun otomatis.</p>${rumah(Q0,CT.c,CT.p.divs,Math.floor(W-2*Math.max(16,S.W*.022)))}<p style="font-size:14.5px">Contoh rumah kost 2 lantai dengan harga contoh.</p></div></section>`}
+  return`<section class="hero gr"><div class="fm"><div class="gi"><h1>${jd}</h1><p class="mut" style="margin:8px 0 20px">${kt}</p>${isiF}</div></div>${pembuka()}</section>`}
+const pembuka=()=>{const W=S.W>=980?S.W*1.15/2.15:S.W;return`<div class="gb"><h2>RAB bangunan, dihitung dari ukurannya</h2><p>Isi panjang, lebar, dan jumlah lantai. Volume, AHSP SE DJBK 47/2026, harga, sampai Excel dan PDF tersusun otomatis.</p>${rumah(Q0,CT.c,CT.p.divs,Math.floor(W-2*Math.max(16,S.W*.022)))}<p style="font-size:14.5px">Contoh rumah kost 2 lantai dengan harga contoh.</p></div>`};
 /* hitungan contoh untuk halaman pembuka, dibuat sekali */
 const CT={get p(){return this._p??=proyek('Contoh',Q0)},get c(){return this._c??=calc(this.p)}};
 async function kirimAkun(form){if(AK.sibuk)return;const f=new FormData(form),m=form.dataset.m,v=k=>String(f.get(k)||'').trim(),alamat=location.origin+location.pathname;AK.salah=AK.info='';AK.sibuk=1;render();let e;const A=AK.sb.auth;
@@ -737,9 +770,9 @@ async function kirimAkun(form){if(AK.sibuk)return;const f=new FormData(form),m=f
       if(!e&&!data.session){AK.mode='masuk';AK.info='Periksa email Anda, lalu buka tautan konfirmasinya sebelum masuk. Kalau email ini sudah pernah terdaftar, langsung masuk saja.'}}
     if(m==='lupa'){({error:e}=await A.resetPasswordForEmail(v('email'),{redirectTo:alamat}));if(!e)AK.info='Kalau email ini terdaftar, tautannya sudah dikirim. Periksa juga folder spam.'}
     if(m==='sandi'){({error:e}=await A.updateUser({password:String(f.get('sandi'))}));if(!e){AK.mode='masuk';AK.info='Kata sandi sudah diganti.'}}
-    if(m==='profil'){const p={nama:v('nama'),perusahaan:v('perusahaan')};({error:e}=await AK.sb.from('profil').update(p).eq('id',AK.uid));if(!e){AK.profil=p;AK.info='Profil tersimpan.';const a=AK.daftar?.find(x=>x.id===AK.uid);if(a)Object.assign(a,p)}}
+    if(m==='profil'){const p={nama:v('nama'),perusahaan:v('perusahaan')};({error:e}=await AK.sb.from('profil').update({Nama:p.nama,Perusahaan:p.perusahaan}).eq('id',AK.uid));if(!e){AK.profil=p;AK.info='Profil tersimpan.';const a=AK.daftar?.find(x=>x.id===AK.uid);if(a)Object.assign(a,p)}}
   }catch(x){e=x}
-  AK.sibuk=0;if(e){console.warn(e);AK.salah=pesan(e)}render()}
+  AK.sibuk=0;if(e){console.warn(e);if(m==='daftar')await caraDaftar();AK.salah=m==='daftar'&&AK.cara==='tutup'?'Pendaftaran sedang ditutup oleh pengelola.':pesan(e)}render()}
 async function keluar(paksa){
   if(kotor.size&&!paksa){if(COL){clearTimeout(wkt);await kirim()}
     if(kotor.size){buka('yakin',{j:'Keluar sekarang?',p:`${kotor.size} proyek belum tersimpan ke akun. Kalau keluar sekarang, perubahan terakhirnya hilang.`,b:'Tetap keluar',f:()=>keluar(1)});return}}
@@ -971,7 +1004,7 @@ const keDaftar=(k,a)=>{S.rin='';const b=a?bidOf(a):'CK',m=b==='CK'||b==='BM';S[k
 const R0=()=>({k:'',n:'1',p:'',l:'',t:'',f:''});
 const X={
   undo:()=>mundur(S.U,S.Z),redo:()=>mundur(S.Z,S.U),tutup:()=>{S.dlg=null;render()},yakin:()=>{const f=S.dlg.f;S.dlg=null;f();render()},
-  akm:a=>{AK.mode=a;AK.salah=AK.info='';render()},keluar:()=>keluar(),
+  akm:a=>{AK.mode=a;AK.salah=AK.info='';render()},keluar:()=>keluar(),kl:a=>{const[k,v]=a.split('|');tKelola[k](v)},kc:c=>tKelola.cara(c),
   ke,pre:a=>{const{nm,...o}=PRE[a];Object.assign(S.q,o);for(const k in QP)for(const r of QP[k])delete S.q.ah[r];hitung();render(1)},
   terap:()=>{ubah(p=>{p.q=clone(S.q);p.divs=rancang(S.q);p.ubah=false});toast('RAB diperbarui','Batalkan',X.undo)},
   kebagian:a=>{const m={tanah:/tanah/,struktur:/struktur/,dinding:/dinding/,finis:/lantai/,atap:/atap/}[a],i=me().divs.findIndex(d=>m.test(d.n));if(i>=0)keGulir(i)},kediv:a=>keGulir(a),
@@ -1025,11 +1058,12 @@ async function unduh(filename,data){if(!window.claude){unduhBiasa(filename,data)
 /* ---------- Peristiwa ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){X[b.dataset.act](b.dataset.a??'')}else if(e.target===$('#dlg'))X.tutup()});
 $('#dlg').addEventListener('cancel',e=>{e.preventDefault();X.tutup()});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.ak){AK[t.dataset.ak]=t.value;render()}else if(t.dataset.c){const f=S[t.dataset.c];const x0=f.c.trim(),isi2=t.value.trim();if(!x0&&isi2)Object.assign(f,{d0:f.d,k0:f.k,r0:f.r,d:'',k:''});if(x0&&!isi2&&!f.d&&f.r===f.r0)Object.assign(f,{d:f.d0,k:f.k0});f.c=t.value;f.n=40;render()}else if(t.dataset.f){if(t.dataset.f==='cariH')S.hn=60;S[t.dataset.f]=t.value;render()}else if(t.dataset.q&&t.dataset.n){const k=t.dataset.q,v=parseFloat(t.value.replace(',','.')),B={P:[3,80],L:[3,60],h:[2.4,10],s:[2,8],kt:[0,60],km:[0,60],dur:[4,104]}[k];if(v>=B[0]&&v<=B[1]){S.q[k]=['kt','km','dur'].includes(k)?Math.round(v):v;if(k==='P'||k==='L')S.q.dur=durasi(S.q);hitung();render()}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.ak){if(t.dataset.ak==='cari'){AK.cari=t.value;render()}}else if(t.dataset.c){const f=S[t.dataset.c];const x0=f.c.trim(),isi2=t.value.trim();if(!x0&&isi2)Object.assign(f,{d0:f.d,k0:f.k,r0:f.r,d:'',k:''});if(x0&&!isi2&&!f.d&&f.r===f.r0)Object.assign(f,{d:f.d0,k:f.k0});f.c=t.value;f.n=40;render()}else if(t.dataset.f){if(t.dataset.f==='cariH')S.hn=60;S[t.dataset.f]=t.value;render()}else if(t.dataset.q&&t.dataset.n){const k=t.dataset.q,v=parseFloat(t.value.replace(',','.')),B={P:[3,80],L:[3,60],h:[2.4,10],s:[2,8],kt:[0,60],km:[0,60],dur:[4,104]}[k];if(v>=B[0]&&v<=B[1]){S.q[k]=['kt','km','dur'].includes(k)?Math.round(v):v;if(k==='P'||k==='L')S.q.dur=durasi(S.q);hitung();render()}}});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='pj'){pilih(t.value);simpanLokal();render(1);return}
   if(t.id==='buka'){const f=t.files[0];if(f)f.text().then(s=>{const p=sehat(JSON.parse(s));if(!p.divs.length&&!p.nama)throw 0;p.id=uid();p.upd=Date.now();delete p.syn;delete p.contoh;S.P[p.id]=p;pilih(p.id);simpanLokal();antre(p.id);render(1);toast('Cadangan dibuka sebagai proyek baru')}).catch(()=>toast('File ini bukan cadangan RAB yang benar'));t.value='';return}
   if(t.dataset.p){const[k,x]=t.dataset.p.split('.');if(k==='h'){S.hf=t.value;S.cariH='';S.hn=60;if(S.hf==='kosong'&&C.kosong.length)S.ht=C.kosong[0].r.t}else{const f=S[k];f[x]=t.value;f.n=40;if(x==='r')f.d=f.k='';if(x==='d')f.k=''}render(1);return}
+  if(t.dataset.ak){if(t.dataset.ak==='saring'){AK.saring=t.value;render(1)}if(t.dataset.ak==='bersih'){const v=t.checked;t.checked=!v;tKelola.bersih(v)}return}
   if(t.dataset.h){if(t.dataset.h==='sm')S.sm=t.checked;else{const[k,x]=t.dataset.h.split('.');S[k][x]=t.checked?1:0;S[k].n=40}render();return}
   if(t.dataset.q){if(!t.dataset.n){const k=t.dataset.q;if(t.value==='+'){X.gantiP(QP[k][0]);render(1);return}if(t.value==='*')return;for(const r of QP[k]||[])delete S.q.ah[r];S.q[k]=k==='n'||k==='mutu'?+t.value:t.value;if(k==='beton'&&!BT[t.value][S.q.mutu])S.q.mutu=21;if(k==='jenis')[S.q.kt,S.q.km]={rumah:[3,2],kost:[8,8],ruko:[0,S.q.n],kantor:[0,2*S.q.n],gudang:[0,1]}[t.value];if(k==='n'){S.q.dur=durasi(S.q);S.q.pondasi=S.q.n>1?'kombi':'batu'}hitung()}render(1);return}
   if(t.dataset.s){const path=t.dataset.s.split('/'),ty=t.dataset.t,raw=t.value.trim();let v=ty==='num'?parseNum(raw):ty==='koef'?ev(raw).v:ty==='int'?Math.max(1,Math.min(104,Math.round(+raw)||1)):ty==='num0'?(raw===''?undefined:Math.max(0,Math.min(100,parseNum(raw)))):raw;
