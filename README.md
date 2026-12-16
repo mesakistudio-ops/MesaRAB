@@ -44,7 +44,7 @@ Pendaftaran akun memakai [Supabase](https://supabase.com). Selama `akun.json` ko
 5. Isi `akun.json` dengan alamat proyek (`url`) dan **publishable key** (`kunci`).
 6. Jalankan `database/pengelola.sql` dengan email Anda. Akun dengan email itu otomatis menjadi pengelola setelah dikonfirmasi.
 7. Supaya pengelola dikabari lewat email saat ada pendaftar baru:
-   - Tempel `email/kabar-pengelola.html` ke templat **Magic link**, dengan judul "Pendaftar baru MesaRAB menunggu konfirmasi".
+   - Tempel `email/kabar-pengelola.html` ke templat **Magic link or OTP**, dengan judul `{{ if .Data.kabar }}Pendaftar baru MesaRAB menunggu konfirmasi{{ else }}Permintaan masuk ke MesaRAB{{ end }}`.
    - Isi `database/kabar.sql` dengan `url` dan `kunci` dari `akun.json`, lalu jalankan.
 
 `sandiMinimal` dan `sandiCampur` harus sama dengan syarat kata sandi di Supabase (Authentication → Sign In / Providers → Email).
