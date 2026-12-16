@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Render Arsitektur AI</title>
+<meta name="description" content="Ubah sketsa, model 3D, denah, atau foto lahan menjadi gambar render arsitektur fotorealistis dengan AI.">
+<style>
+:root{color-scheme:light dark;
+  --ff:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --bg:light-dark(#f7f5f2,#141210);--pn:light-dark(#fff,#1e1b18);--pn2:light-dark(#efebe6,#28241f);
+  --ink:light-dark(#1d1a16,#f1ece6);--mut:light-dark(#6a6158,#a89e93);--ln:light-dark(#ddd6cd,#3a342d);
+  --ac:light-dark(#b4532a,#e58a5c);--acb:light-dark(#b4532a,#c8643a);--er:light-dark(#b3261e,#ff9d8f);--ok:light-dark(#2f6b3a,#8fd19c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ff)}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}input,textarea{accent-color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln);padding:10px max(16px,2.4vw);display:flex;gap:12px;align-items:center}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px;white-space:nowrap}
+.logo svg{width:34px;height:34px;flex:none}
+.top .kanan{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.stat{font-size:14px;color:var(--mut);white-space:nowrap}.stat b{color:var(--ok);font-weight:600}.stat b.x{color:var(--er)}
+.top .b.k{white-space:nowrap}
+@media(max-width:560px){.logo span{font-size:16px}.stat{display:none}}
+
+.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 16px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);font-weight:600;cursor:pointer;text-align:center;text-decoration:none}
+.b:hover{border-color:var(--ink)}.b:disabled{opacity:.45;cursor:default}.b:disabled:hover{border-color:var(--ln)}
+.b.p{background:var(--acb);border-color:var(--acb);color:#fff}.b.p:hover{filter:brightness(1.08)}
+.b.k{min-height:36px;padding:0 12px;font-size:14.5px}.b.d{color:var(--er)}
+.b svg{width:18px;height:18px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+main{padding:0 max(16px,2.4vw) 60px}main>*{max-width:1440px;margin-inline:auto}
+.hd{padding:26px 0 20px}.hd h1{font-size:clamp(28px,3.6vw,40px)}.hd p{margin-top:8px;color:var(--mut);max-width:70ch}
+
+.ws{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:920px){.ws{grid-template-columns:minmax(0,1fr)}}
+
+.fm{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:6px 18px 20px}
+.lk{border-top:1px solid var(--ln);padding:16px 0 4px}.lk:first-child{border-top:0}
+.lk>h2{font-size:15px;font-weight:700;display:flex;gap:9px;align-items:center;margin-bottom:10px}
+.lk>h2 i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12.5px}
+.f{display:block;margin-bottom:12px}.f>span{display:block;font-size:14px;color:var(--mut);margin-bottom:5px}
+input:not([type=checkbox],[type=range],[type=file]),select,textarea{border:1px solid var(--ln);border-radius:7px;background:var(--bg);height:40px;padding:0 10px;width:100%}
+textarea{height:auto;padding:9px 10px;resize:vertical;line-height:1.45}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+
+.drop{display:grid;place-items:center;gap:6px;margin-bottom:12px;border:2px dashed var(--ln);border-radius:10px;min-height:150px;background:var(--bg);cursor:pointer;text-align:center;padding:18px;color:var(--mut)}
+.drop:hover,.drop.on{border-color:var(--ac);color:var(--ink)}.drop svg{width:34px;height:34px}.drop b{color:var(--ink)}
+.acuan{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
+.acuan img{width:120px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--ln);background:var(--pn2)}
+.acuan small{display:block;color:var(--mut);font-size:13.5px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:0 12px;border:1px solid var(--ln);border-radius:18px;background:var(--bg);font-weight:600;cursor:pointer;font-size:14.5px}
+.chips button:hover{border-color:var(--ink)}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg button{flex:1;min-height:38px;border:0;background:none;font-weight:600;cursor:pointer;padding:0 6px;font-size:14.5px}
+.seg button+button{border-inline-start:1px solid var(--ln)}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ket{font-size:13.5px;color:var(--mut);margin-top:5px}
+
+details.pv{margin-top:4px}details.pv summary{cursor:pointer;font-weight:600;font-size:14.5px;padding:6px 0}
+details.pv textarea{font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:170px}
+.go{margin-top:16px}.go .b.p{width:100%;min-height:50px;font-size:17px}
+.go p{font-size:13.5px;color:var(--mut);margin-top:8px}
+
+@media(min-width:921px) and (min-height:820px){.stage{position:sticky;top:76px}}
+.view{position:relative;background:var(--pn2);border:1px solid var(--ln);border-radius:12px;overflow:hidden;min-height:380px;display:grid;place-items:center}
+.view>img{display:block;width:100%;height:auto;max-height:74vh;object-fit:contain}
+.kosong{text-align:center;padding:40px 24px;max-width:520px;color:var(--mut)}.kosong h2{color:var(--ink);font-size:22px;margin:14px 0 8px}
+.kosong svg{width:100%;max-width:340px;height:auto;color:var(--ink)}
+.kosong ol{text-align:start;margin:14px auto 0;padding-inline-start:20px;max-width:380px}.kosong li+li{margin-top:4px}
+.proses{width:100%;height:100%;min-height:380px;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;padding:30px;
+  background:linear-gradient(110deg,var(--pn2) 30%,color-mix(in srgb,var(--pn2) 70%,var(--pn)) 50%,var(--pn2) 70%);background-size:250% 100%;animation:kilau 1.6s linear infinite}
+@keyframes kilau{from{background-position:100% 0}to{background-position:-150% 0}}
+.putar{width:38px;height:38px;border-radius:50%;border:4px solid var(--ln);border-top-color:var(--ac);animation:putar .9s linear infinite}@keyframes putar{to{rotate:1turn}}
+.gagal{padding:30px;text-align:center;max-width:520px}.gagal b{color:var(--er)}
+
+.bd{position:relative;width:100%;user-select:none;touch-action:pan-y}
+.bd img{display:block;width:100%;height:100%;object-fit:cover}.bd .a{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.bd .gs{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px #0005;pointer-events:none}
+.bd .gs::after{content:"⟷";position:absolute;top:50%;left:50%;translate:-50% -50%;width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:700;box-shadow:0 2px 10px #0006}
+.bd input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.bd .lb{position:absolute;top:10px;padding:3px 9px;border-radius:5px;background:#000a;color:#fff;font-size:13px;font-weight:600;pointer-events:none}
+
+.alat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.strip{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px}
+.strip button{flex:none;width:118px;aspect-ratio:4/3;border:2px solid var(--ln);border-radius:8px;overflow:hidden;padding:0;background:var(--pn2);cursor:pointer;display:grid;place-items:center;font-size:13px;color:var(--mut)}
+.strip button img{width:100%;height:100%;object-fit:cover}.strip [aria-current=true]{border-color:var(--ac)}
+.strip .putar{width:22px;height:22px;border-width:3px}
+.ubah{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:12px}
+.ubah label{grid-column:1/-1;font-weight:600;font-size:14.5px}
+.info{font-size:13.5px;color:var(--mut);margin-top:10px}
+
+.rw{margin-top:44px}.rw .kp{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:14px}.rw h2{font-size:22px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.gal button{display:block;width:100%;padding:0;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--pn);cursor:pointer;text-align:start}
+.gal button:hover{border-color:var(--ink)}.gal [aria-current=true]{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--pn2)}
+.gal span{display:block;padding:7px 10px 9px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100vw - 20px));max-height:min(90vh,820px);background:var(--pn);color:var(--ink);box-shadow:0 24px 80px #0008}
+dialog::backdrop{background:#0009}.dg{padding:22px}.dg h2{font-size:22px;margin-bottom:6px}.dg .nt{background:var(--pn2);border-radius:8px;padding:12px 14px;font-size:14px;margin:14px 0}
+.dg .nt p+p{margin-top:6px}.ck{display:flex;gap:9px;align-items:center;font-size:15px;margin:6px 0 4px}.ck input{width:18px;height:18px;margin:0}
+a{color:var(--ac)}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;z-index:30;background:var(--ink);color:var(--bg);border-radius:9px;padding:11px 18px;max-width:calc(100vw - 24px);font-weight:500;box-shadow:0 8px 30px #0005}#toast[hidden]{display:none}
+footer{border-top:1px solid var(--ln);padding:18px max(16px,2.4vw) 30px;font-size:14px;color:var(--mut)}footer p{max-width:100ch;margin-inline:auto}footer>*{max-width:1440px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="M8 30V17l12-9 12 9v13" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 30v-8h10v8" fill="none" stroke="var(--ac)" stroke-width="2.6"/><circle cx="29" cy="11" r="3" fill="var(--ac)"/></svg><span>Render Arsitektur AI</span></div>
+  <div class="kanan"><span class="stat" id="stat" role="status"></span><button class="b k" type="button" data-act="atur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Pengaturan AI</button></div>
+</div>
+
+<main>
+  <header class="hd"><h1>Render arsitektur dengan AI</h1><p>Unggah sketsa, tangkapan layar model 3D, denah, atau foto lahan. Pilih gaya, cahaya, dan sudut kamera, lalu AI membuat gambar render yang tampak seperti foto.</p></header>
+
+  <section class="ws">
+    <form class="fm" id="fm" autocomplete="off" onsubmit="return false">
+      <div class="lk">
+        <h2><i>1</i>Gambar acuan</h2>
+        <div id="acuan"></div>
+        <input type="file" id="berkas" accept="image/*" class="sr" tabindex="-1">
+        <div id="masukanW" class="f" hidden><span>Gambar ini berupa</span><div class="chips" data-k="masukan"></div></div>
+      </div>
+      <div class="lk">
+        <h2><i>2</i>Hasil yang diinginkan</h2>
+        <div class="f"><span>Jenis render</span><div class="chips" data-k="jenis"></div></div>
+        <div class="dua">
+          <label class="f"><span>Gaya arsitektur</span><select data-k="gaya"></select></label>
+          <label class="f"><span>Lingkungan</span><select data-k="ling"></select></label>
+        </div>
+        <div class="f"><span>Waktu dan cahaya</span><div class="chips" data-k="waktu"></div></div>
+        <label class="f"><span>Sudut kamera</span><select data-k="kamera"></select></label>
+        <div class="f"><span>Material utama <small>(boleh lebih dari satu)</small></span><div class="chips" data-k="mat" data-multi></div></div>
+        <div class="f" id="setiaW" hidden><span>Kesetiaan pada acuan</span><div class="seg" data-k="setia"></div><p class="ket" id="setiaK"></p></div>
+      </div>
+      <div class="lk">
+        <h2><i>3</i>Uraian tambahan</h2>
+        <label class="f"><span id="catL">Keterangan untuk AI (opsional)</span><textarea id="catatan" rows="4" placeholder="Contoh: rumah 2 lantai, atap pelana genteng abu-abu, carport 2 mobil, pagar roster putih, jendela besar di lantai atas"></textarea></label>
+      </div>
+      <div class="lk">
+        <h2><i>4</i>Format</h2>
+        <div class="f"><span>Rasio gambar</span><div class="seg" data-k="rasio"></div></div>
+        <div class="f"><span>Jumlah variasi</span><div class="seg" data-k="n"></div></div>
+        <details class="pv" id="pv"><summary>Prompt yang dikirim ke AI</summary>
+          <textarea id="prompt" rows="9" spellcheck="false" aria-label="Prompt untuk AI"></textarea>
+          <div class="row" style="justify-content:space-between;margin-top:6px"><span class="ket" id="pK">Disusun otomatis dari pilihan di atas. Boleh diubah.</span><button class="b k" type="button" data-act="promptAuto" id="pReset" hidden>Kembalikan otomatis</button></div>
+        </details>
+      </div>
+      <div class="go"><button class="b p" type="button" data-act="buat" id="tBuat">Buat render</button><p id="biaya"></p></div>
+    </form>
+
+    <div class="stage" id="stage" aria-live="polite"></div>
+  </section>
+
+  <section class="rw" id="riwayat"></section>
+</main>
+
+<footer><p>Gambar dibuat oleh layanan AI pilihan Anda (Google Gemini atau OpenAI) memakai kunci API Anda sendiri, dan biayanya ditagihkan oleh layanan tersebut. Kunci API dan riwayat render hanya disimpan di browser ini. Hasil render adalah ilustrasi, bukan gambar kerja: periksa kembali ukuran, struktur, dan detailnya.</p></footer>
+
+<dialog id="dlg" aria-labelledby="dlgJ"></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Pilihan ---------- */
+// [label, teks untuk prompt]
+const O={
+  masukan:{sketsa:['Sketsa','The attached image is a hand-drawn architectural sketch. Turn it into a finished, photorealistic render of the same design.'],
+    model:['Model 3D polos','The attached image is a screenshot of a basic, untextured 3D model (for example from SketchUp). Turn it into a finished, photorealistic render with real materials, lighting and context.'],
+    foto:['Foto bangunan','The attached image is a photo of an existing building or room. Redesign and re-render it as described below.'],
+    denah:['Denah 2D','The attached image is a 2D architectural floor plan. Turn it into a 3D visualization that follows the layout, wall positions, doors, windows and room proportions of the plan exactly.'],
+    lahan:['Foto lahan','The attached image is a photo of a site. Design a new building that suits this site and place it realistically into the photo, matching its perspective, terrain and lighting.']},
+  jenis:{eksterior:['Eksterior','exterior view of the building'],interior:['Interior','interior view of the room, furnished and styled'],
+    denah3d:['Denah 3D','top-down 3D floor plan cutaway: walls cut at about one third of their height, furnished rooms, realistic floor materials, soft ambient occlusion, viewed from above at a slight angle'],
+    aerial:['Aerial','aerial drone view of the building and its site'],lanskap:['Taman','landscape and garden design view']},
+  gaya:{tropis:['Tropis modern','modern tropical architecture: wide roof overhangs, deep shading, cross ventilation, timber screens, lush tropical planting'],
+    minimalis:['Minimalis modern','modern minimalist architecture: clean lines, simple volumes, flat or low-pitched roofs, white render, large glazing'],
+    kontemporer:['Kontemporer','contemporary architecture: bold geometry, mixed materials, cantilevers, large openings'],
+    industrial:['Industrial','industrial style: exposed concrete, steel frames, exposed brick, black metal windows'],
+    skandinavia:['Skandinavia','Scandinavian style: light timber, white walls, simple pitched forms, bright and cosy'],
+    japandi:['Japandi','Japandi style: Japanese and Scandinavian blend, natural wood, muted earthy palette, calm minimal forms'],
+    klasik:['Klasik Eropa','classic European style: symmetrical facade, columns, cornices and moulding details'],
+    kolonial:['Kolonial (Indis)','Dutch colonial Indies style: tall hipped roofs, white walls, tall windows with timber shutters, deep verandas'],
+    bali:['Bali','Balinese style: steep clay-tile or thatched roofs, carved timber, natural stone, frangipani gardens'],
+    joglo:['Joglo (Jawa)','Javanese Joglo style: tall stepped pyramidal roof, teak timber structure, open pendopo, terracotta tiles'],
+    mediterania:['Mediterania','Mediterranean style: terracotta roof tiles, arches, stucco walls, wrought-iron details'],
+    brutalis:['Brutalis','brutalist architecture: massive raw concrete volumes, strong repetitive geometry'],
+    ikut:['Ikuti acuan','']},
+  ling:{tropis:['Taman tropis','a lush tropical garden with palms, frangipani and ground cover'],perumahan:['Perumahan','a quiet Indonesian residential street with neighbouring houses'],
+    kota:['Perkotaan','a city street with neighbouring buildings and pedestrians for scale'],gunung:['Pegunungan','green hills and mountains in the background, cool misty air'],
+    pantai:['Tepi pantai','a beachfront setting with the sea visible'],sawah:['Pedesaan','countryside with rice fields and coconut trees'],
+    ikut:['Ikuti acuan','keep the surroundings shown in the reference image']},
+  waktu:{pagi:['Pagi','soft morning sunlight, clear sky'],siang:['Siang','bright midday sun, clear blue sky, crisp shadows'],
+    golden:['Golden hour','warm golden-hour sunlight with long soft shadows'],senja:['Senja','blue-hour dusk, warm interior lights glowing through the windows, exterior lighting on'],
+    malam:['Malam','night scene with warm architectural lighting, illuminated interior and garden lights'],mendung:['Mendung','overcast sky, soft diffuse light'],
+    hujan:['Setelah hujan','just after rain, wet reflective ground, dramatic clouds']},
+  kamera:{ikut:['Sama seperti acuan','keep exactly the same camera position and angle as the reference image'],
+    mata:['Setinggi mata','eye-level perspective from about 1.6 m, two-point perspective, vertical lines kept straight'],
+    lebar:['Sudut lebar','wide-angle view showing the whole building and its context, vertical lines kept straight'],
+    tinggi:['Dari atas (drone rendah)','elevated view from about 15 m, looking down at roughly 30 degrees'],
+    detail:['Detail dekat','close-up detail shot of the entrance and materials, shallow depth of field']},
+  mat:{beton:['Beton ekspos','exposed concrete'],kayu:['Kayu','natural timber'],batu:['Batu alam','natural stone cladding'],bata:['Bata ekspos','exposed red brick'],
+    plester:['Plester putih','white plastered walls'],kaca:['Kaca lebar','large glass panels'],roster:['Roster','decorative breeze-block (roster) walls'],
+    metal:['Metal hitam','black metal accents'],genteng:['Genteng tanah liat','clay roof tiles']},
+  setia:{ketat:['Ketat','Preserve the exact geometry, proportions, massing, roof shape, door and window positions and camera angle of the reference. Do not add or remove architectural elements.','Bentuk, bukaan, dan sudut kamera dipertahankan persis.'],
+    seimbang:['Seimbang','Keep the overall massing, proportions and camera angle of the reference, but refine details, materials and landscaping.','Massa dan proporsi tetap, detail dan material boleh disempurnakan.'],
+    bebas:['Bebas','Use the reference only as loose inspiration; you may reinterpret the design freely.','Acuan hanya sebagai inspirasi, AI boleh berkreasi.']},
+  rasio:{auto:['Acuan'],'16:9':['16:9'],'4:3':['4:3'],'1:1':['1:1'],'3:4':['3:4'],'9:16':['9:16']},
+  n:{1:['1'],2:['2'],3:['3'],4:['4']}
+};
+const AWAL={masukan:'sketsa',jenis:'eksterior',gaya:'tropis',ling:'tropis',waktu:'siang',kamera:'ikut',mat:[],setia:'seimbang',rasio:'auto',n:'2'};
+
+/* ---------- Layanan AI ---------- */
+const PROV={
+  gemini:{nama:'Google Gemini',model:'gemini-2.5-flash-image',models:['gemini-2.5-flash-image','gemini-3-pro-image-preview'],url:'https://aistudio.google.com/apikey',ph:'AIza…',
+    rasio:['1:1','2:3','3:2','3:4','4:3','4:5','5:4','9:16','16:9','21:9'],
+    async buat({kunci,model,prompt,gambar,rasio,sinyal}){
+      const parts=[];if(gambar)parts.push({inline_data:{mime_type:gambar.mime,data:await b64(gambar.blob)}});parts.push({text:prompt});
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',signal:sinyal,
+        headers:{'Content-Type':'application/json','x-goog-api-key':kunci},
+        body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseModalities:['IMAGE','TEXT'],imageConfig:{aspectRatio:rasio}}})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok)throw galat(r.status,j?.error?.message);
+      const c=j.candidates?.[0],ps=c?.content?.parts||[],img=ps.find(p=>p.inlineData||p.inline_data);
+      if(img){const d=img.inlineData||img.inline_data;return dariB64(d.data,d.mimeType||d.mime_type||'image/png')}
+      const teks=ps.map(p=>p.text).filter(Boolean).join(' ').trim();
+      if(j.promptFeedback?.blockReason||/SAFETY|PROHIBITED|BLOCK/.test(c?.finishReason||''))throw new Error('Permintaan ditolak oleh filter keamanan layanan AI. Ubah gambar atau keterangan, lalu coba lagi.');
+      throw new Error('AI tidak mengirim gambar'+(teks?`: “${teks.slice(0,220)}”`:'. Coba lagi atau ubah keterangan.'));
+    }},
+  openai:{nama:'OpenAI',model:'gpt-image-1',models:['gpt-image-1','gpt-image-1-mini'],url:'https://platform.openai.com/api-keys',ph:'sk-…',
+    async buat({kunci,model,prompt,gambar,rasio,sinyal}){
+      const [a,b]=rasio.split(':').map(Number),size=a>b?'1536x1024':a<b?'1024x1536':'1024x1024';let r;
+      if(gambar){const fd=new FormData();fd.append('model',model);fd.append('prompt',prompt);fd.append('size',size);fd.append('n','1');
+        fd.append('image',gambar.blob,'acuan.'+(gambar.mime.split('/')[1]||'png'));
+        r=await fetch('https://api.openai.com/v1/images/edits',{method:'POST',signal:sinyal,headers:{Authorization:'Bearer '+kunci},body:fd})}
+      else r=await fetch('https://api.openai.com/v1/images/generations',{method:'POST',signal:sinyal,headers:{Authorization:'Bearer '+kunci,'Content-Type':'application/json'},body:JSON.stringify({model,prompt,size,n:1})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok)throw galat(r.status,j?.error?.message);
+      const d=j.data?.[0];if(d?.b64_json)return dariB64(d.b64_json,'image/png');
+      if(d?.url){const g=await fetch(d.url);return g.blob()}
+      throw new Error('AI tidak mengirim gambar. Coba lagi.');
+    }}
+};
+function galat(st,m){m=String(m||'');
+  if(st===400&&/api key|API_KEY|invalid.*key/i.test(m)||st===401)return new Error('Kunci API tidak valid. Periksa lagi di Pengaturan AI.');
+  if(st===403)return new Error('Kunci API tidak punya akses ke model ini'+(m?` (${m.slice(0,160)})`:'')+'. Periksa model dan izin akun Anda.');
+  if(st===404)return new Error('Model tidak ditemukan. Periksa nama model di Pengaturan AI.');
+  if(st===429)return new Error('Kuota atau batas permintaan tercapai. Tunggu sebentar, atau periksa saldo dan tagihan akun AI Anda.');
+  if(st>=500)return new Error('Layanan AI sedang bermasalah. Coba lagi beberapa saat lagi.');
+  return new Error(m?`Ditolak layanan AI: ${m.slice(0,240)}`:`Permintaan gagal (kode ${st}).`)}
+
+/* ---------- Utilitas gambar ---------- */
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=()=>no(r.error);r.readAsDataURL(blob)});
+const dariB64=(d,m)=>{const s=atob(d),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:m})};
+async function ukuran(blob){const b=await createImageBitmap(blob);const r={w:b.width,h:b.height};b.close?.();return r}
+async function siapkan(blob,maks=1536){let bmp;try{bmp=await createImageBitmap(blob)}catch{throw new Error('Format gambar tidak dikenali. Pakai JPG, PNG, atau WebP.')}
+  const s=Math.min(1,maks/Math.max(bmp.width,bmp.height)),w=Math.round(bmp.width*s),hh=Math.round(bmp.height*s);
+  const c=document.createElement('canvas');c.width=w;c.height=hh;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,hh);g.drawImage(bmp,0,0,w,hh);bmp.close?.();
+  const out=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));return{blob:out,mime:'image/jpeg',w,h:hh}}
+const terdekat=(w,h,daftar)=>{const t=w/h;let best=daftar[0],d=1e9;for(const r of daftar){const[a,b]=r.split(':').map(Number),x=Math.abs(Math.log(a/b/t));if(x<d){d=x;best=r}}return best};
+const url=new WeakMap(),U=b=>{if(!b)return'';let u=url.get(b);if(!u){u=URL.createObjectURL(b);url.set(b,u)}return u};
+
+/* ---------- Penyimpanan ---------- */
+const KS='renderai.v1',KK=p=>'renderai.kunci.'+p;
+const muatJ=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch{return{...d}}};
+const C=muatJ(KS,{prov:'gemini',model:{},ingat:true,o:AWAL});
+const simpanC=()=>{try{localStorage.setItem(KS,JSON.stringify(C))}catch{}};
+const kunci=p=>{try{return sessionStorage.getItem(KK(p))||localStorage.getItem(KK(p))||''}catch{return''}};
+const setKunci=(p,v,ingat)=>{try{localStorage.removeItem(KK(p));sessionStorage.removeItem(KK(p));if(v)(ingat?localStorage:sessionStorage).setItem(KK(p),v)}catch{}};
+const modelDi=p=>C.model[p]||PROV[p].model;
+
+const DB={db:null,
+  buka(){return this.db??=new Promise((ok,no)=>{const r=indexedDB.open('renderai',1);r.onupgradeneeded=()=>r.result.createObjectStore('hasil',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})},
+  async op(mode,f){const d=await this.buka();return new Promise((ok,no)=>{const t=d.transaction('hasil',mode),s=t.objectStore('hasil'),q=f(s);t.oncomplete=()=>ok(q?.result);t.onerror=()=>no(t.error)})},
+  semua(){return this.op('readonly',s=>s.getAll())},taruh(e){return this.op('readwrite',s=>s.put(e))},hapus(id){return this.op('readwrite',s=>s.delete(id))},kosongkan(){return this.op('readwrite',s=>s.clear())}};
+
+/* ---------- Keadaan ---------- */
+const S={o:{...AWAL,...C.o,mat:[...(C.o?.mat||[])]},img:null,catatan:'',manual:null,batch:null,lihat:null,mode:'hasil',sibuk:false,ac:null,riwayat:[],adaDB:true,ubahTeks:''};
+for(const k in AWAL)if(k!=='mat'&&!O[k][S.o[k]])S.o[k]=AWAL[k];S.o.mat=S.o.mat.filter(m=>O.mat[m]);
+
+const PENGGANTI={kamera:'mata',gaya:'tropis',ling:'tropis',rasio:'16:9'};
+const efektif=()=>{const o={...S.o};if(!S.img)for(const k in PENGGANTI)if(o[k]==='ikut'||o[k]==='auto')o[k]=PENGGANTI[k];return o};
+function susunPrompt(){const o=efektif(),g=!!S.img,L=[];
+  if(g)L.push(O.masukan[o.masukan][1]);else L.push('Create a photorealistic architectural visualization of a new building design.');
+  L.push(`View: ${O.jenis[o.jenis][1]}.`);
+  if(g)L.push(O.setia[o.setia][1]);
+  if(O.gaya[o.gaya][1])L.push(`Architectural style: ${O.gaya[o.gaya][1]}.`);
+  if(o.mat.length)L.push(`Main materials: ${o.mat.map(m=>O.mat[m][1]).join(', ')}.`);
+  L.push(`Lighting and time of day: ${O.waktu[o.waktu][1]}.`);
+  if(o.jenis!=='denah3d'&&o.jenis!=='aerial')L.push(`Camera: ${O.kamera[o.kamera][1]}.`);
+  if(o.jenis!=='interior'&&o.jenis!=='denah3d')L.push(`Surroundings: ${O.ling[o.ling][1]}.`);
+  const c=S.catatan.trim();if(c)L.push(`Client brief (may be written in Indonesian; follow it closely): ${c}`);
+  L.push('Output: one high-end architectural photograph with realistic materials and textures, physically accurate lighting, shadows and reflections, correct perspective and sharp detail. No text, labels, watermarks, borders or split panels.');
+  return L.join('\n')}
+const labelRender=()=>{const o=efektif();return[O.jenis[o.jenis][0],O.gaya[o.gaya][1]?O.gaya[o.gaya][0]:'',O.waktu[o.waktu][0]].filter(Boolean).join(' · ')};
+
+/* ---------- Tampilan formulir ---------- */
+function bangunForm(){
+  for(const el of $$('#fm [data-k]')){const k=el.dataset.k,E=Object.entries(O[k]);
+    el.innerHTML=el.nodeName==='SELECT'?E.map(([v,[l]])=>`<option value="${v}">${h(l)}</option>`).join(''):E.map(([v,[l]])=>`<button type="button" data-v="${v}" aria-pressed="false">${h(l)}</button>`).join('')}
+  sinkron()}
+function sinkron(){const o=efektif(),g=!!S.img;
+  for(const el of $$('#fm [data-k]')){const k=el.dataset.k;
+    if(el.nodeName==='SELECT'){for(const op of el.options)op.hidden=op.value==='ikut'&&!g;el.value=o[k]}
+    else for(const b of el.children){const v=b.dataset.v;b.setAttribute('aria-pressed',String(k==='mat'?o.mat.includes(v):String(o[k])===v));if(k==='rasio'&&v==='auto')b.hidden=!g}}
+  $('#masukanW').hidden=!g;$('#setiaW').hidden=!g;$('#setiaK').textContent=O.setia[o.setia][2];
+  $('#catL').textContent=g?'Keterangan untuk AI (opsional)':'Uraian bangunan (wajib bila tanpa gambar acuan)';
+  const pr=$('#prompt');if(S.manual==null){if(pr.value!==susunPrompt())pr.value=susunPrompt()}$('#pReset').hidden=S.manual==null;
+  $('#pK').textContent=S.manual==null?'Disusun otomatis dari pilihan di atas. Boleh diubah.':'Prompt diubah manual. Pilihan di atas tidak lagi dipakai.';
+  const n=+o.n,p=PROV[C.prov];$('#biaya').textContent=`${n} gambar lewat ${p.nama} (${modelDi(C.prov)}). Tiap gambar ditagih oleh layanan tersebut.`;
+  $('#tBuat').textContent=S.sibuk?'Sedang membuat…':`Buat ${n>1?n+' variasi ':''}render`;$('#tBuat').disabled=S.sibuk;
+  gambarAcuan();statusAtas()}
+function gambarAcuan(){const a=$('#acuan'),g=S.img;
+  const isi=g?`<div class="acuan"><img src="${U(g.blob)}" alt="Gambar acuan"><div><b>Gambar acuan siap</b><small>${g.w} × ${g.h} piksel</small><div class="row" style="margin-top:8px"><button class="b k" type="button" data-act="pilihBerkas">Ganti</button><button class="b k d" type="button" data-act="hapusAcuan">Hapus</button></div></div></div>`
+    :`<div class="drop" role="button" tabindex="0" data-act="pilihBerkas" id="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><div><b>Pilih, seret, atau tempel gambar</b><br><small>Sketsa, model 3D, denah, atau foto. Boleh dikosongkan: render dibuat dari uraian saja.</small></div></div>`;
+  if(a.dataset.g!==String(!!g)+(g?U(g.blob):'')){a.innerHTML=isi;a.dataset.g=String(!!g)+(g?U(g.blob):'')}}
+function statusAtas(){const k=kunci(C.prov);$('#stat').innerHTML=k?`${h(PROV[C.prov].nama)} · <b>siap</b>`:'<b class="x">Kunci API belum diisi</b>'}
+
+/* ---------- Tampilan hasil ---------- */
+const ik={unduh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>'};
+function gambarStage(){const st=$('#stage'),b=S.batch,e=S.lihat;let html='';
+  if(!e&&!b)html=`<div class="view"><div class="kosong"><svg viewBox="0 0 340 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" opacity=".55"><path d="M20 130V70l55-40 55 40v60z"/><path d="M50 130V95h25v35"/></g><path d="M150 80h40m-10-10 10 10-10 10" stroke="var(--ac)" stroke-width="3" fill="none"/><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M210 130V70l55-40 55 40v60z" fill="var(--pn)"/><path d="M240 130V95h25v35" fill="var(--ac)" stroke="none"/><rect x="280" y="88" width="22" height="18"/></g><circle cx="305" cy="35" r="10" fill="var(--ac)" opacity=".8"/></svg><h2>Hasil render muncul di sini</h2><ol><li>Unggah gambar acuan, atau tulis uraian bangunan.</li><li>Pilih jenis render, gaya, cahaya, dan kamera.</li><li>Tekan <b>Buat render</b>.</li></ol>${kunci(C.prov)?'':`<p style="margin-top:14px">Isi dulu kunci API di <button class="b k" type="button" data-act="atur">Pengaturan AI</button></p>`}</div></div>`;
+  else{
+    let v;const cur=S.slotLihat;
+    if(cur&&cur.st==='proses')v=`<div class="proses"><div class="putar"></div><div><b>Membuat render…</b><br><span class="mut">Biasanya 10–60 detik per gambar.</span></div><button class="b k" type="button" data-act="batal">Batalkan</button></div>`;
+    else if(cur&&cur.st==='gagal')v=`<div class="gagal"><p><b>Render gagal.</b></p><p style="margin-top:6px">${h(cur.err)}</p><div class="row" style="justify-content:center;margin-top:14px"><button class="b k" type="button" data-act="buat">Coba lagi</button>${/Kunci|model/i.test(cur.err)?'<button class="b k" type="button" data-act="atur">Pengaturan AI</button>':''}</div></div>`;
+    else if(e){const ada=!!e.src,m=ada?S.mode:'hasil',r=`aspect-ratio:${e.w}/${e.h}`;
+      v=m==='banding'?`<div class="bd" style="${r};--x:${S.x??50}%"><img src="${U(e.out)}" alt="Hasil render"><div class="a"><img src="${U(e.src)}" alt="Gambar acuan"></div><div class="gs"></div><span class="lb" style="left:10px">Acuan</span><span class="lb" style="right:10px">Hasil</span><input type="range" min="0" max="100" step=".5" value="${S.x??50}" aria-label="Geser untuk membandingkan acuan dan hasil" data-act="geser"></div>`
+        :`<img src="${U(m==='acuan'?e.src:e.out)}" alt="${m==='acuan'?'Gambar acuan':'Hasil render: '+h(e.ket)}">`}
+    html=`<div class="view">${v||''}</div>`;
+    if(b&&b.length>1)html+=`<div class="strip" role="list" aria-label="Variasi">${b.map((x,i)=>`<button type="button" role="listitem" data-act="slot" data-i="${i}" aria-current="${x===S.slotLihat}" aria-label="Variasi ${i+1}">${x.st==='ok'?`<img src="${U(x.e.out)}" alt="">`:x.st==='proses'?'<div class="putar"></div>':'Gagal'}</button>`).join('')}</div>`;
+    if(e&&(!cur||cur.st==='ok')){const ada=!!e.src;
+      html+=`<div class="alat">${ada?`<div class="seg" style="min-width:280px">${[['hasil','Hasil'],['banding','Bandingkan'],['acuan','Acuan']].map(([k,l])=>`<button type="button" data-act="mode" data-v="${k}" aria-pressed="${S.mode===k}">${l}</button>`).join('')}</div>`:'<span></span>'}
+        <div class="row"><button class="b k" type="button" data-act="unduh">${ik.unduh}Unduh</button><button class="b k" type="button" data-act="jadikan">Jadikan acuan</button><button class="b k d" type="button" data-act="hapus">Hapus</button></div></div>
+        <div class="ubah"><label for="ubahT">Perbaiki gambar ini</label><input id="ubahT" placeholder="Contoh: ganti atap jadi warna hitam, tambah pohon kamboja di depan" value="${h(S.ubahTeks)}"><button class="b p k" type="button" data-act="ubah" ${S.sibuk?'disabled':''}>Terapkan</button></div>
+        <p class="info">${h(e.ket)} · ${h(PROV[e.prov]?.nama||e.prov)} ${h(e.model)} · ${new Date(e.t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</p>`}}
+  st.innerHTML=html}
+function gambarRiwayat(){const r=$('#riwayat'),L=S.riwayat;
+  r.innerHTML=`<div class="kp"><div><h2>Riwayat render</h2><p class="mut" style="margin-top:4px">${S.adaDB?(L.length?`${L.length} gambar tersimpan di browser ini.`:'Belum ada. Hasil render tersimpan otomatis di sini.'):'Browser ini tidak mengizinkan penyimpanan, riwayat hilang saat halaman ditutup.'}</p></div>${L.length?'<button class="b k d" type="button" data-act="hapusSemua">Hapus semua riwayat</button>':''}</div>
+  ${L.length?`<div class="gal">${L.map(e=>`<button type="button" data-act="lihat" data-id="${e.id}" aria-current="${S.lihat?.id===e.id}"><img src="${U(e.out)}" alt="" loading="lazy"><span>${h(e.ket)}</span></button>`).join('')}</div>`:''}`}
+
+/* ---------- Membuat render ---------- */
+function toast(t,ms=4200){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,ms)}
+async function jalankan({prompt,gambar,rasio,n,ket}){
+  const p=C.prov,k=kunci(p);if(!k){aturBuka();toast('Isi kunci API terlebih dahulu.');return}
+  S.sibuk=true;S.ac=new AbortController();const sinyal=S.ac.signal,model=modelDi(p);
+  S.batch=Array.from({length:n},()=>({st:'proses'}));S.slotLihat=S.batch[0];S.lihat=null;S.mode='hasil';sinkron();gambarStage();
+  if(innerWidth<=920)$('#stage').scrollIntoView({behavior:'smooth',block:'start'});
+  await Promise.all(S.batch.map(async(slot,i)=>{
+    try{if(i)await new Promise(r=>setTimeout(r,i*350));
+      const out=await PROV[p].buat({kunci:k,model,prompt,gambar,rasio,sinyal}),{w,h:hh}=await ukuran(out);
+      const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:Date.now(),prompt,ket,prov:p,model,out,src:gambar?.blob||null,w,h:hh};
+      try{await DB.taruh(e)}catch{S.adaDB=false}
+      S.riwayat.unshift(e);Object.assign(slot,{st:'ok',e});
+      if(S.slotLihat.st!=='ok')S.slotLihat=slot;
+    }catch(err){Object.assign(slot,{st:'gagal',err:err?.name==='AbortError'?'Dibatalkan.':err instanceof TypeError?'Tidak bisa menghubungi layanan AI. Periksa koneksi internet, lalu coba lagi.':err?.message||String(err)});console.error(err)}
+    if(S.slotLihat.st==='ok')S.lihat=S.slotLihat.e;gambarStage();gambarRiwayat()}));
+  S.sibuk=false;S.ac=null;
+  if(S.slotLihat.st!=='ok'){const ok=S.batch.find(x=>x.st==='ok');if(ok){S.slotLihat=ok;S.lihat=ok.e}}
+  const ok=S.batch.filter(x=>x.st==='ok').length;if(ok&&n>1)toast(ok===n?`${n} variasi selesai.`:`${ok} dari ${n} variasi berhasil.`);
+  sinkron();gambarStage();gambarRiwayat()}
+async function buat(){if(S.sibuk)return;const g=S.img;
+  if(!g&&!S.catatan.trim()&&S.manual==null){toast('Unggah gambar acuan atau tulis uraian bangunan dulu.');$('#catatan').focus();return}
+  const r=S.o.rasio==='auto'&&g?(C.prov==='gemini'?terdekat(g.w,g.h,PROV.gemini.rasio):`${g.w}:${g.h}`):S.o.rasio==='auto'?'16:9':S.o.rasio;
+  await jalankan({prompt:S.manual??susunPrompt(),gambar:g,rasio:r,n:+S.o.n,ket:labelRender()})}
+async function ubah(){const e=S.lihat,t=(S.ubahTeks||'').trim();if(!e||S.sibuk)return;if(!t){toast('Tulis dulu perubahan yang diinginkan.');$('#ubahT')?.focus();return}
+  const gambar=await siapkan(e.out,2048).catch(()=>({blob:e.out,mime:e.out.type||'image/png',w:e.w,h:e.h}));
+  const prompt=`Edit this architectural render: ${t}\nKeep everything else exactly the same: composition, camera angle, building geometry, lighting and image style. The instruction may be written in Indonesian. No text or watermarks.`;
+  S.ubahTeks='';await jalankan({prompt,gambar,rasio:C.prov==='gemini'?terdekat(e.w,e.h,PROV.gemini.rasio):`${e.w}:${e.h}`,n:1,ket:`Perbaikan: ${t.slice(0,60)}`})}
+async function pakaiBerkas(f){if(!f)return;if(!f.type.startsWith('image/')&&!/\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name||'')){toast('Berkas ini bukan gambar.');return}
+  try{S.img=await siapkan(f);if(S.o.kamera!=='ikut'&&!S.kameraDiubah)S.o.kamera='ikut';sinkron();toast('Gambar acuan siap.',2500)}catch(e){toast(e.message)}}
+
+/* ---------- Pengaturan ---------- */
+function aturBuka(){const d=$('#dlg');S.dp=C.prov;aturIsi();if(!d.open)d.showModal()}
+function aturIsi(){const p=S.dp,P=PROV[p],k=kunci(p);
+  $('#dlg').innerHTML=`<div class="dg"><h2 id="dlgJ">Pengaturan AI</h2><p class="mut">Pilih layanan pembuat gambar dan isi kunci API Anda.</p>
+  <div class="f" style="margin-top:16px"><span>Layanan</span><div class="seg">${Object.entries(PROV).map(([x,q])=>`<button type="button" data-act="dprov" data-v="${x}" aria-pressed="${x===p}">${q.nama}</button>`).join('')}</div></div>
+  <label class="f"><span>Kunci API ${P.nama}</span><input id="aK" type="password" placeholder="${P.ph}" value="${h(k)}" spellcheck="false" autocomplete="off"></label>
+  <p class="ket" style="margin:-6px 0 12px">Belum punya? Buat di <a href="${P.url}" target="_blank" rel="noopener">${P.url.replace('https://','')}</a>.</p>
+  <label class="f"><span>Model</span><input id="aM" list="aML" value="${h(modelDi(p))}" spellcheck="false"><datalist id="aML">${P.models.map(m=>`<option value="${m}">`).join('')}</datalist></label>
+  <label class="ck"><input type="checkbox" id="aI" ${C.ingat?'checked':''}>Ingat kunci di browser ini</label>
+  <div class="nt"><p>Kunci hanya disimpan di browser ini dan hanya dikirim ke ${P.nama}. Jangan isi kunci di komputer bersama.</p><p>${p==='gemini'?'Model gambar Gemini memerlukan akun Google AI Studio dengan penagihan aktif.':'Model gambar OpenAI mungkin memerlukan verifikasi organisasi di platform.openai.com.'}</p></div>
+  <div class="row" style="justify-content:space-between"><button class="b d" type="button" data-act="dHapus" ${k?'':'disabled'}>Hapus kunci</button><div class="row"><button class="b" type="button" data-act="dTutup">Batal</button><button class="b p" type="button" data-act="dSimpan">Simpan</button></div></div></div>`}
+
+/* ---------- Aksi ---------- */
+const X={
+  atur:aturBuka,buat,ubah,
+  batal:()=>S.ac?.abort(),
+  pilihBerkas:()=>$('#berkas').click(),
+  hapusAcuan:()=>{S.img=null;sinkron()},
+  promptAuto:()=>{S.manual=null;sinkron()},
+  mode:b=>{S.mode=b.dataset.v;gambarStage()},
+  slot:b=>{S.slotLihat=S.batch[+b.dataset.i];if(S.slotLihat.st==='ok')S.lihat=S.slotLihat.e;gambarStage()},
+  lihat:b=>{const e=S.riwayat.find(x=>x.id===b.dataset.id);if(!e)return;S.lihat=e;S.slotLihat=S.batch?.find(x=>x.e===e)||null;if(!S.slotLihat)S.batch=null;S.mode='hasil';gambarStage();gambarRiwayat();$('#stage').scrollIntoView({behavior:'smooth',block:'start'})},
+  unduh:()=>{const e=S.lihat;if(!e)return;const a=document.createElement('a'),ext=(e.out.type.split('/')[1]||'png').replace('jpeg','jpg');
+    a.href=U(e.out);a.download=`render-${e.ket.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)}-${new Date(e.t).toISOString().slice(0,16).replace(/[-:T]/g,'')}.${ext}`;document.body.append(a);a.click();a.remove()},
+  jadikan:async()=>{const e=S.lihat;if(!e)return;S.img=await siapkan(e.out);S.o.masukan='foto';S.o.kamera='ikut';sinkron();toast('Hasil ini sekarang menjadi gambar acuan.');$('#fm').scrollIntoView({behavior:'smooth'})},
+  hapus:async()=>{const e=S.lihat;if(!e||!confirm('Hapus gambar ini dari riwayat?'))return;await DB.hapus(e.id).catch(()=>{});S.riwayat=S.riwayat.filter(x=>x!==e);
+    if(S.batch){S.batch=S.batch.filter(x=>x.e!==e);if(!S.batch.length)S.batch=null}S.slotLihat=S.batch?.find(x=>x.st==='ok')||null;S.lihat=S.slotLihat?.e||null;gambarStage();gambarRiwayat()},
+  hapusSemua:async()=>{if(!confirm(`Hapus semua ${S.riwayat.length} gambar dari riwayat? Tindakan ini tidak bisa dibatalkan.`))return;await DB.kosongkan().catch(()=>{});S.riwayat=[];S.batch=null;S.lihat=null;S.slotLihat=null;gambarStage();gambarRiwayat()},
+  dprov:b=>{S.dp=b.dataset.v;aturIsi()},
+  dTutup:()=>$('#dlg').close(),
+  dHapus:()=>{setKunci(S.dp,'');aturIsi();statusAtas();gambarStage();toast('Kunci dihapus dari browser ini.')},
+  dSimpan:()=>{const p=S.dp,k=$('#aK').value.trim(),m=$('#aM').value.trim();C.ingat=$('#aI').checked;C.prov=p;
+    if(m&&m!==PROV[p].model)C.model[p]=m;else delete C.model[p];setKunci(p,k,C.ingat);simpanC();$('#dlg').close();sinkron();gambarStage();toast(k?`${PROV[p].nama} siap dipakai.`:'Pengaturan disimpan. Kunci API masih kosong.')}
+};
+document.addEventListener('click',ev=>{
+  const c=ev.target.closest('#fm [data-k] button');
+  if(c){const k=c.parentElement.dataset.k,v=c.dataset.v;if(k==='mat'){const i=S.o.mat.indexOf(v);i<0?S.o.mat.push(v):S.o.mat.splice(i,1)}else S.o[k]=v;C.o=S.o;simpanC();sinkron();return}
+  const a=ev.target.closest('[data-act]');if(a&&a.dataset.act!=='geser'&&X[a.dataset.act]){ev.preventDefault();X[a.dataset.act](a)}});
+document.addEventListener('change',ev=>{const s=ev.target.closest('#fm select[data-k]');if(s){S.o[s.dataset.k]=s.value;if(s.dataset.k==='kamera')S.kameraDiubah=true;C.o=S.o;simpanC();sinkron()}
+  if(ev.target.id==='berkas'){pakaiBerkas(ev.target.files[0]);ev.target.value=''}});
+document.addEventListener('input',ev=>{const t=ev.target;
+  if(t.id==='catatan'){S.catatan=t.value;sinkron()}
+  else if(t.id==='prompt'){S.manual=t.value;$('#pReset').hidden=false;$('#pK').textContent='Prompt diubah manual. Pilihan di atas tidak lagi dipakai.'}
+  else if(t.id==='ubahT')S.ubahTeks=t.value;
+  else if(t.dataset.act==='geser'){S.x=+t.value;t.parentElement.style.setProperty('--x',t.value+'%')}});
+document.addEventListener('keydown',ev=>{
+  if(ev.target.id==='drop'&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();X.pilihBerkas()}
+  if(ev.target.id==='ubahT'&&ev.key==='Enter'){ev.preventDefault();ubah()}});
+$('#dlg').addEventListener('click',ev=>{if(ev.target===ev.currentTarget)ev.currentTarget.close()});
+// seret & tempel gambar
+let seret=0;
+addEventListener('dragenter',ev=>{if(ev.dataTransfer?.types?.includes('Files')){seret++;$('#drop')?.classList.add('on')}});
+addEventListener('dragleave',()=>{if(--seret<=0){seret=0;$('#drop')?.classList.remove('on')}});
+addEventListener('dragover',ev=>{if(ev.dataTransfer?.types?.includes('Files'))ev.preventDefault()});
+addEventListener('drop',ev=>{const f=ev.dataTransfer?.files?.[0];if(!f)return;ev.preventDefault();seret=0;$('#drop')?.classList.remove('on');pakaiBerkas(f)});
+addEventListener('paste',ev=>{const it=[...(ev.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it){ev.preventDefault();pakaiBerkas(it.getAsFile())}});
+
+/* ---------- Mulai ---------- */
+bangunForm();gambarStage();
+DB.semua().then(L=>{S.riwayat=L.sort((a,b)=>b.t-a.t)}).catch(()=>{S.adaDB=false}).finally(gambarRiwayat);
+if(!kunci(C.prov))setTimeout(()=>toast('Mulai dengan mengisi kunci API di Pengaturan AI.'),600);
+}
+</script>
+</body>
+</html>
