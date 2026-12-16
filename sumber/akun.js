@@ -47,12 +47,12 @@ function gantiAkun(s){
   const u=s?.user,id=u?.id||'',baru=id&&terkunci();if(id===AK.uid)return;if(id)tandai();
   clearTimeout(wkt);COL=null;kotor.clear();lepas();simpanLokal();
   const tamu=id&&!AK.uid?Object.values(S.P).filter(p=>!p.contoh):[];
-  Object.assign(AK,{uid:id,email:u?.email||'',profil:null,kelola:0,daftar:null,atur:null,status:'',saring:'semua',salah:'',cari:''});if(AK.mode!=='sandi')AK.mode='masuk';KEY=kunciLokal(id);const d=bacaLokal();
+  Object.assign(AK,{uid:id,email:u?.email||'',profil:null,kelola:0,daftar:null,atur:null,status:'',saring:'semua',salah:'',cari:''});if(AK.mode!=='sandi')AK.mode='masuk';KEY=kunciLokal(id);S.m='';simpanMode();const d=bacaLokal();
   for(const p of tamu){delete p.syn;S.P[p.id]=p}
   if(!Object.keys(S.P).length){const c=contoh();S.P[c.id]=c}
   pilih(S.P[d.cur]?d.cur:Object.values(S.P).sort((a,b)=>b.upd-a.upd)[0].id);simpanLokal();
   if(tamu.length){try{localStorage.removeItem('rab.v1')}catch{}toast(`${tamu.length} proyek di browser ini dipindahkan ke akun Anda`)}
-  sambung();render(1);if(baru&&AK.mode!=='sandi'){ke('otomatis');scrollTo(0,0);if(!tamu.length)toast((AK.konf?'Email dikonfirmasi':'Anda sudah masuk')+'. Atur ukuran bangunan untuk mulai menghitung.')}AK.konf=0}
+  sambung();render(1);if(baru&&AK.mode!=='sandi'){ke('mulai');scrollTo(0,0);if(!tamu.length)toast((AK.konf?'Email dikonfirmasi':'Anda sudah masuk')+'. Pilih jenis perhitungan untuk mulai.')}AK.konf=0}
 /* koleksi proyek dengan bentuk yang sama seperti penyimpanan di Claude */
 const galat=e=>{const x=new Error(e.message);x.code=/batas_proyek/.test(e.message)?'quota_exceeded':e.code==='23514'?'invalid_argument':e.code;return x};
 const kolAkun=uid=>{const T=()=>AK.sb.from('proyek');return{

@@ -1,6 +1,11 @@
 # MesaRAB
 
-Aplikasi web untuk menyusun Rencana Anggaran Biaya (RAB) bangunan. Masukkan ukuran bangunan, lalu volume, AHSP, harga satuan, rekapitulasi, kebutuhan bahan, dan kurva S terisi otomatis. Hasilnya bisa diunduh sebagai Excel berumus dan PDF.
+Aplikasi web untuk menyusun Rencana Anggaran Biaya (RAB). Masukkan ukurannya, lalu volume, AHSP, harga satuan, rekapitulasi, kebutuhan bahan, dan kurva S terisi otomatis. Hasilnya bisa diunduh sebagai Excel berumus dan PDF.
+
+Sebelum menghitung, pengguna memilih salah satu:
+
+- **Perhitungan Konstruksi Fisik:** RAB bangunan dari ukurannya, lengkap dengan Pembesian (kebutuhan besi per m³ beton) dan model 3D bangunan.
+- **Perhitungan Interior:** RAB dari ukuran tiap ruangan dan furniturnya, dengan AHSP Interior dan model 3D ruangan.
 
 ## Menjalankan
 
@@ -9,7 +14,7 @@ Aplikasi ini statis, tanpa server khusus. Akun pengguna bersifat opsional.
 - **GitHub Pages:** buka Settings → Pages, pilih branch utama dan folder `/ (root)`, lalu Save.
 - **Di komputer sendiri:** jalankan `python3 -m http.server` di folder ini, lalu buka `http://localhost:8000`. Membuka `index.html` dengan klik dua kali tidak bisa, karena browser memblokir pemuatan data.
 
-Unduhan Excel dan PDF memerlukan internet untuk memuat ExcelJS dan jsPDF dari jsDelivr.
+Unduhan Excel dan PDF serta model 3D memerlukan internet untuk memuat ExcelJS, jsPDF, dan three.js dari jsDelivr.
 
 ## Isi
 
@@ -69,6 +74,7 @@ Tiap pengguna hanya bisa membuka proyeknya sendiri. Pengelola melihat nama, peru
 ## Yang perlu diketahui
 
 - Harga awal adalah contoh atau angka yang tercetak di Lampiran V. Ganti dengan harga daerah Anda. Banyak komponen Cipta Karya belum ada harganya.
+- AHSP Interior (kode INT, di `sumber/interior.js`) adalah taksiran awal MesaRAB dari luas papan dan perangkatnya, bukan dari surat edaran. Sesuaikan koefisien dan harganya dengan bengkel Anda.
 - Ukuran kolom, balok, dan tulangan adalah asumsi awal, bukan hasil analisis struktur.
 - Tanpa akun, proyek hanya tersimpan di browser masing-masing. Gunakan Simpan cadangan di halaman Proyek.
 

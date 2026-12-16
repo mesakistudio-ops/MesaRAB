@@ -1,4 +1,6 @@
 /* ---------- Gambar isometrik terurai ---------- */
+/* kelompok RAB yang masuk ke tiap bagian gambar */
+const BAGI={tanah:/tanah/,struktur:/struktur/,dinding:/dinding|pintu/,finis:/lantai|plafon|pengecatan/,atap:/atap/};
 function rumah(q,c,divs,W){
   const {P,L,n,h}=q,g=grid(q),C=.866,H=W<560?Math.max(330,W*.98):Math.min(590,W*.78),lw=W<560?122:200,pts=[],el=[];
   const iso=(x,y,z)=>{const p=[(x-y)*C,(x+y)*.5-z];pts.push(p);return p};
@@ -38,6 +40,7 @@ function rumah(q,c,divs,W){
     z=z1+gp}
   [[0,L],[P,L],[P,0]].forEach(([x,y])=>ln([[x,y,z-gp],[x,y,z]],'#ffffff',1,'stroke-dasharray="3 4" opacity=".75"'));
   if(q.atap==='dak'){box(-.2,-.2,P+.2,L+.2,z,z+.55,k1,k2,'#b3c2ca');po([[.2,.2,z+.55],[P-.2,.2,z+.55],[P-.2,L-.2,z+.55],[.2,L-.2,z+.55]],'#7f939d');anc.push([[P,L*.1,z+.3],'Atap','atap'])}
+  else if(q.bentuk==='miring'){const k=.268,o=.8,t=L*k;po([[P,0,z],[P,L,z],[P,L,z+t]],w2);po([[0,L,z],[P,L,z],[P,L,z+t],[0,L,z+t]],w1);po([[-o,-o,z-o*k],[P+o,-o,z-o*k],[P+o,L+o,z+t+o*k],[-o,L+o,z+t+o*k]],at1);ln([[-o,L+o,z+t+o*k],[P+o,L+o,z+t+o*k],[P+o,-o,z-o*k]],'#f8fcfe',2.5);anc.push([[P+o,L*.35,z+L*.35*k],'Atap','atap'])}
   else{const sw=L>P,A=sw?L:P,B=sw?P:L,o=.8,m=B/2,hr=(m+o)*.577,V=(u,v,k)=>sw?[v,u,k]:[u,v,k],li=q.bentuk==='limas',r0=li?Math.min(A/2,m):-o,r1=li?Math.max(A/2,A-m):A+o;
     const R0=V(r0,m,z+hr),R1=V(r1,m,z+hr),fA=sw?at2:at1,fB=sw?at1:at2;
     po([V(-o,-o,z),V(A+o,-o,z),R1,R0],'#012433');
@@ -49,8 +52,7 @@ function rumah(q,c,divs,W){
     anc.push([sw?V(A*.1,m+(m+o)*.6,z+hr*.4):[P+(li?.3:.8),L*.35,z+hr*.4],'Atap','atap'])}
   const X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),k=Math.min((W-lw-6)/(x1-x0),(H-36)/(y1-y0)),ox=2,oy=(H-30-(y1-y0)*k)/2+6;
   const S=([x,y])=>[((x-x0)*k+ox).toFixed(1),((y-y0)*k+oy).toFixed(1)];
-  const MAP={tanah:/tanah/,struktur:/struktur/,dinding:/dinding|pintu/,finis:/lantai|plafon|pengecatan/,atap:/atap/};
-  const la=anc.map(([p,t,key])=>{const s=S(iso(...p)).map(Number);let v=0;divs.forEach((d,i)=>{if(MAP[key].test(d.n))v+=c.divs[i].t});return{s,t,key,v,y:s[1]}}).sort((a,b)=>a.y-b.y);
+  const la=anc.map(([p,t,key])=>{const s=S(iso(...p)).map(Number);let v=0;divs.forEach((d,i)=>{if(BAGI[key].test(d.n))v+=c.divs[i].t});return{s,t,key,v,y:s[1]}}).sort((a,b)=>a.y-b.y);
   const gap=W<560?50:54;for(let i=0;i<la.length;i++)la[i].y=Math.max(la[i].y,i?la[i-1].y+gap:20);
   let over=la.at(-1).y-(H-28);if(over>0){la.at(-1).y-=over;for(let i=la.length-2;i>=0;i--)la[i].y=Math.min(la[i].y,la[i+1].y-gap)}
   const lx=W-lw+12,fs=W<560?13:15;
