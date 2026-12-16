@@ -2,5 +2,7 @@
   "url": "https://haxwontnymqmaiunglwp.supabase.co",
   "kunci": "sb_publishable_JLIRus-Fd6ZLjcAuJRupSg_LjpB9wxu",
   "wajibMasuk": true,
-  "lupaSandi": true
+  "lupaSandi": true,
+  "sandiMinimal": 12,
+  "sandiCampur": true
 }

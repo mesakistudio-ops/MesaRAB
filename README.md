@@ -44,6 +44,8 @@ Pendaftaran akun memakai [Supabase](https://supabase.com). Selama `akun.json` ko
 5. Isi `akun.json` dengan alamat proyek (`url`) dan **publishable key** (`kunci`).
 6. Jalankan `database/pengelola.sql` dengan email Anda. Akun dengan email itu otomatis menjadi pengelola setelah dikonfirmasi.
 
+`sandiMinimal` dan `sandiCampur` harus sama dengan syarat kata sandi di Supabase (Authentication → Sign In / Providers → Email).
+
 ### Mengelola pendaftar
 
 Pengelola membuka halaman Akun di MesaRAB, bagian Kelola pendaftar:
