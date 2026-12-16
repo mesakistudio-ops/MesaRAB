@@ -1,6 +1,6 @@
 /* ---------- Akun pengguna (Supabase), hanya di luar Claude ---------- */
 /* Diatur lewat akun.json. Tanpa alamat dan kunci, MesaRAB berjalan seperti biasa tanpa akun. */
-const AK={on:0,sb:null,uid:'',email:'',mode:'masuk',salah:'',info:'',sibuk:0,profil:null,kelola:0,daftar:null,tulis:0,lupa:0,wajib:0,cari:'',status:'',cara:'otomatis',atur:null,saring:'semua',kerja:0,gagal:0,min:8,campur:0};
+const AK={on:0,sb:null,uid:'',email:'',mode:'masuk',salah:'',info:'',sibuk:0,profil:null,kelola:0,daftar:null,tulis:0,lupa:0,wajib:0,cari:'',status:'',cara:'otomatis',atur:null,saring:'semua',kerja:0,gagal:0,urut:0,pulih:0,min:8,campur:0};
 /* syarat kata sandi, harus sama dengan pengaturan Supabase (sandiMinimal dan sandiCampur di akun.json) */
 const syaratSandi=()=>`Minimal ${AK.min} karakter${AK.campur?', dengan huruf besar, huruf kecil, dan angka':''}.`;
 const atributSandi=()=>`required minlength="${AK.min}" autocomplete="new-password" aria-describedby="ak-syarat" ${AK.campur?`pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).*" title="${syaratSandi()}"`:''}`;
@@ -21,7 +21,7 @@ async function siapAkun(){
     if(kunciRahasia(k)){console.error('akun.json berisi kunci rahasia. Ganti dengan publishable key, lalu nonaktifkan kunci rahasia itu di Supabase.');return}
     AK.lupa=a.lupaSandi===true;AK.wajib=a.wajibMasuk===true;AK.min=Math.max(6,+a.sandiMinimal||8);AK.campur=a.sandiCampur===true;AK.mode=pernah()?'masuk':'daftar';await muat('pustaka/supabase.js','supabase');
     AK.sb=supabase.createClient(url,k,{auth:{flowType:'pkce'}});AK.on=1;caraDaftar();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-AK.lihat>20000){if(AK.uid)muatProfil();else caraDaftar()}});VW.push(['akun','Akun']);V.akun=halAkun;
-    AK.sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>gantiAkun(ev,s),0));
+    AK.sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')AK.pulih=1;kabarSesi(s)});
     const r2=await Promise.race([AK.sb.auth.getSession(),new Promise(k=>setTimeout(k,4000))]),u=r2?.data?.session?.user;if(u){AK.uid=u.id;AK.email=u.email||'';AK.mode='masuk';KEY=kunciLokal(u.id);tandai()}
   }catch(e){console.warn('Akun tidak tersedia',e)}}
 /* tautan dari email: ?token_hash=…&type=email|recovery, berlaku juga di perangkat lain */
@@ -35,9 +35,10 @@ async function periksaTautan(){if(!AK.on)return;const t=ALAMAT.get('token_hash')
 function bawaTamu(){if(!AK.uid)return;let n=0;try{const d=JSON.parse(localStorage.getItem('rab.v1')||'{}');for(const k in d.P||{}){const p=d.P[k];if(p.contoh||S.P[k])continue;S.P[k]={...sehat(p),id:k};delete S.P[k].syn;n++}localStorage.removeItem('rab.v1')}catch{}if(n)toast(`${n} proyek di browser ini dipindahkan ke akun Anda`)}
 /* berpindah antara proyek tanpa akun dan proyek milik akun */
 const bacaLokal=()=>{let d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}S.P={};for(const k in d.P||{})try{S.P[k]={...sehat(d.P[k]),id:k}}catch{}return d};
-function gantiAkun(ev,s){
-  if(!S.siap){setTimeout(()=>gantiAkun(ev,s),300);return}
-  if(ev==='PASSWORD_RECOVERY'){AK.mode='sandi';AK.salah=AK.info='';ke('akun')}
+/* hanya kabar sesi terbaru yang dipakai; kabar lama yang tertunda dibuang */
+function kabarSesi(s){const n=++AK.urut,jalan=()=>{if(n!==AK.urut)return;if(!S.siap){setTimeout(jalan,100);return}gantiAkun(s)};setTimeout(jalan,0)}
+function gantiAkun(s){
+  if(AK.pulih){AK.pulih=0;AK.mode='sandi';AK.salah=AK.info='';ke('akun')}
   const u=s?.user,id=u?.id||'',baru=id&&terkunci();if(id===AK.uid)return;if(id)tandai();
   clearTimeout(wkt);COL=null;kotor.clear();lepas();simpanLokal();
   const tamu=id&&!AK.uid?Object.values(S.P).filter(p=>!p.contoh):[];
@@ -131,4 +132,4 @@ async function kirimAkun(form){if(AK.sibuk)return;const f=new FormData(form),m=f
 async function keluar(paksa){
   if(kotor.size&&!paksa){if(COL){clearTimeout(wkt);await kirim()}
     if(kotor.size){buka('yakin',{j:'Keluar sekarang?',p:`${kotor.size} proyek belum tersimpan ke akun. Kalau keluar sekarang, perubahan terakhirnya hilang.`,b:'Tetap keluar',f:()=>keluar(1)});return}}
-  const k=KEY;await AK.sb.auth.signOut({scope:'local'}).catch(()=>{});gantiAkun('SIGNED_OUT',null);try{localStorage.removeItem(k)}catch{}toast('Anda sudah keluar')}
+  const k=KEY;await AK.sb.auth.signOut({scope:'local'}).catch(()=>{});AK.urut++;gantiAkun(null);try{localStorage.removeItem(k)}catch{}toast('Anda sudah keluar')}
