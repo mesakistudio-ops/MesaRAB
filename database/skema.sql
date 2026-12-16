@@ -2,12 +2,14 @@
 -- Jalankan di SQL Editor. Aman dijalankan ulang; data yang ada tidak dihapus.
 
 -- 1. Daftar akun ---------------------------------------------------------
+-- Nama kolom dipakai oleh aplikasi dan fungsi di bawah. Jangan diganti lewat
+-- Table Editor, karena pendaftaran akan gagal.
 create table if not exists public.profil (
-  id         uuid primary key references auth.users (id) on delete cascade,
-  nama       text not null default '' check (char_length(nama) <= 120),
-  perusahaan text not null default '' check (char_length(perusahaan) <= 120),
-  email      text not null default '',
-  dibuat     timestamptz not null default now()
+  id            uuid primary key references auth.users (id) on delete cascade,
+  "Nama"        text not null default '' check (char_length("Nama") <= 120),
+  "Perusahaan"  text not null default '' check (char_length("Perusahaan") <= 120),
+  "Email Aktif" text not null default '',
+  dibuat        timestamptz not null default now()
 );
 
 -- status: aktif, menunggu (perlu disetujui), nonaktif (diblokir pengelola)
@@ -50,7 +52,7 @@ alter table public.pengaturan      enable row level security;
 revoke all on public.profil, public.pengelola, public.proyek, public.calon_pengelola, public.pengaturan from anon, authenticated;
 grant usage on schema public to anon, authenticated;
 grant select on public.profil to authenticated;
-grant update (nama, perusahaan) on public.profil to authenticated;
+grant update ("Nama", "Perusahaan") on public.profil to authenticated;
 grant select, insert, update, delete on public.proyek to authenticated;
 
 create or replace function public.saya_pengelola() returns boolean
@@ -91,13 +93,13 @@ begin
   if tg_op = 'INSERT' and cara = 'tutup' and not calon then
     raise exception 'pendaftaran_ditutup' using errcode = 'P0001';
   end if;
-  insert into public.profil (id, nama, perusahaan, email, status)
+  insert into public.profil (id, "Nama", "Perusahaan", "Email Aktif", status)
   values (new.id,
           left(coalesce(new.raw_user_meta_data ->> 'nama', ''), 120),
           left(coalesce(new.raw_user_meta_data ->> 'perusahaan', ''), 120),
           coalesce(new.email, ''),
           case when cara = 'persetujuan' then 'menunggu' else 'aktif' end)
-  on conflict (id) do update set email = excluded.email;
+  on conflict (id) do update set "Email Aktif" = excluded."Email Aktif";
   if calon and new.email_confirmed_at is not null then
     insert into public.pengelola (id) values (new.id) on conflict do nothing;
     update public.profil set status = 'aktif' where id = new.id;
@@ -131,7 +133,7 @@ returns table (id uuid, nama text, perusahaan text, email text, dibuat timestamp
 language plpgsql stable security definer set search_path = ''
 as $$ begin
   perform public.harus_pengelola();
-  return query select p.id, p.nama, p.perusahaan, p.email, p.dibuat, p.status,
+  return query select p.id, p."Nama", p."Perusahaan", p."Email Aktif", p.dibuat, p.status,
       u.email_confirmed_at is not null, u.last_sign_in_at,
       exists (select 1 from public.pengelola k where k.id = p.id)
     from public.profil p join auth.users u on u.id = p.id
