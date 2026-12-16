@@ -50,8 +50,8 @@ Pendaftaran akun memakai [Supabase](https://supabase.com). Selama `akun.json` ko
 
 Pengelola membuka halaman Akun di MesaRAB, bagian Kelola pendaftar:
 
-- **Cara pendaftaran:** Otomatis (langsung aktif setelah konfirmasi email), Perlu disetujui, atau Ditutup.
-- **Akun:** setujui, tolak, nonaktifkan, aktifkan lagi, atau hapus. Akun nonaktif tidak bisa membuka proyeknya. Hanya akun yang sudah nonaktif yang bisa dihapus.
+- **Cara pendaftaran:** Otomatis (langsung menjadi member setelah konfirmasi email), Dikonfirmasi pengelola, atau Ditutup.
+- **Akun:** jadikan member, tolak, nonaktifkan, aktifkan lagi, atau hapus. Akun nonaktif tidak bisa membuka proyeknya. Hanya akun yang sudah nonaktif yang bisa dihapus.
 - **Pembersihan otomatis:** bila dinyalakan, setiap hari menghapus pendaftar yang tidak mengonfirmasi email selama 7 hari. Awalnya mati. Memakai `pg_cron`.
 
 Semua aturan ini diperiksa di database. Kalau `database/skema.sql` diperbarui, jalankan lagi di SQL Editor; data dan pengaturan yang ada tidak berubah.
