@@ -43,6 +43,9 @@ Pendaftaran akun memakai [Supabase](https://supabase.com). Selama `akun.json` ko
    - Biarkan Confirm email tetap menyala.
 5. Isi `akun.json` dengan alamat proyek (`url`) dan **publishable key** (`kunci`).
 6. Jalankan `database/pengelola.sql` dengan email Anda. Akun dengan email itu otomatis menjadi pengelola setelah dikonfirmasi.
+7. Supaya pengelola dikabari lewat email saat ada pendaftar baru:
+   - Tempel `email/kabar-pengelola.html` ke templat **Magic link**, dengan judul "Pendaftar baru MesaRAB menunggu konfirmasi".
+   - Isi `database/kabar.sql` dengan `url` dan `kunci` dari `akun.json`, lalu jalankan.
 
 `sandiMinimal` dan `sandiCampur` harus sama dengan syarat kata sandi di Supabase (Authentication → Sign In / Providers → Email).
 
@@ -51,6 +54,7 @@ Pendaftaran akun memakai [Supabase](https://supabase.com). Selama `akun.json` ko
 Pengelola membuka halaman Akun di MesaRAB, bagian Kelola pendaftar:
 
 - **Cara pendaftaran:** Otomatis (langsung menjadi member setelah konfirmasi email), Dikonfirmasi pengelola, atau Ditutup.
+- **Email otomatis:** bila memakai Dikonfirmasi pengelola, pendaftar yang sudah mengonfirmasi emailnya dikabarkan ke email pengelola dalam satu sampai dua menit. Tautannya membuka halaman untuk menjadikannya member, tanpa perlu masuk. Sebelum itu pendaftar tidak bisa masuk.
 - **Akun:** jadikan member, tolak, nonaktifkan, aktifkan lagi, atau hapus. Akun nonaktif tidak bisa membuka proyeknya. Hanya akun yang sudah nonaktif yang bisa dihapus.
 - **Pembersihan otomatis:** bila dinyalakan, setiap hari menghapus pendaftar yang tidak mengonfirmasi email selama 7 hari. Awalnya mati. Memakai `pg_cron`.
 

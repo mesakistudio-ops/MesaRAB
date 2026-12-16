@@ -207,7 +207,7 @@ function morph(a,b,f){if(b.nodeName==='INPUT'&&b.hasAttribute('data-bebas')&&a.i
   if(n==='SELECT'){const o=[...a.options].findIndex(o=>o.hasAttribute('selected'));if(o>=0&&(f||a!==document.activeElement))a.selectedIndex=o}}
 function isi(e,html,f){const t=document.createElement(e.nodeName);t.innerHTML=html;const A=[...e.childNodes],Bn=[...t.childNodes];for(let i=0;i<Math.max(A.length,Bn.length);i++){if(!Bn[i])A[i].remove();else if(!A[i])e.append(Bn[i]);else morph(A[i],Bn[i],f)}}
 let hal='otomatis',lalu='';
-function render(f){const p=me(),v=$('#view'),ter=terkunci();if(ter){hal='akun';S.dlg=null}document.body.classList.toggle('gerbang',ter);
+function render(f){const p=me(),v=$('#view'),ter=terkunci();if(ter){hal='akun';if(!AK.tinjau)S.dlg=null}else if(AK.tinjau&&hal!=='akun')AK.tinjau=null;document.body.classList.toggle('gerbang',ter);
   isi($('#t1'),ter?'':`<select id="pj" aria-label="Proyek">${Object.values(S.P).sort((a,b)=>a.nama.localeCompare(b.nama)).map(x=>`<option value="${h(x.id)}" ${x.id===p.id?'selected':''}>${h(x.nama)}</option>`).join('')}</select>${ib('undo','un','Batalkan',0,S.U.length?'':'disabled')}${ib('redo','re','Ulangi',0,S.Z.length?'':'disabled','hide')}${AK.on?ib('ke','ak',AK.uid?'Akun '+AK.email:'Masuk atau daftar','akun','',AK.uid?'ada':''):''}<span class="st" role="status">${h(S.st)}</span><span class="tot">${rpS(C.bulat)}</span>`,1);
   isi($('#nav'),ter?'':VW.map(([k,t])=>`<a href="#${k}" ${k===hal?'aria-current="page"':''}>${t}</a>`).join(''));
   if(lalu!==hal){v.innerHTML=V[hal](p);lalu=hal}else isi(v,V[hal](p),f);

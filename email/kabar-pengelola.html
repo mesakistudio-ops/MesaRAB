@@ -1,0 +1,14 @@
+<div style="font-family:'Century Gothic',Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#0b2230;font-size:16px;line-height:1.55">
+  <p style="font-size:20px;font-weight:bold;color:#02435f;margin:0 0 20px">MesaRAB</p>
+  {{ if .Data.kabar }}<p style="font-size:18px;font-weight:bold;margin:0 0 10px">Pendaftar baru menunggu konfirmasi Anda</p>
+  <p style="margin:0 0 20px">Email pendaftar sudah terbukti miliknya. Pendaftar belum bisa masuk ke MesaRAB sebelum Anda mengonfirmasinya.</p>
+  {{ range .Data.kabar.daftar }}<div style="border-top:1px solid #c9d6dc;padding:16px 0 20px">
+    <p style="margin:0;font-weight:bold">{{ .nama }}</p>
+    {{ if .perusahaan }}<p style="margin:0">{{ .perusahaan }}</p>{{ end }}
+    <p style="margin:0 0 14px;color:#4f626c">{{ .email }}</p>
+    <a href="{{ $.SiteURL }}?setujui={{ .kode }}" style="display:inline-block;background:#02435f;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:6px">Konfirmasi pendaftar</a>
+  </div>{{ end }}
+  <p style="font-size:14px;color:#4f626c;margin:0">Jangan teruskan email ini. Siapa pun yang memegang tautannya bisa mengonfirmasi pendaftar tersebut.</p>
+  {{ else }}<p style="font-size:18px;font-weight:bold;margin:0 0 10px">Permintaan masuk ke MesaRAB</p>
+  <p style="margin:0">Buka {{ .SiteURL }} lalu masuk dengan email dan kata sandi Anda. Kalau bukan Anda yang meminta, abaikan email ini.</p>{{ end }}
+</div>

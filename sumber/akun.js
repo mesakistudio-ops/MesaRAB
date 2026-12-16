@@ -1,6 +1,6 @@
 /* ---------- Akun pengguna (Supabase), hanya di luar Claude ---------- */
 /* Diatur lewat akun.json. Tanpa alamat dan kunci, MesaRAB berjalan seperti biasa tanpa akun. */
-const AK={on:0,sb:null,uid:'',email:'',mode:'masuk',salah:'',info:'',sibuk:0,profil:null,kelola:0,daftar:null,tulis:0,lupa:0,wajib:0,cari:'',status:'',cara:'otomatis',atur:null,saring:'semua',kerja:0,gagal:0,urut:0,pulih:0,min:8,campur:0};
+const AK={on:0,sb:null,uid:'',email:'',mode:'masuk',salah:'',info:'',sibuk:0,profil:null,kelola:0,daftar:null,tulis:0,lupa:0,wajib:0,cari:'',status:'',cara:'otomatis',atur:null,saring:'semua',kerja:0,gagal:0,urut:0,pulih:0,min:8,campur:0,cek:0,konf:0,tinjau:null};
 /* syarat kata sandi, harus sama dengan pengaturan Supabase (sandiMinimal dan sandiCampur di akun.json) */
 const syaratSandi=()=>`Minimal ${AK.min} karakter${AK.campur?', dengan huruf besar, huruf kecil, dan angka':''}.`;
 const atributSandi=()=>`required minlength="${AK.min}" autocomplete="new-password" aria-describedby="ak-syarat" ${AK.campur?`pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).*" title="${syaratSandi()}"`:''}`;
@@ -10,7 +10,7 @@ const terkunci=()=>!!AK.on&&(AK.wajib&&!AK.uid||ditahan());
 const pernah=()=>{try{return!!localStorage.getItem('rab.akun')}catch{return false}},tandai=()=>{try{localStorage.setItem('rab.akun','1')}catch{}};
 const PESAN={invalid_credentials:'Email atau kata sandi salah.',email_not_confirmed:'Email belum dikonfirmasi. Buka tautan di email Anda dulu.',user_already_exists:'Email ini sudah terdaftar. Silakan masuk.',email_exists:'Email ini sudah terdaftar. Silakan masuk.',weak_password:'Kata sandi terlalu mudah ditebak. Pakai yang lebih panjang.',same_password:'Kata sandi baru harus berbeda dari yang lama.',signup_disabled:'Pendaftaran sedang ditutup oleh pengelola.',email_provider_disabled:'Pendaftaran dengan email sedang ditutup oleh pengelola.',over_email_send_rate_limit:'Terlalu banyak email dikirim. Coba lagi nanti.',over_request_rate_limit:'Terlalu banyak percobaan. Tunggu beberapa menit.',email_address_not_authorized:'Email konfirmasi tidak bisa dikirim. Hubungi pengelola MesaRAB.',email_address_invalid:'Alamat email tidak benar.',validation_failed:'Alamat email atau kata sandi tidak benar.',user_banned:'Akun ini dinonaktifkan oleh pengelola.'};
 /* galat dari fungsi database */
-const PESAN_DB=[[/sending .*email/i,'Email tidak bisa dikirim karena pengaturan email MesaRAB sedang bermasalah. Hubungi pengelola.'],[/pendaftaran_ditutup/,'Pendaftaran sedang ditutup oleh pengelola.'],[/akun_pengelola/,'Akun pengelola tidak bisa diubah dari sini.'],[/masih_aktif/,'Nonaktifkan akunnya dulu sebelum menghapus.'],[/bukan_pengelola/,'Hanya pengelola yang bisa melakukan ini.']];
+const PESAN_DB=[[/sending .*email/i,'Email tidak bisa dikirim karena pengaturan email MesaRAB sedang bermasalah. Hubungi pengelola.'],[/pendaftaran_ditutup/,'Pendaftaran sedang ditutup oleh pengelola.'],[/akun_pengelola/,'Akun pengelola tidak bisa diubah dari sini.'],[/masih_aktif/,'Nonaktifkan akunnya dulu sebelum menghapus.'],[/tautan_tidak_berlaku/,'Tautan ini sudah tidak berlaku. Buka menu Akun untuk mengonfirmasi pendaftar.'],[/bukan_pengelola/,'Hanya pengelola yang bisa melakukan ini.']];
 const pesan=e=>e?.code==='weak_password'||/^password should/i.test(e?.message||'')?'Kata sandi belum memenuhi syarat. '+syaratSandi():PESAN[e?.code]||PESAN_DB.find(x=>x[0].test(e?.message||''))?.[1]||(e?.name==='AuthRetryableFetchError'||/fetch/i.test(e?.message||'')?'Tidak bisa terhubung. Periksa koneksi internet Anda.':'Terjadi kesalahan. Coba lagi.');
 const kunciLokal=u=>u?'rab.v1.'+u:'rab.v1';
 /* kunci rahasia tidak boleh sampai dipakai di halaman yang bisa dibaca semua orang */
@@ -26,17 +26,22 @@ async function siapAkun(){
   }catch(e){console.warn('Akun tidak tersedia',e)}}
 /* tautan dari email: ?token_hash=…&type=email|recovery, berlaku juga di perangkat lain */
 const ALAMAT=new URLSearchParams(location.search);
-async function periksaTautan(){if(!AK.on)return;const t=ALAMAT.get('token_hash'),y=ALAMAT.get('type'),g=ALAMAT.get('error_code')||ALAMAT.get('error');if(!t&&!g)return;
-  history.replaceState(null,'',location.pathname+'#akun');let e=g;
+async function periksaTautan(){if(!AK.on)return;if(ALAMAT.get('setujui')){tinjau(ALAMAT.get('setujui'));return}const t=ALAMAT.get('token_hash'),y=ALAMAT.get('type'),g=ALAMAT.get('error_code')||ALAMAT.get('error');if(!t&&!g)return;
+  history.replaceState(null,'',location.pathname+'#akun');let e=g;AK.konf=t&&y!=='recovery'?1:0;
   if(t)try{({error:e}=await AK.sb.auth.verifyOtp({token_hash:t,type:y==='recovery'?'recovery':'email'}))}catch(x){e=x}
-  ke('akun');if(e){AK.mode='masuk';AK.salah=/fetch/i.test(e.message||'')?pesan(e):y==='recovery'?'Tautan ini sudah tidak berlaku. Minta tautan baru lewat Lupa kata sandi.':'Tautan ini sudah dipakai atau tidak berlaku lagi. Kalau email sudah dikonfirmasi, langsung masuk saja.';render()}
-  else if(y!=='recovery'){if(AK.wajib)ke('otomatis');toast('Email dikonfirmasi. Atur ukuran bangunan untuk mulai menghitung.')}}
+  if(!AK.uid)ke('akun');if(e){ke('akun');AK.konf=0;AK.mode='masuk';AK.salah=/fetch/i.test(e.message||'')?pesan(e):y==='recovery'?'Tautan ini sudah tidak berlaku. Minta tautan baru lewat Lupa kata sandi.':'Tautan ini sudah dipakai atau tidak berlaku lagi. Kalau email sudah dikonfirmasi, langsung masuk saja.';render()}}
 /* proyek yang dibuat sebelum masuk ikut dibawa ke akun */
 function bawaTamu(){if(!AK.uid)return;let n=0;try{const d=JSON.parse(localStorage.getItem('rab.v1')||'{}');for(const k in d.P||{}){const p=d.P[k];if(p.contoh||S.P[k])continue;S.P[k]={...sehat(p),id:k};delete S.P[k].syn;n++}localStorage.removeItem('rab.v1')}catch{}if(n)toast(`${n} proyek di browser ini dipindahkan ke akun Anda`)}
 /* berpindah antara proyek tanpa akun dan proyek milik akun */
 const bacaLokal=()=>{let d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}S.P={};for(const k in d.P||{})try{S.P[k]={...sehat(d.P[k]),id:k}}catch{}return d};
 /* hanya kabar sesi terbaru yang dipakai; kabar lama yang tertunda dibuang */
-function kabarSesi(s){const n=++AK.urut,jalan=()=>{if(n!==AK.urut)return;if(!S.siap){setTimeout(jalan,100);return}gantiAkun(s)};setTimeout(jalan,0)}
+function kabarSesi(s){const n=++AK.urut,id=s?.user?.id,jalan=async()=>{if(n!==AK.urut)return;if(!S.siap){setTimeout(jalan,100);return}
+  if(id&&id!==AK.uid&&!AK.pulih){AK.cek=1;render();const st=await statusAkun(id);AK.cek=0;if(n!==AK.urut)return;if(st==='menunggu'){tahan();return}}
+  gantiAkun(s)};setTimeout(jalan,0)}
+const statusAkun=id=>Promise.race([AK.sb.from('profil').select('status').eq('id',id).maybeSingle().then(r=>r.data?.status,()=>''),new Promise(k=>setTimeout(k,6000))]);
+/* belum dikonfirmasi pengelola: sesinya ditutup lagi. Datanya sendiri dijaga aturan di database */
+async function tahan(awal=''){const k=AK.konf;tandai();AK.konf=0;await AK.sb.auth.signOut({scope:'local'}).catch(()=>{});AK.urut++;gantiAkun(null);AK.mode='masuk';AK.cek=0;AK.salah=AK.info='';ke('akun');
+  if(k)AK.info='Email Anda sudah dikonfirmasi. Sekarang pengelola MesaRAB perlu mengonfirmasi akun Anda. Setelah itu Anda bisa masuk di sini.';else AK.salah=awal+'Akun Anda belum dikonfirmasi pengelola MesaRAB. Anda bisa masuk setelah dikonfirmasi.';render(1)}
 function gantiAkun(s){
   if(AK.pulih){AK.pulih=0;AK.mode='sandi';AK.salah=AK.info='';ke('akun')}
   const u=s?.user,id=u?.id||'',baru=id&&terkunci();if(id===AK.uid)return;if(id)tandai();
@@ -47,7 +52,7 @@ function gantiAkun(s){
   if(!Object.keys(S.P).length){const c=contoh();S.P[c.id]=c}
   pilih(S.P[d.cur]?d.cur:Object.values(S.P).sort((a,b)=>b.upd-a.upd)[0].id);simpanLokal();
   if(tamu.length){try{localStorage.removeItem('rab.v1')}catch{}toast(`${tamu.length} proyek di browser ini dipindahkan ke akun Anda`)}
-  sambung();render(1);if(baru&&AK.mode!=='sandi'){ke('otomatis');scrollTo(0,0);if(!tamu.length)toast('Anda sudah masuk. Atur ukuran bangunan untuk mulai menghitung.')}}
+  sambung();render(1);if(baru&&AK.mode!=='sandi'){ke('otomatis');scrollTo(0,0);if(!tamu.length)toast((AK.konf?'Email dikonfirmasi':'Anda sudah masuk')+'. Atur ukuran bangunan untuk mulai menghitung.')}AK.konf=0}
 /* koleksi proyek dengan bentuk yang sama seperti penyimpanan di Claude */
 const galat=e=>{const x=new Error(e.message);x.code=/batas_proyek/.test(e.message)?'quota_exceeded':e.code==='23514'?'invalid_argument':e.code;return x};
 const kolAkun=uid=>{const T=()=>AK.sb.from('proyek');return{
@@ -67,14 +72,14 @@ const kolAkun=uid=>{const T=()=>AK.sb.from('proyek');return{
 async function caraDaftar(){AK.lihat=Date.now();try{const{data}=await AK.sb.rpc('cara_daftar');if(!data)return;AK.cara=data;if(data==='tutup'&&AK.mode==='daftar')AK.mode='masuk';if(S.siap&&!AK.uid&&hal==='akun')render()}catch{}}
 async function muatProfil(){const id=AK.uid,dulu=ditahan();AK.lihat=Date.now();try{const[a,b]=await Promise.all([AK.sb.from('profil').select('nama:Nama,perusahaan:Perusahaan,status').eq('id',id).maybeSingle(),AK.sb.rpc('saya_pengelola')]);if(id!==AK.uid)return;
     if(a.data){AK.profil={nama:a.data.nama,perusahaan:a.data.perusahaan};AK.status=a.data.status}else AK.profil??={nama:'',perusahaan:''};AK.kelola=b.data===true;
-    if(AK.kelola)await muatKelola();if(id!==AK.uid)return;
-    if(dulu&&!ditahan()){langganan(kolAkun(id));ke('otomatis');toast('Anda sudah menjadi member. Atur ukuran bangunan untuk mulai menghitung.')}
+    if(AK.status==='menunggu'&&AK.mode!=='sandi'){tahan();return}if(AK.kelola)await muatKelola();if(id!==AK.uid)return;
+    if(dulu&&!ditahan()){langganan(kolAkun(id));ke('otomatis');toast('Akun Anda sudah aktif lagi')}
     if(ditahan())$('#toast').hidden=true;
     if(hal==='akun'||terkunci()||AK.kelola)render()}catch(e){console.warn(e)}}
 
 /* ---------- Kelola pendaftar (khusus pengelola, diperiksa lagi di database) ---------- */
 const SR={semua:['Semua akun',()=>1],menunggu:['Menunggu konfirmasi Anda',a=>a.status==='menunggu'],aktif:['Member',a=>a.status==='aktif'&&a.terkonfirmasi&&!a.pengelola],email:['Belum konfirmasi email',a=>!a.terkonfirmasi],nonaktif:['Nonaktif',a=>a.status==='nonaktif']};
-const CR=[['otomatis','Otomatis','Orang langsung menjadi member setelah mengonfirmasi email.'],['persetujuan','Dikonfirmasi pengelola','Pendaftar baru menunggu sampai Anda mengonfirmasinya sebagai member di bawah.'],['tutup','Ditutup','Tidak ada pendaftar baru. Akun yang sudah ada tetap bisa masuk.']];
+const CR=[['otomatis','Otomatis','Orang langsung menjadi member setelah mengonfirmasi email.'],['persetujuan','Dikonfirmasi pengelola','Pendaftar baru tidak bisa masuk sampai Anda mengonfirmasinya sebagai member di bawah.'],['tutup','Ditutup','Tidak ada pendaftar baru. Akun yang sudah ada tetap bisa masuk.']];
 async function muatKelola(){const[a,b]=await Promise.all([AK.sb.rpc('kelola_daftar'),AK.sb.rpc('kelola_pengaturan')]);AK.gagal=a.error||b.error?1:0;if(a.error||b.error){console.warn(a.error||b.error);return}
   AK.daftar=a.data;AK.atur=b.data[0];const n=AK.daftar.filter(SR.menunggu[1]).length;VW.find(x=>x[0]==='akun')[1]=n?`Akun (${n})`:'Akun'}
 /* jalankan satu perintah, lalu ambil ulang datanya dari database */
@@ -98,17 +103,30 @@ const daftarAkun=()=>{if(AK.gagal)return`<div class="pg" style="margin-top:36px"
   <div class="fl" style="max-width:760px;margin:22px 0 8px"><label><span>Tampilkan</span><select id="ak-saring" data-ak="saring">${Object.keys(SR).map(k=>`<option value="${k}" ${k===AK.saring?'selected':''}>${SR[k][0]}, ${nf(C0(k))}</option>`).join('')}</select></label><label><span>Cari</span><input id="cariAk" data-ak="cari" type="search" placeholder="Nama, perusahaan, atau email" value="${h(AK.cari)}" autocomplete="off"></label></div>
   ${L.slice(0,200).map(barisAkun).join('')||'<p class="nt">Tidak ada akun di sini.</p>'}${L.length>200?`<p class="mut" style="margin-top:10px">Menampilkan 200 dari ${nf(L.length)}. Ketik nama untuk mempersempit.</p>`:''}<div style="margin-top:14px">${B('kl','Muat ulang daftar','ulang|')}</div>`};
 
+/* ---------- Konfirmasi dari tautan email pengelola: ?setujui=kode ---------- */
+async function tinjau(kode){AK.tinjau={kode,muat:1};ke('akun');render();let e,d;try{({data:d,error:e}=await AK.sb.rpc('lihat_pendaftar',{kode_tautan:kode}))}catch(x){e=x}
+  if(AK.tinjau)Object.assign(AK.tinjau,{muat:0,data:d?.[0]||null,salah:e?pesan(e):''});render()}
+async function putuskan(terima){const t=AK.tinjau;if(!t||AK.kerja)return;AK.kerja=1;t.salah='';render();let e,d;try{({data:d,error:e}=await AK.sb.rpc('putuskan_pendaftar',{kode_tautan:t.kode,terima}))}catch(x){e=x}
+  AK.kerja=0;if(e)t.salah=pesan(e);else{t.data.status=d;if(AK.kelola)await muatKelola().catch(()=>{})}render()}
+Object.assign(tKelola,{terima:()=>putuskan(true),tolak:()=>buka('yakin',{j:`Tolak ${AK.tinjau.data.nama||AK.tinjau.data.email}?`,p:'Orang ini tidak bisa masuk ke MesaRAB. Anda masih bisa mengaktifkannya nanti di menu Akun.',b:'Tolak',f:()=>putuskan(false)}),
+  lagi:()=>tinjau(AK.tinjau.kode),selesai:()=>{AK.tinjau=null;if(!AK.uid)AK.mode='masuk';history.replaceState(null,'',location.pathname+'#akun');render(1)}});
+function halTinjau(){const t=AK.tinjau,a=t.data,k=AK.kerja?'disabled':'',lanjut=B('kl',AK.uid?'Buka halaman Akun':'Masuk ke MesaRAB','selesai|'),n=a&&h(a.nama||a.email),
+    [j,p,b]=t.muat?['Konfirmasi pendaftar','Memuat data pendaftar…','']:!a?t.salah?['Konfirmasi pendaftar','',B('kl','Coba lagi','lagi|','p')]:['Tautan tidak berlaku','Pendaftarnya sudah dihapus atau tautannya sudah lewat 30 hari. Daftar pendaftar bisa dilihat di menu Akun.',lanjut]
+      :a.status==='menunggu'?['Konfirmasi pendaftar','Orang ini mendaftar di MesaRAB dan belum bisa masuk sebelum Anda mengonfirmasinya.',B('kl','Jadikan member','terima|','p',k)+B('kl','Tolak','tolak|','',k)]
+      :a.status==='aktif'?[`${n} sudah menjadi member`,'Orang ini sekarang bisa masuk dan menghitung RAB.',lanjut]:[`${n} ditolak`,'Orang ini tidak bisa masuk. Anda bisa mengaktifkannya di menu Akun.',lanjut];
+  return`<section style="max-width:560px;margin-inline:0;padding-top:36px"><h1>${j}</h1>${p?`<p style="margin:12px 0 18px">${p}</p>`:''}${a?`<div class="nt"><p><b>${h(a.nama||'Tanpa nama')}</b>${a.perusahaan?', '+h(a.perusahaan):''}</p><p class="em">${h(a.email)}</p><p class="mut">Daftar ${tg(a.dibuat)}</p></div>`:''}<div role="status" aria-live="polite">${t.salah?`<p class="wr" style="margin-top:14px">${h(t.salah)}</p>`:''}</div><div class="row" style="margin-top:20px">${b}</div></section>`}
+
 /* ---------- Halaman Akun ---------- */
 const isian=(l,n,t='text',x='')=>`<label><span>${l}</span><input name="${n}" id="ak-${n}" type="${t}" data-bebas ${x}></label>`;
 const pesanT=()=>`<div role="status" aria-live="polite">${AK.salah?`<p class="wr" style="margin-top:12px">${h(AK.salah)}</p>`:''}${AK.info?`<p style="margin-top:12px">${h(AK.info)}</p>`:''}</div>`;
-const kirimT=t=>`<button class="b p" style="margin-top:16px;width:100%" ${AK.sibuk?'disabled':''}>${AK.sibuk?'Memproses…':t}</button>`;
+const kirimT=t=>`<button class="b p" style="margin-top:16px;width:100%" ${AK.sibuk||AK.cek?'disabled':''}>${AK.sibuk||AK.cek?'Memproses…':t}</button>`;
 const tg=d=>new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
-function halAkun(){const m=AK.mode;
+function halAkun(){const m=AK.mode;if(AK.tinjau)return halTinjau();
   if(AK.uid&&m==='sandi')return hd('Kata sandi baru',h(AK.email))+`<section style="max-width:420px;margin-inline:0"><form id="fak" data-m="sandi">${isian('Kata sandi baru','sandi','password',atributSandi())}<p id="ak-syarat" class="mut" style="font-size:14.5px;margin-top:6px">${syaratSandi()}</p>${kirimT('Simpan kata sandi')}${pesanT()}</form><div style="margin-top:12px">${B('akm','Kembali','masuk')}</div></section>`;
-  if(ditahan()){const t=AK.status==='menunggu';return`<section class="hero gr"><div class="fm"><div class="gi"><h1>${t?'Menunggu konfirmasi':'Akun dinonaktifkan'}</h1><p style="margin:12px 0 6px">${t?'Akun Anda sudah terdaftar. Pengelola MesaRAB perlu mengonfirmasinya sebagai member sebelum Anda bisa menghitung.':'Pengelola menonaktifkan akun ini. Proyek Anda tidak dihapus. Hubungi pengelola MesaRAB kalau ini keliru.'}</p><p class="mut">${h(AK.email)}</p><div class="row" style="margin-top:20px">${B('kl','Periksa lagi','ulang|','p')}${B('keluar','Keluar')}</div></div></div>${pembuka()}</section>`}
+  if(ditahan())return`<section class="hero gr"><div class="fm"><div class="gi"><h1>Akun dinonaktifkan</h1><p style="margin:12px 0 6px">Pengelola menonaktifkan akun ini. Proyek Anda tidak dihapus. Hubungi pengelola MesaRAB kalau ini keliru.</p><p class="mut">${h(AK.email)}</p><div class="row" style="margin-top:20px">${B('kl','Periksa lagi','ulang|','p')}${B('keluar','Keluar')}</div></div></div>${pembuka()}</section>`;
   if(AK.uid)return hd('Akun Anda',h(AK.email),B('akm','Ganti kata sandi','sandi')+B('keluar','Keluar'))+`<section>${AK.profil?`<form id="fak" data-m="profil" style="max-width:640px"><div class="fg w">${isian('Nama','nama','text',`required maxlength="120" autocomplete="name" value="${h(AK.profil.nama)}"`)}${isian('Perusahaan','perusahaan','text',`maxlength="120" autocomplete="organization" value="${h(AK.profil.perusahaan)}"`)}</div><button class="b" style="margin-top:12px" ${AK.sibuk?'disabled':''}>Simpan profil</button>${pesanT()}</form>`:'<p class="mut">Memuat profil…</p>'}
     <p class="nt" style="margin-top:22px">${nf(Object.values(S.P).filter(p=>!p.contoh).length)} proyek di akun ini. Proyek tersimpan otomatis dan bisa dibuka di perangkat lain dengan akun yang sama.</p>${AK.kelola?daftarAkun():''}</section>`;
-  const d=m==='daftar',l=m==='lupa',jd=d?'Daftar akun':l?'Lupa kata sandi':'Masuk',kt=l?'Tautan untuk membuat kata sandi baru dikirim ke email Anda.':AK.wajib?(d?AK.cara==='persetujuan'?'Buat akun dulu. Setelah dikonfirmasi pengelola, Anda menjadi member dan bisa mulai menghitung RAB.':'Buat akun dulu, lalu langsung mulai menghitung RAB.':'Masuk untuk melanjutkan RAB Anda.'):'Simpan proyek RAB di akun Anda dan buka dari perangkat mana pun.';
+  const d=m==='daftar',l=m==='lupa',jd=d?'Daftar akun':l?'Lupa kata sandi':'Masuk',kt=l?'Tautan untuk membuat kata sandi baru dikirim ke email Anda.':AK.wajib?(d?AK.cara==='persetujuan'?'Buat akun dulu. Setelah dikonfirmasi pengelola, Anda menjadi member dan bisa masuk untuk menghitung RAB.':'Buat akun dulu, lalu langsung mulai menghitung RAB.':'Masuk untuk melanjutkan RAB Anda.'):'Simpan proyek RAB di akun Anda dan buka dari perangkat mana pun.';
   const isiF=`${l?'':`<div style="margin-bottom:18px" ${AK.cara==='tutup'?'hidden':''}>${seg('akm',[['masuk','Masuk'],['daftar','Daftar']],m)}</div>`}${!l&&AK.cara==='tutup'?'<p class="nt" style="margin-bottom:16px">Pendaftaran akun baru sedang ditutup.</p>':''}
     <form id="fak" data-m="${m}"><div style="display:grid;gap:12px">${d?isian('Nama lengkap','nama','text','required maxlength="120" autocomplete="name"')+isian('Perusahaan (boleh kosong)','perusahaan','text','maxlength="120" autocomplete="organization"'):''}${isian('Email','email','email','required autocomplete="email" inputmode="email"')}${l?'':isian('Kata sandi','sandi','password',d?atributSandi():'required autocomplete="current-password"')}</div>${d?`<p id="ak-syarat" class="mut" style="font-size:14.5px;margin-top:6px">${syaratSandi()}</p>`:''}${kirimT(d?'Buat akun':l?'Kirim tautan':'Masuk')}${pesanT()}</form>
     ${l?`<div style="margin-top:12px">${B('akm','Kembali','masuk')}</div>`:!d&&AK.lupa?`<button type="button" class="lk" data-act="akm" data-a="lupa" style="margin-top:8px">Lupa kata sandi?</button>`:''}
@@ -123,9 +141,9 @@ async function kirimAkun(form){if(AK.sibuk)return;const f=new FormData(form),m=f
   try{
     if(m==='masuk')({error:e}=await A.signInWithPassword({email:v('email'),password:String(f.get('sandi'))}));
     if(m==='daftar'){const{data,error}=await A.signUp({email:v('email'),password:String(f.get('sandi')),options:{emailRedirectTo:alamat,data:{nama:v('nama'),perusahaan:v('perusahaan')}}});e=error;
-      if(!e&&!data.session){AK.mode='masuk';AK.info='Periksa email Anda, lalu buka tautan konfirmasinya sebelum masuk. Kalau email ini sudah pernah terdaftar, langsung masuk saja.'}}
+      if(!e&&!data.session){AK.mode='masuk';AK.info=(AK.cara==='persetujuan'?'Periksa email Anda dan buka tautan konfirmasinya. Setelah itu pengelola mengonfirmasi akun Anda, lalu Anda bisa masuk. ':'Periksa email Anda, lalu buka tautan konfirmasinya sebelum masuk. ')+'Kalau email ini sudah pernah terdaftar, langsung masuk saja.'}}
     if(m==='lupa'){({error:e}=await A.resetPasswordForEmail(v('email'),{redirectTo:alamat}));if(!e)AK.info='Kalau email ini terdaftar, tautannya sudah dikirim. Periksa juga folder spam.'}
-    if(m==='sandi'){({error:e}=await A.updateUser({password:String(f.get('sandi'))}));if(!e){AK.mode='masuk';AK.info='Kata sandi sudah diganti.'}}
+    if(m==='sandi'){({error:e}=await A.updateUser({password:String(f.get('sandi'))}));if(!e){AK.mode='masuk';AK.info='Kata sandi sudah diganti.';if(AK.status==='menunggu'){AK.sibuk=0;await tahan('Kata sandi sudah diganti. ');return}}}
     if(m==='profil'){const p={nama:v('nama'),perusahaan:v('perusahaan')};({error:e}=await AK.sb.from('profil').update({Nama:p.nama,Perusahaan:p.perusahaan}).eq('id',AK.uid));if(!e){AK.profil=p;AK.info='Profil tersimpan.';const a=AK.daftar?.find(x=>x.id===AK.uid);if(a)Object.assign(a,p)}}
   }catch(x){e=x}
   AK.sibuk=0;if(e){console.warn(e);if(m==='daftar')await caraDaftar();AK.salah=m==='daftar'&&AK.cara==='tutup'?'Pendaftaran sedang ditutup oleh pengelola.':pesan(e)}render()}

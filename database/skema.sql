@@ -220,3 +220,115 @@ revoke all on function public.batas_proyek() from public, anon, authenticated;
 drop trigger if exists batas_proyek on public.proyek;
 create trigger batas_proyek before insert on public.proyek
   for each row execute function public.batas_proyek();
+
+-- 7. Kabar ke email pengelola -------------------------------------------
+-- Pendaftar yang emailnya sudah dikonfirmasi dan menunggu pengelola dikabarkan
+-- ke email semua pengelola, dengan tautan untuk menjadikannya member.
+-- Suratnya dikirim Supabase memakai templat "Magic link" (email/kabar-pengelola.html)
+-- dan SMTP yang sama dengan email pendaftaran. Alamat dan kuncinya diisi lewat kabar.sql.
+alter table public.pengaturan add column if not exists alamat text not null default '';
+alter table public.pengaturan add column if not exists kunci  text not null default ''
+  check (kunci not like 'sb_secret_%');
+
+create table if not exists public.kabar_pendaftar (
+  id         uuid primary key references auth.users (id) on delete cascade,
+  kode       text not null unique default replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''),
+  dibuat     timestamptz not null default now(),
+  percobaan  integer not null default 0,
+  dicoba     timestamptz,
+  permintaan bigint[] not null default '{}',
+  terkirim   timestamptz
+);
+alter table public.kabar_pendaftar enable row level security;
+revoke all on public.kabar_pendaftar from anon, authenticated;
+
+-- Dijalankan tiap menit. Supabase membatasi satu surat per menit ke alamat yang sama,
+-- jadi pendaftar yang datang berdekatan digabung dalam satu surat. Yang gagal dicoba lagi.
+create or replace function public.kabari_pengelola() returns integer
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  g record; k record; siapa uuid[]; isi jsonb; minta bigint[] := '{}';
+begin
+  select alamat, kunci into g from public.pengaturan;
+  if g.alamat = '' or g.kunci = '' then return 0; end if;
+
+  insert into public.kabar_pendaftar (id)
+    select p.id from public.profil p join auth.users u on u.id = p.id
+    where p.status = 'menunggu' and u.email_confirmed_at is not null
+    on conflict do nothing;
+
+  update public.kabar_pendaftar b set terkirim = now()
+    where b.terkirim is null and exists (
+      select 1 from net._http_response r where r.id = any (b.permintaan) and r.status_code between 200 and 299);
+
+  if exists (select 1 from public.kabar_pendaftar where dicoba > now() - interval '70 seconds') then return 0; end if;
+
+  select array_agg(x.id), jsonb_agg(jsonb_build_object('nama', x.nama, 'perusahaan', x.perusahaan, 'email', x.email, 'kode', x.kode))
+    into siapa, isi
+    from (select b.id, b.kode,
+            coalesce(nullif(btrim(translate(p."Nama", '<>"&{}', '')), ''), 'Tanpa nama') as nama,
+            btrim(translate(p."Perusahaan", '<>"&{}', '')) as perusahaan,
+            translate(p."Email Aktif", '<>"&{}', '') as email
+          from public.kabar_pendaftar b join public.profil p on p.id = b.id
+          where b.terkirim is null and p.status = 'menunggu' and b.percobaan < 10
+            and (b.dicoba is null or b.dicoba < now() - interval '2 minutes' * b.percobaan * b.percobaan)
+          order by b.dibuat limit 20) x;
+
+  if siapa is null then
+    -- tidak ada yang perlu dikabarkan: bersihkan isi surat terakhir
+    update auth.users set raw_user_meta_data = raw_user_meta_data - 'kabar'
+      where id in (select id from public.pengelola) and raw_user_meta_data ? 'kabar';
+    return 0;
+  end if;
+
+  for k in select u.id, u.email from public.pengelola m join auth.users u on u.id = m.id where u.email_confirmed_at is not null loop
+    update auth.users set raw_user_meta_data = coalesce(raw_user_meta_data, '{}'::jsonb)
+        || jsonb_build_object('kabar', jsonb_build_object('daftar', isi))
+      where id = k.id;
+    minta := minta || net.http_post(
+      url := g.alamat || '/auth/v1/otp',
+      body := jsonb_build_object('email', k.email, 'create_user', false),
+      headers := jsonb_build_object('Content-Type', 'application/json', 'apikey', g.kunci));
+  end loop;
+  if minta = '{}' then return 0; end if;
+
+  update public.kabar_pendaftar set percobaan = percobaan + 1, dicoba = now(), permintaan = minta where id = any (siapa);
+  return cardinality(siapa);
+end $$;
+revoke all on function public.kabari_pengelola() from public, anon, authenticated;
+
+-- Dibuka dari tautan di email. Kodenya acak, hanya berlaku untuk satu pendaftar,
+-- selama 30 hari, dan hanya bisa memutuskan pendaftar yang masih menunggu.
+create or replace function public.lihat_pendaftar(kode_tautan text)
+returns table (nama text, perusahaan text, email text, dibuat timestamptz, status text)
+language sql stable security definer set search_path = ''
+as $$ select p."Nama", p."Perusahaan", p."Email Aktif", p.dibuat, p.status
+      from public.kabar_pendaftar b join public.profil p on p.id = b.id
+      where b.kode = kode_tautan and b.dibuat > now() - interval '30 days' $$;
+
+create or replace function public.putuskan_pendaftar(kode_tautan text, terima boolean) returns text
+language plpgsql security definer set search_path = ''
+as $$
+declare s text; siapa uuid;
+begin
+  select b.id into siapa from public.kabar_pendaftar b
+    where b.kode = kode_tautan and b.dibuat > now() - interval '30 days';
+  if siapa is null then raise exception 'tautan_tidak_berlaku'; end if;
+  update public.profil p set status = case when terima then 'aktif' else 'nonaktif' end
+    where p.id = siapa and p.status = 'menunggu';
+  select p.status into s from public.profil p where p.id = siapa;
+  return s;
+end $$;
+revoke all on function public.lihat_pendaftar(text), public.putuskan_pendaftar(text, boolean) from public;
+grant execute on function public.lihat_pendaftar(text), public.putuskan_pendaftar(text, boolean) to anon, authenticated;
+
+do $$ begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_net')
+     and exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron') then
+    create extension if not exists pg_net;
+    perform cron.schedule('mesarab-kabari-pengelola', '* * * * *', 'select public.kabari_pengelola()');
+    -- riwayat jadwal tiap menit cepat menumpuk, simpan dua hari saja
+    perform cron.schedule('mesarab-rapikan-riwayat', '40 19 * * *', $q$delete from cron.job_run_details where end_time < now() - interval '2 days'$q$);
+  end if;
+end $$;
