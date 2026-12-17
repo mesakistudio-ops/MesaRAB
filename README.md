@@ -2,7 +2,7 @@
 
 Aplikasi web untuk menyusun Rencana Anggaran Biaya (RAB). Masukkan ukurannya, lalu volume, AHSP, harga satuan, rekapitulasi, kebutuhan bahan, dan kurva S terisi otomatis. Hasilnya bisa diunduh sebagai Excel berumus dan PDF.
 
-Sebelum menghitung, pengguna memilih salah satu:
+Di beranda, pengguna memilih salah satu:
 
 - **Perhitungan Konstruksi Fisik:** RAB bangunan dari ukurannya, lengkap dengan Pembesian (kebutuhan besi per m³ beton) dan model 3D bangunan.
 - **Perhitungan Interior:** RAB dari ukuran tiap ruangan dan furniturnya, dengan AHSP Interior dan model 3D ruangan.
@@ -65,7 +65,7 @@ Pengelola membuka halaman Akun di MesaRAB, bagian Kelola pendaftar:
 
 Semua aturan ini diperiksa di database. Kalau `database/skema.sql` diperbarui, jalankan lagi di SQL Editor; data dan pengaturan yang ada tidak berubah.
 
-Dengan `wajibMasuk` bernilai `true`, pengunjung harus masuk dulu sebelum memakai MesaRAB. Ubah ke `false` supaya bisa dipakai tanpa akun. Ini hanya mengatur tampilan: kode dan data AHSP di repositori publik tetap bisa dilihat siapa saja.
+Dengan `wajibMasuk` bernilai `true`, pengunjung bisa melihat beranda, tetapi harus masuk dulu sebelum menghitung. Ubah ke `false` supaya bisa dipakai tanpa akun. Ini hanya mengatur tampilan: kode dan data AHSP di repositori publik tetap bisa dilihat siapa saja.
 
 Publishable key memang boleh terlihat umum. **Jangan pernah** menaruh secret key (`sb_secret_…`) atau `service_role` di repositori ini.
 

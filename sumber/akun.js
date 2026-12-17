@@ -52,7 +52,7 @@ function gantiAkun(s){
   if(!Object.keys(S.P).length){const c=contoh();S.P[c.id]=c}
   pilih(S.P[d.cur]?d.cur:Object.values(S.P).sort((a,b)=>b.upd-a.upd)[0].id);simpanLokal();
   if(tamu.length){try{localStorage.removeItem('rab.v1')}catch{}toast(`${tamu.length} proyek di browser ini dipindahkan ke akun Anda`)}
-  sambung();render(1);if(baru&&AK.mode!=='sandi'){ke('mulai');scrollTo(0,0);if(!tamu.length)toast((AK.konf?'Email dikonfirmasi':'Anda sudah masuk')+'. Pilih jenis perhitungan untuk mulai.')}AK.konf=0}
+  sambung();render(1);if(baru&&AK.mode!=='sandi'){const mau=bacaMau();simpanMau('');if(mau)masukMode(mau);ke(mau?'otomatis':'mulai');scrollTo(0,0);render(1);if(!tamu.length)toast((AK.konf?'Email dikonfirmasi':'Anda sudah masuk')+(mau?'. '+judulM[mau]+' siap dipakai.':'. Pilih jenis perhitungan untuk mulai.'))}AK.konf=0}
 /* koleksi proyek dengan bentuk yang sama seperti penyimpanan di Claude */
 const galat=e=>{const x=new Error(e.message);x.code=/batas_proyek/.test(e.message)?'quota_exceeded':e.code==='23514'?'invalid_argument':e.code;return x};
 const kolAkun=uid=>{const T=()=>AK.sb.from('proyek');return{
@@ -69,11 +69,11 @@ const kolAkun=uid=>{const T=()=>AK.sb.from('proyek');return{
   doc:id=>({async set(v){AK.tulis++;try{const{error}=await T().upsert({pemilik:uid,id,...v},{onConflict:'pemilik,id'});if(error)throw galat(error)}finally{AK.tulis++}},
     async delete(){AK.tulis++;try{const{error}=await T().delete().eq('id',id);if(error)throw galat(error)}finally{AK.tulis++}}})}};
 /* cara pendaftaran yang dipilih pengelola: otomatis, persetujuan, atau tutup */
-async function caraDaftar(){AK.lihat=Date.now();try{const{data}=await AK.sb.rpc('cara_daftar');if(!data)return;AK.cara=data;if(data==='tutup'&&AK.mode==='daftar')AK.mode='masuk';if(S.siap&&!AK.uid&&hal==='akun')render()}catch{}}
+async function caraDaftar(){AK.lihat=Date.now();try{const{data}=await AK.sb.rpc('cara_daftar');if(!data)return;AK.cara=data;if(data==='tutup'&&AK.mode==='daftar')AK.mode='masuk';if(S.siap&&!AK.uid&&(hal==='akun'||hal==='mulai'))render()}catch{}}
 async function muatProfil(){const id=AK.uid,dulu=ditahan();AK.lihat=Date.now();try{const[a,b]=await Promise.all([AK.sb.from('profil').select('nama:Nama,perusahaan:Perusahaan,status').eq('id',id).maybeSingle(),AK.sb.rpc('saya_pengelola')]);if(id!==AK.uid)return;
     if(a.data){AK.profil={nama:a.data.nama,perusahaan:a.data.perusahaan};AK.status=a.data.status}else AK.profil??={nama:'',perusahaan:''};AK.kelola=b.data===true;
     if(AK.status==='menunggu'&&AK.mode!=='sandi'){tahan();return}if(AK.kelola)await muatKelola();if(id!==AK.uid)return;
-    if(dulu&&!ditahan()){langganan(kolAkun(id));ke('otomatis');toast('Akun Anda sudah aktif lagi')}
+    if(dulu&&!ditahan()){langganan(kolAkun(id));ke('mulai');toast('Akun Anda sudah aktif lagi')}
     if(ditahan())$('#toast').hidden=true;
     if(hal==='akun'||terkunci()||AK.kelola)render()}catch(e){console.warn(e)}}
 
