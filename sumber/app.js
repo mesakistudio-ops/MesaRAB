@@ -274,6 +274,10 @@ D.pdf=()=>{const{k,r}=kertas(),[n,a,b]=KERTAS[k],[w,t]=r==='l'?[b,a]:[a,b],s=.3,
   return`<div class="dg"><div class="vt"><h2>Unduh PDF</h2>${tutup()}</div><div class="krt"><div><h3>Ukuran kertas</h3><div role="group" aria-label="Ukuran kertas">${seg('kkr',Object.entries(KERTAS).map(([i,x])=>[i,x[0]]),k)}</div><h3>Posisi kertas</h3><div role="group" aria-label="Posisi kertas">${seg('krt',[['p',gb(15,20)+'Tegak'],['l',gb(20,15)+'Mendatar']],r)}</div></div>
   <div class="lbr"><div><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect x=".5" y=".5" width="${W-1}" height="${H-1}" fill="#fff" stroke="#9db4c0"/><rect x="6" y="7" width="${W*.45}" height="3.5" fill="#23343d"/><rect x="6" y="16" width="${W-12}" height="5" fill="#02435f"/>${Array.from({length:Math.floor((H-30)/6)},(_,i)=>`<path d="M6 ${26.5+i*6}H${W*.55}M${W*.72} ${26.5+i*6}H${W-6}" stroke="#b9c8d0" stroke-width="1.6"/>`).join('')}</svg></div><p aria-live="polite">${n} ${r==='l'?'mendatar':'tegak'}<br>${nx(w/10)} × ${nx(t/10)} cm</p></div></div>
   <div class="row" style="margin-top:18px;justify-content:end">${B('tutup','Batal')}${B('pdfu','Unduh PDF','','p')}</div></div>`};
+/* pilihan saat memulai Konstruksi Fisik */
+D.tpl=()=>{const o=!terkunci()&&Object.values(S.P).filter(p=>!p.q.int).sort((a,b)=>b.upd-a.upd)[0];return`<div class="dg"><div class="vt"><h2>Mulai Konstruksi Fisik</h2>${tutup()}</div><p class="mut" style="margin:4px 0 16px">Pilih template. Uraian pekerjaan dan volumenya langsung tersusun, dari persiapan sampai pembersihan akhir. Ukuran dan isinya tetap bisa diubah.</p>
+  <div class="tp3">${['r1','r2'].map(k=>{const[n,d,q]=TPL[k],l=q.P*q.L*q.n;return`<button type="button" data-act="tplB" data-a="${k}"><b>${n}</b><span class="u">${nx(q.P)} × ${nx(q.L)} m${q.n>1?' tiap lantai':''}, luas ${nf(l)} m²</span><span>${d}</span><span class="g">Pakai template</span></button>`}).join('')}</div>
+  <div class="row" style="margin-top:16px;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="mut">${o?`Atau lanjutkan ${h(o.nama)}`:'Atau isi ukuran bangunan sendiri'}</span>${o?B('lanjut','Lanjutkan proyek',o.id):B('modeL','Isi sendiri','fis')}</div></div>`};
 D.yakin=o=>`<div class="dg"><h2>${h(o.j)}</h2><p style="margin:10px 0 18px">${h(o.p)}</p><div class="row" style="justify-content:end">${B('tutup','Batal')}${B('yakin',h(o.b),'','p')}</div></div>`;
 
 /* ---------- Render ---------- */
@@ -345,7 +349,7 @@ const X=Object.assign(XI,{
   lepasS:a=>{const[i,j]=ns(a);ubah(p=>bebas(p.divs[i].items[j]),{manual:1});toast('Volume sekarang diisi sendiri','Batalkan',X.undo)},
   kait:a=>{const[i,j]=ns(a);ubah(p=>{const it=p.divs[i].items[j],c=kandidat(p)[it.id];if(c)it.vol=c.vol},{manual:1});toast('Volume sekarang terhubung','Batalkan',X.undo)},
   kaitS:()=>{ubah(p=>{const K=kandidat(p);p.divs.forEach(d=>d.items.forEach(i=>{if(K[i.id])i.vol=K[i.id].vol}));p.kt=1},{manual:1});toast('Volume di proyek ini sekarang saling terhubung','Batalkan',X.undo)},kaitN:()=>ubah(p=>{p.kt=1}),
-  tpl:a=>{Object.assign(S.q,TPL[a][2]);hitung();render(1)},tplB:k=>{if(terkunci()){simpanMau('t:'+k);AK.salah='';AK.info=`Masuk atau daftar dulu untuk memakai template ${TPL[k][0].toLowerCase()}.`;ke('akun');scrollTo(0,0);render(1);return}buatT(k)},
+  tpl:a=>{Object.assign(S.q,TPL[a][2]);hitung();render(1)},tplB:k=>{S.dlg=null;if(terkunci()){simpanMau('t:'+k);AK.salah='';AK.info=`Masuk atau daftar dulu untuk memakai template ${TPL[k][0].toLowerCase()}.`;ke('akun');scrollTo(0,0);render(1);return}buatT(k)},
   ikut:a=>{const[i,j]=ns(a);ubah(p=>{const it=p.divs[i].items[j],t=IKUT[it.pr];it.vol=[{k:t==='beton'?'Seluruh beton struktur':'Seluruh bekisting',tot:t}]},{manual:1});toast('Volume sekarang mengikuti jumlahnya','Batalkan',X.undo)},
   minus:a=>{const[i,j,k]=ns(a);ubah(p=>{const r=p.divs[i].items[j].vol[k];r.m?delete r.m:r.m=1},{manual:1})},
   vd:a=>{S.vd=a==='besi'?a:+a;render()},
