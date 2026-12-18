@@ -84,11 +84,13 @@ body.gerbang nav,body.gerbang .gb svg *{pointer-events:none}body.gerbang .logo s
 .vr.bs{grid-template-columns:[k] minmax(0,1fr) [a] 104px [b] 66px [c] 56px [d] 84px [e] 56px [f] minmax(110px,230px) [g] 84px [h] 68px [i] 68px [j] 76px [x] 38px [z]}.vh.bs .g1{grid-area:1/c/2/e}.vh.bs .g2{grid-area:1/e/2/i}.vh.bs .g3{grid-area:1/i/2/x}.vh.bs [class^=g]{text-align:center;border-bottom:1px solid var(--ln);padding:0 0 2px}.vh.bs .q9{grid-column:i}.vh.bs .q10{grid-column:j}
 .vr.bt{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 130px 38px 38px}.bt p{font-size:14.5px;color:var(--mut);padding-inline-start:6px;max-width:none}.bt p .lk{padding:2px 0;color:var(--in)}#dlg .vr.bt{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 120px 38px 38px}
 .ve{align-items:center;gap:6px}.ve .nm{font-weight:600;border-color:transparent!important;background:none!important;padding:0 6px;height:36px;color:var(--ink)!important}.ve .nm:hover,.ve .nm:focus{border-color:var(--ln)!important}.ve>b{flex:none}
+.vr.sb{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 176px 124px 118px 92px 38px 38px}#dlg .vr.sb{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 160px 112px 104px 84px 38px 38px}.vh.sb{margin-top:10px}.vh.sb span:nth-child(-n+3){text-align:start}
+.dp{font-size:14.5px;color:var(--mut);margin:-2px 0 10px;max-width:none}.dp .lk{padding:2px 0;color:var(--in);text-align:start}.vi.kilat{background:var(--soft);box-shadow:0 0 0 8px var(--soft);border-radius:4px}.vi{transition:background .5s,box-shadow .5s;scroll-margin-top:90px}
 dialog:has(.vr){width:min(1100px,calc(100vw - 20px))}#dlg .vr{--k:78px}
 @media(max-width:1060px){.vr,#dlg .vr{grid-template-columns:[a k] 1fr [b] 1fr [c] 1fr [d] 1fr [e] 1fr [f] 1.3fr [g] 1fr [h] 1.2fr [z];margin-bottom:12px}.vh{margin-bottom:4px!important}.vh .k{display:none}.vh .jm{grid-area:1/g/2/z}.vh [class^=q]{font-size:13px;padding-inline-end:3px}.vr:not(.vh) .k{grid-column:k/g}.vr .sg{grid-area:1/g;justify-self:end}.vr .del{grid-area:1/h;justify-self:start}.vr .c{grid-row:2}.vr .c input{padding:0 5px}}
-@media(max-width:1060px){.vh.bs,.vh.be{display:none}.vr.bs,#dlg .vr.bs,.vr.be,#dlg .vr.be{grid-template-columns:[k] repeat(10,minmax(0,1fr)) [g] 1fr [h] 1fr [z];margin-bottom:20px}:is(.bs,.be) .c{grid-row:auto!important;grid-column:span 2;align-self:start}:is(.bs,.be) .c.w{grid-column:span 4}.be .c,.be .c.w{grid-column:span 4}.be .c:nth-child(3){grid-column:span 3}.be .c:nth-child(4){grid-column:span 5}:is(.bs,.be) .c::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut);padding:2px 2px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:is(.bs,.be) .o output{line-height:38px}.bs .del{grid-area:1/g/auto/z!important;justify-self:end}}
+@media(max-width:1060px){.vh.bs,.vh.be,.vh.sb{display:none}.vr.bs,#dlg .vr.bs,.vr.be,#dlg .vr.be,.vr.sb,#dlg .vr.sb{grid-template-columns:[k] repeat(10,minmax(0,1fr)) [g] 1fr [h] 1fr [z];margin-bottom:20px}:is(.bs,.be,.sb) .c{grid-row:auto!important;grid-column:span 2;align-self:start}:is(.bs,.be,.sb) .c.w{grid-column:span 4}.sb .c.w{grid-column:span 7!important}.sb .c.a{grid-column:span 5!important}.sb .c.o,.sb .c{grid-column:span 4}.be .c,.be .c.w{grid-column:span 4}.be .c:nth-child(3){grid-column:span 3}.be .c:nth-child(4){grid-column:span 5}:is(.bs,.be,.sb) .c::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut);padding:2px 2px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:is(.bs,.be,.sb) .o output{line-height:38px}.bs .del{grid-area:1/g/auto/z!important;justify-self:end}}
 @media(max-width:1060px){.vr.bt,#dlg .vr.bt{grid-template-columns:minmax(0,1fr) 38px 38px!important}.vr.bt>*{grid-area:auto!important}.bt .k{order:0}.bt .sg{order:1}.bt .del{order:2}.bt p{order:3;padding-inline-start:2px;grid-column:span 3!important}.bt .o{order:4;grid-column:span 3!important}.vr.bt .b.i{width:38px}}
-@media(max-width:620px){.vh{display:none}.vr,#dlg .vr{grid-template-columns:[k] repeat(6,minmax(0,1fr)) [g] 1fr [h] 1fr [z];margin-bottom:18px}.vr.bs,#dlg .vr.bs,.vr.be,#dlg .vr.be{grid-template-columns:[k] repeat(10,minmax(0,1fr)) [g] 1fr [h] 1fr [z]}:is(.bs,.be) .c{grid-column:span 4!important}.be .c:nth-child(2){grid-column:span 7!important}.be .c:nth-child(3){grid-column:span 5!important}.be .c:nth-child(4){grid-column:span 12!important}.vr .c{grid-row:auto;grid-column:span 2;align-self:start}.vr .c::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mut);padding:2px 2px 1px}.vr .o output{line-height:38px}.vr .b.i{width:100%}}
+@media(max-width:620px){.vh{display:none}.vr,#dlg .vr{grid-template-columns:[k] repeat(6,minmax(0,1fr)) [g] 1fr [h] 1fr [z];margin-bottom:18px}.vr.bs,#dlg .vr.bs,.vr.be,#dlg .vr.be,.vr.sb,#dlg .vr.sb{grid-template-columns:[k] repeat(10,minmax(0,1fr)) [g] 1fr [h] 1fr [z]}:is(.bs,.be,.sb) .c{grid-column:span 4!important}.sb .c.w{grid-column:span 12!important}.sb .c:not(.w){grid-column:span 6!important}.be .c:nth-child(2){grid-column:span 7!important}.be .c:nth-child(3){grid-column:span 5!important}.be .c:nth-child(4){grid-column:span 12!important}.vr .c{grid-row:auto;grid-column:span 2;align-self:start}.vr .c::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mut);padding:2px 2px 1px}.vr .o output{line-height:38px}.vr .b.i{width:100%}}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px}.chips button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--ln);border-radius:20px;background:none;font-weight:600;cursor:pointer}.chips [aria-pressed=true]{background:var(--bp);color:#fff;border-color:var(--bp)}
 .md{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,2.1fr);gap:30px;align-items:start}.ls{border-top:2px solid var(--ink);max-height:72vh;overflow:auto}.ls button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--ln);padding:10px;cursor:pointer}.ls button:hover{background:var(--pn)}.ls [aria-current=true]{background:var(--bp)!important;color:#fff}.ls small{font-size:13.5px;opacity:.75;grid-column:1/-1}
 @media(max-width:860px){.md{grid-template-columns:minmax(0,1fr);gap:18px}.md .ls{max-height:290px}}
@@ -110,6 +112,7 @@ dialog:has(.vr){width:min(1100px,calc(100vw - 20px))}#dlg .vr{--k:78px}
 .pl2{display:grid;grid-template-columns:1fr 1fr;margin:0 calc(-1*max(16px,2.2vw));max-width:none!important;background:var(--bt)}.pl2 button{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:20px;padding:30px max(18px,2.2vw) 32px;border:0;background:none;color:#fff;text-align:start;cursor:pointer;transition:background-color .25s}.pl2 button+button{background:#0b4e69}
 .pl2 img{display:block;width:100%;height:clamp(210px,27vw,390px);object-fit:contain;transition:scale .45s cubic-bezier(.2,.8,.3,1)}.pl2 b{display:block;font-size:clamp(23px,2.5vw,33px);line-height:1.12}.pl2 .d{display:block;margin:9px 0 18px;max-width:46ch}.pl2 .g{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:99px;border:1px solid #8fb3c2;box-shadow:inset 0 0 0 1.5px #ffffff33;background:linear-gradient(180deg,#ffffff1f,#ffffff00 55%),#012c3f;font-weight:600;transition:scale .18s,background-color .18s}.pl2 button:focus-visible{outline:4px solid #f0b04a;outline-offset:-6px}.pl2 button:active .g{scale:.94}
 @media(hover:hover){.pl2 button:hover img{scale:1.045}.pl2 button:hover .g{background-color:#fff;color:#02435f;background-image:none}}@media(max-width:720px){.pl2{grid-template-columns:1fr}.pl2 button{gap:12px;padding-block:22px 26px}.bk{padding:26px 0 20px}.bk p{font-size:16px}}
+.tp3{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tp3 button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;border:1px solid var(--ln);border-radius:10px;background:var(--pn);color:inherit;text-align:start;cursor:pointer;transition:border-color .2s}.tp3 b{font-size:21px}.tp3 .u{font-weight:600;color:var(--in)}.tp3 .g{margin-top:auto;padding-top:10px;font-weight:600;color:var(--in);text-decoration:underline;text-underline-offset:4px}.tp3 button:hover{border-color:var(--in)}.tp3 button:focus-visible{outline:3px solid var(--in);outline-offset:2px}@media(max-width:640px){.tp3{grid-template-columns:1fr}}
 .lj{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 18px;align-items:center;width:100%;padding:13px 4px;border:0;border-bottom:1px solid var(--ln);background:none;text-align:start;cursor:pointer}.lj:hover{background:var(--pn)}.lj .mut{font-size:14.5px}.lj>b:last-child{min-width:130px;text-align:right}@media(max-width:560px){.lj{grid-template-columns:minmax(0,1fr) auto}.lj .tag{grid-row:2;grid-column:2;justify-self:end}}
 .fk4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px 30px}.fk4 b{display:block;font-size:20px;line-height:1.2;margin-bottom:4px}.fk4 span{color:var(--mut);font-size:15.5px}
 .fr{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 76px 150px 190px 130px 38px;gap:4px 8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--ln)}.fr input,.fr select{height:38px;padding:0 7px}.fr select{padding:0 4px;color:var(--in);font-weight:500}.fr input.n{text-align:right}.fr .k .lk{font-size:14px;color:var(--mut);padding:3px 2px 0;display:block;text-decoration:none}.fr .k .lk:hover{text-decoration:underline}.fr .kf{display:flex;align-items:center;gap:7px;margin-top:3px}.fr .kf span{margin:0;font-size:13.5px;flex:none}.fr .kf select{height:32px;width:auto;max-width:210px;font-size:14px}.fr output{display:block;text-align:right;line-height:38px;white-space:nowrap}.fr .h output{font-weight:600}.fr small{color:var(--mut)}.fr .hl{display:grid;grid-template-columns:minmax(0,1fr) 68px;gap:4px}.fr .b.i{min-height:38px;width:38px}.fh{font-size:13.5px;line-height:1.25;color:var(--mut);font-weight:600;align-items:end;text-align:right;padding-bottom:4px}.fh span:first-child,.fh span:nth-child(5){text-align:start}
@@ -361,19 +364,37 @@ function elemenBesi(e){let a0=0,S=0,P=0,bad=0;const L=(e.R||[]).map(r=>{const g=
     S+=(d>=12?q(u):0)+(db>=12?q(b):0);P+=(d<12?q(u):0)+(db<12?q(b):0);return{a,d,j,db,lb,u,b,m:u+b,q:q(u+b)}});
   return{L,S,P,q:S+P,bad}}
 /* baris tulangan di RAB: volume beton (vi uraian beton, atau vb diisi sendiri) x besi per m3 elemen e ; c: S >= 12 mm, P < 12 mm */
-let EB={},VB={},TOT={};
+let EB={},TOT={};
+/* VOLUME TERHUBUNG. Baris {iv: uraian sumber, g: yang diambil, f: faktor, m: pengurang} memakai ukuran uraian lain.
+   g kosong = volume uraian itu ; pj, ls, s2, s3, s4, n dihitung dari kolom ukurannya. Baris ber-ru hanya mengambil ruangan yang sama (RAB interior).
+   IX: id -> uraian, NX: id -> nomor seperti B.4, VOL: volume yang sudah dihitung ; null = sedang dihitung, jadi kalau ketemu lagi berarti berputar */
+let IX={},NX={},VOL={},CTX=null;
+const AMB={'':['Volume',''],n:['Banyaknya','bh'],pj:['Panjang',"m'"],ls:['Luas, panjang × lebar','m²'],s2:['Dua sisi samping','m²'],s3:['Dua sisi dan bawah','m²'],s4:['Keliling sisi','m²']};
+const polos=r=>r.e===undefined&&!r.tot&&r.iv===undefined;
+function volI(id){if(VOL[id]!==undefined)return VOL[id]||{v:0,bad:1};const it=IX[id];if(!it)return{v:0,bad:1,hilang:1};VOL[id]=null;let v=0,bad=0;for(const r of it.vol){const x=rowVal(r);v+=x.v;bad|=x.bad}return VOL[id]={v:r2(Math.max(0,v)),bad}}
+/* ukuran g dari satu baris biasa: panjang L, lebar l, tinggi t, tebal b */
+function ambil(r,g){const x=k=>{const e=ev(r[k]);return e.e||e.bad?null:e.v},p=x('p'),q=x('x'),l=x('l'),t=x('t'),b=x('b'),L=p===null&&q===null?null:(p||0)+(q||0),k=(x('n')??1)*(x('f')??1)*(r.m?-1:1);if(!DIM.some(a=>x(a)!==null))return 0;
+  return k*(g==='n'?1:g==='pj'?L||0:g==='ls'?(L||0)*(l||0):g==='s2'?(L||0)*2*(t||0):g==='s3'?(L||0)*(2*(t||0)+(l||0)):L===null?2*((l||0)+(b||0))*(t||0):2*(L+(l||0))*(t??b??0))}
+/* baris ber-ru mengambil ruangan yang sama ; kalau uraian sumbernya tidak dirinci per ruangan, seluruhnya */
+const cocokR=(it,r,a)=>!r.ru||a.ru===r.ru||!it.vol.some(b=>b.ru);
+function sambungVal(r){const it=IX[r.iv],x=ev(r.f),F=x.e?1:x.v,o={iv:1,V:0,F,v:0,u:0,c:0,bad:0};if(r.iv==='')return o;if(!it||x.bad)return{...o,bad:1,hilang:!it};
+  if(r.g||r.ru){if(VOL[r.iv]===null)return{...o,bad:1};const d=VOL[r.iv]===undefined;if(d)VOL[r.iv]=null;for(const a of it.vol)if(cocokR(it,r,a)){if(r.g){if(polos(a))o.V+=ambil(a,r.g)}else{const y=rowVal(a);o.V+=y.v;o.bad|=y.bad}}if(d)delete VOL[r.iv]}
+  else{const y=volI(r.iv);o.V=y.v;o.bad=y.bad}
+  o.v=(r.m?-1:1)*o.V*F;return o}
+/* uraian yang dibutuhkan satu uraian, dan semua yang bergantung padanya (agar tidak berputar) */
+const butuhI=it=>it.vol.flatMap(r=>r.iv!==undefined?[r.iv]:r.vi?[r.vi]:r.tot?TOT[r.tot]?.id||[]:[]);
+function bergantung(id){const S=new Set([id]);let n;do{n=S.size;for(const k in IX)if(!S.has(k)&&butuhI(IX[k]).some(a=>S.has(a)))S.add(k)}while(S.size>n);return S}
 /* baris jumlah otomatis (tot): seluruh beton struktur atau seluruh bekisting, tidak termasuk lantai kerja dan rabat */
 const JML={beton:['beton struktur','m³',['beton'],/^(1 m³ )?beton\b/i,/lantai kerja|rabat|pracetak|aspal/i],bekisting:['bekisting','m²',['bT','bS','bK','bB','bP','bG'],/bekisting/i,/bongkar/i]};
 const anggota=(it,k,A)=>{const[,u,pr,ya,bkn]=JML[k];return pr.includes(it.pr)||ya.test(it.n)&&!bkn.test(it.n)&&it.pr!=='bong'&&it.pr!=='vib'&&(!A[it.a]?it.u===u:A[it.a].u===u)};
-function jumlahV(p,k){const A=ahOf(p),o={v:0,L:[],id:[]};p.divs.forEach((d,i)=>d.items.forEach((it,j)=>{if(it.vol.some(r=>r.tot)||!anggota(it,k,A))return;o.v+=r2(Math.max(0,it.vol.reduce((s,r)=>s+rowVal(r).v,0)));o.L.push(abjad(i)+'.'+(j+1));o.id.push(it.id)}));o.v=r2(o.v);return o}
-function pakai(p){EB={};for(const e of p.besi||[])EB[e.id]=elemenBesi(e);VB={};const cari=new Set();p.divs.forEach(d=>d.items.forEach(i=>i.vol.forEach(r=>r.vi&&cari.add(r.vi))));
-  if(cari.size)p.divs.forEach(d=>d.items.forEach(i=>{if(cari.has(i.id))VB[i.id]=r2(Math.max(0,i.vol.reduce((s,r)=>s+(r.e===undefined&&!r.tot?rowVal(r).v:0),0)))}));
-  TOT={};for(const k in JML)if(p.divs.some(d=>d.items.some(i=>i.vol.some(r=>r.tot===k))))TOT[k]=jumlahV(p,k)}
-function besiVal(r){const E=EB[r.e],x=ev(r.vb),V=r.vi?VB[r.vi]:x.v,q=E?r.c==='S'?E.S:r.c==='P'?E.P:E.q:0,bad=r.e&&!E||r.vi&&V===undefined||!r.vi&&x.bad||E?.bad?1:0;
-  return{besi:1,V:V||0,q,bad,v:bad?0:(r.m?-1:1)*V*q,u:0,c:0}}
+function jumlahV(p,k){const A=ahOf(p),o={v:0,L:[],id:[]};p.divs.forEach((d,i)=>d.items.forEach((it,j)=>{if(it.vol.some(r=>r.tot)||!anggota(it,k,A))return;const y=volI(it.id);o.v+=y.v;o.bad|=y.bad;o.L.push(abjad(i)+'.'+(j+1));o.id.push(it.id)}));o.v=r2(o.v);return o}
+function pakai(p){CTX=p;EB={};for(const e of p.besi||[])EB[e.id]=elemenBesi(e);IX={};NX={};VOL={};TOT={};p.divs.forEach((d,i)=>d.items.forEach((it,j)=>{IX[it.id]=it;NX[it.id]=abjad(i)+'.'+(j+1)}));
+  for(const k in JML)if(p.divs.some(d=>d.items.some(i=>i.vol.some(r=>r.tot===k)))){TOT[k]={v:0,L:[],id:[],bad:1};TOT[k]=jumlahV(p,k)}}
+function besiVal(r){const E=EB[r.e],x=ev(r.vb),y=r.vi?volI(r.vi):0,V=r.vi?y.hilang?undefined:y.v:x.v,q=E?r.c==='S'?E.S:r.c==='P'?E.P:E.q:0,bad=r.e&&!E||r.vi&&V===undefined||!r.vi&&x.bad||E?.bad||y.bad?1:0;
+  return{besi:1,V:V||0,q,bad,v:bad&&!(y.bad&&!y.hilang)?0:(r.m?-1:1)*V*q,u:0,c:0}}
 const besiA=a=>!!a&&SAT0(a.u)==='kg'&&/penulangan|baja tulangan|besi tulangan/i.test(a.n)&&!/wire ?mesh|menaikkan|mengangkut|anyaman/i.test(a.n),SAT0=u=>String(u||'').toLowerCase();
 const adaBesi=(it,a)=>it.vol.some(r=>r.e!==undefined)||besiA(a);
-function rowVal(r){if(r.e!==undefined)return besiVal(r);if(r.tot){const v=TOT[r.tot]?.v||0;return{v:r.m?-v:v,u:0,c:0,bad:0}}let pj=0,ap=0,u=1,v=1,c=0,any=0,bad=0;for(const k of DIM){const x=ev(r[k]);if(x.bad)bad=1;if(x.e)continue;any=1;if(k==='p'||k==='x'){pj+=x.v;ap=1}else if(k==='n'||k==='f')v*=x.v;else{u*=x.v;c++}}
+function rowVal(r){if(r.e!==undefined)return besiVal(r);if(r.iv!==undefined)return sambungVal(r);if(r.tot){const v=TOT[r.tot]?.v||0;return{v:r.m?-v:v,u:0,c:0,bad:TOT[r.tot]?.bad?1:0}}let pj=0,ap=0,u=1,v=1,c=0,any=0,bad=0;for(const k of DIM){const x=ev(r[k]);if(x.bad)bad=1;if(x.e)continue;any=1;if(k==='p'||k==='x'){pj+=x.v;ap=1}else if(k==='n'||k==='f')v*=x.v;else{u*=x.v;c++}}
   if(ap){u*=pj;c++}v*=u;return{v:any&&!bad?(r.m?-v:v):0,u:c&&!bad?u:0,c,bad}}
 
 /* ---------- Perhitungan proyek ---------- */
@@ -437,6 +458,11 @@ const PRE={hemat:{nm:'Hemat',beton:'manual',mutu:20,dinding:'3.6.1.9',lantai:'3.
   standar:{nm:'Standar',beton:'molen',mutu:21,dinding:'3.6.1.8',lantai:'3.9.8.6',plafon:'3.5.2.1',atap:'3.1.3.7',pintu:'3.11.1.12',kloset:'3.18.3.1'},
   premium:{nm:'Premium',beton:'ready',mutu:25,dinding:'3.6.4.2',lantai:'3.9.5.3',plafon:'3.5.2.1',atap:'3.1.1.4',pintu:'3.11.1.17',kloset:'3.18.3.1'}};
 const Q0={jenis:'kost',P:15,L:9,n:2,h:3.5,s:3.5,kt:8,km:8,pondasi:'kombi',beton:'molen',mutu:21,dinding:'3.6.1.8',lantai:'3.9.8.6',plafon:'3.5.2.1',atap:'3.1.3.7',bentuk:'pelana',pintu:'3.11.1.12',kloset:'3.18.3.1',dur:26,ah:{}};
+/* template bangunan: ukuran dan susunan ruang ; spesifikasinya Standar */
+const TPL={r1:['Rumah 1 lantai','3 kamar tidur, 2 kamar mandi. Pondasi batu belah, atap limas.',{jenis:'rumah',P:10,L:8,n:1,h:3.5,s:3.5,kt:3,km:2,pondasi:'batu',bentuk:'limas',dur:16}],
+  r2:['Rumah 2 lantai','4 kamar tidur, 3 kamar mandi. Pondasi telapak dan batu belah, plat lantai beton, atap limas.',{jenis:'rumah',P:12,L:8,n:2,h:3.5,s:3.5,kt:4,km:3,pondasi:'kombi',bentuk:'limas',dur:24}],
+  kost:['Rumah kost 2 lantai','8 kamar dengan kamar mandi dalam. Pondasi telapak dan batu belah, atap pelana.',{jenis:'kost',P:15,L:9,n:2,h:3.5,s:3.5,kt:8,km:8,pondasi:'kombi',bentuk:'pelana',dur:26}]};
+const tplQ=k=>{const{nm,...s}=PRE.standar;return sehatQ({...Q0,...s,...TPL[k][2],ah:{}})},tplK=q=>Object.keys(TPL).find(k=>Object.entries(TPL[k][2]).every(([a,b])=>q[a]===b))||'';
 /* nilai pilihan versi lama */
 const QL={beton:{'D.07':'molen','D.05':'manual','D.08':'ready'},dinding:{'E.01':'3.6.1.8','E.03':'3.6.4.2','E.04':'3.6.5.2'},lantai:{'F.01':'3.9.8.6','F.02':'3.9.5.3'},plafon:{'G.02':'3.5.2.1','G.04':'3.5.2.1'},atap:{'H.02':'3.1.3.7','H.03':'3.1.3.8','H.04':'3.1.1.4'},kloset:{'J.01':'3.18.3.1','J.02':'3.18.3.2'}};
 const sehatQ=q=>{if(q?.int)return sehatI(q);q={...Q0,...q,ah:{...(q?.ah||{})}};delete q.bek;for(const k in QL)q[k]=QL[k][q[k]]||q[k];for(const k of['jenis','pondasi','beton','dinding','lantai','plafon','atap','bentuk','pintu','kloset'])if(!OPT[k][q[k]])q[k]=Q0[k];if(!BT[q.beton][q.mutu])q.mutu=21;return q};
@@ -464,7 +490,9 @@ function rancang(q){if(q.int)return rancangI(q);
   const R=(k,o={},m)=>({k,p:z(o.p),x:z(o.x),l:z(o.l),t:z(o.t),b:z(o.b),n:z(o.n??1),f:z(o.f),...(m?{m:1}:{})});
   /* sumbu Y = panjang bangunan, sumbu X = lebar bangunan. Banyaknya sama: satu baris, sumbu Y + sumbu X */
   const AX=(k,ny,nx,o={})=>ny===nx?[R(k,{...o,p:P,x:L,n:ny})]:[R(k+', sumbu Y',{...o,p:P,n:ny}),R(k+', sumbu X',{...o,x:L,n:nx})];
-  const I=(n,a,...vol)=>({id:uid(),n,a:ahPeran(q,a),pr:a,vol}),cm=x=>x/100,sk=([b,t])=>r2(2*(cm(b)+cm(t))-.1);
+  const I=(n,a,...vol)=>({id:uid(),n,a:ahPeran(q,a),pr:a,vol}),
+    /* baris terhubung ke uraian it ; B_ bagian lantai ke-i dari jumlah seluruh lantai */
+    H=(k,it,o={},m)=>({k,iv:it.id,g:o.g||'',f:z(o.f),...(m?{m:1}:{})}),B_=(a,t,f='')=>a===t?f:(f?f+'*':'')+`${a}/${t}`,cm=x=>x/100,sk=([b,t])=>r2(2*(cm(b)+cm(t))-.1);
   const lt=i=>n>1?` lantai ${i+1}`:'',each=f=>Array.from({length:n},(_,i)=>f(i));
   const pu=gud||q.jenis==='ruko'?0:1,rd=gud||q.jenis==='ruko'?1:0,pk=kt+(gud?0:n),J=gud?4:kt+2*n;
   const hw=r2(h-(F?.35:.2)),LK=P*L*n,tg=n-1,ft=S.ft[0],N=x=>nx(x,3),Af=`${N(P)}+1,6`,Bf=`${N(L)}+1,6`,D=[],bln=Math.max(1,Math.round(q.dur/4.3));
@@ -475,15 +503,13 @@ function rancang(q){if(q.int)return rancangI(q);
     I('Air kerja dan listrik kerja','kerja',R('Selama pelaksanaan',{n:bln})),
     ...(F?[I('Scaffolding','scaf',...AX('Bidang ÷ 3,06 m², 2 bulan','2*2','2*2',{t:n*h,f:'1/3,06'}))]:[])]]);
   const tp=kombi?1.5:0,fa=d=>`${N(ft)}+${d}`;
-  D.push(['Pekerjaan tanah dan pondasi',[
-    I('Galian tanah pondasi batu belah','gali1',...jalur('Jalur pondasi',{l:'(0,8+0,7)/2',t:.75})),
-    ...(kombi?[I('Galian tanah pondasi telapak','gali2',R(`Telapak ${N(ft)} × ${N(ft)} m + ruang kerja`,{n:g.K,p:fa('0,4'),l:fa('0,4'),t:tp}))]:[]),
-    I('Urugan pasir bawah pondasi','pasir',...jalur('Jalur pondasi',{l:.7,b:.05}),...(kombi?[R('Bawah telapak',{n:g.K,p:fa('0,2'),l:fa('0,2'),b:.05})]:[])),
-    I('Pasangan batu kosong (aanstamping)','aanst',...jalur('Jalur pondasi',{l:.7,b:.15})),
-    I('Pondasi batu belah','pond',...jalur('Trapesium atas 0,3 bawah 0,6',{l:'(0,3+0,6)/2',t:.6})),
-    I('Urugan kembali bekas galian','kembali',...jalur('⅓ galian jalur pondasi',{l:'(0,8+0,7)/2',t:.75,f:'1/3'}),...(kombi?[R('⅔ galian telapak',{n:g.K,p:fa('0,4'),l:fa('0,4'),t:tp,f:'2/3'})]:[])),
-    I('Urugan tanah peninggian lantai','tanah',R('Luas lantai dasar',{...lt0,b:.2})),
-    I('Pemadatan tanah urugan','padat',R('Luas lantai dasar',{...lt0,b:.2})),
+  const gal1=I('Galian tanah pondasi batu belah','gali1',...jalur('Jalur pondasi',{l:'(0,8+0,7)/2',t:.75})),gal2=kombi&&I('Galian tanah pondasi telapak','gali2',R(`Telapak ${N(ft)} × ${N(ft)} m + ruang kerja`,{n:g.K,p:fa('0,4'),l:fa('0,4'),t:tp})),
+    psr=I('Urugan pasir bawah pondasi','pasir',...jalur('Jalur pondasi',{l:.7,b:.05}),...(kombi?[R('Bawah telapak',{n:g.K,p:fa('0,2'),l:fa('0,2'),b:.05})]:[])),
+    aan=I('Pasangan batu kosong (aanstamping)','aanst',...jalur('Jalur pondasi',{l:.7,b:.15})),pnd=I('Pondasi batu belah','pond',...jalur('Trapesium atas 0,3 bawah 0,6',{l:'(0,3+0,6)/2',t:.6})),
+    kbl=I('Urugan kembali bekas galian','kembali',H('Galian jalur pondasi',gal1),...(kombi?[H('Galian telapak',gal2)]:[]),H('Pasir urug',psr,{},1),H('Aanstamping',aan,{},1),H('Pondasi batu belah',pnd,{},1)),
+    tnh=I('Urugan tanah peninggian lantai','tanah',R('Luas lantai dasar',{...lt0,b:.2}));
+  D.push(['Pekerjaan tanah dan pondasi',[gal1,...(kombi?[gal2]:[]),psr,aan,pnd,kbl,tnh,
+    I('Pemadatan tanah urugan','padat',H('Urugan tanah',tnh)),
     I('Urugan pasir bawah lantai','pasir',R('Luas lantai dasar',{...lt0,b:.05}))]]);
   /* ib: uraian beton yang volumenya dipakai ; el: baris elemen di Pembesian */
   const E=[],BE=[],besi=(nm,ib,n,el,plat)=>{const e={id:uid(),n,R:el},x=elemenBesi(e),k=['S','P'].filter(c=>x[c]>0);BE.push(e);k.forEach(c=>E.push(I(`Tulangan ${nm}${k.length>1?c==='P'?' < 12 mm':' ≥ 12 mm':''}`,(plat?'s':'t')+c,{k:ib.n,vi:ib.id,vb:'',e:e.id,c:k.length>1?c:''})))};
@@ -491,62 +517,62 @@ function rancang(q){if(q.int)return rancangI(q);
   /* pelat per 1 m lebar: dua lapis, lapis pertama bertekuk di tepi */
   const pelat=(t,d,db=d)=>[bl({k:'Lapis 1',a:`${t}*1`,d:z(d),j:'1/0,15',db:z(db),pb:`0,03*2+(1-0,04)+(${t}-0,04)*2*2`,jb:'1/0,15'}),bl({k:'Lapis 2',d:z(d),j:`${t}/0,15`,db:z(db),pb:'0,03*2+(1-0,04)*2',jb:'1/0,15'})];
   const batang=([b,t,j,d],k='Tulangan dan beugel')=>[bl({k,a:`${N(cm(b))}*${N(cm(t))}`,d:z(d),j:z(j),db:'8',pb:bgl(N(cm(b)),N(cm(t))),jb:'1/0,15'})];
-  if(kombi){E.push(I('Lantai kerja bawah telapak','lk',R('Telapak + 10 cm keliling',{n:g.K,p:fa('0,2'),l:fa('0,2'),b:.05})),
-    I('Beton pondasi telapak','beton',R(`Telapak ${N(ft*100)} × ${N(ft*100)} × ${N(S.ft[1]*100)} cm`,{n:g.K,p:ft,l:ft,b:S.ft[1]})));
+  let btl;if(kombi){const lk=I('Lantai kerja bawah telapak','lk',R('Telapak + 10 cm keliling',{n:g.K,p:fa('0,2'),l:fa('0,2'),b:.05}));
+    btl=I('Beton pondasi telapak','beton',R(`Telapak ${N(ft*100)} × ${N(ft*100)} × ${N(S.ft[1]*100)} cm`,{n:g.K,p:ft,l:ft,b:S.ft[1]}));E.push(lk,btl);kbl.vol.push(H('Lantai kerja telapak',lk,{},1),H('Beton telapak',btl,{},1));
     {const[,tf,d]=S.ft,w=N(ft),o={d:z(d),j:`${w}/0,15`,db:z(d),jb:'1/0,15*2'};besi('pondasi telapak',E.at(-1),`Pondasi telapak ${N(ft*100)} × ${N(ft*100)} × ${N(tf*100)}`,[bl({k:'Lapis 1',a:`${w}*${N(tf)}`,...o,pb:`0,03*2+(${w}-0,04)+(${N(tf)}-0,04)*2`}),bl({k:'Lapis 2',...o,pb:`0,03*2+(${w}-0,04)`})],1)}
-    E.push(I('Bekisting pondasi telapak','bT',R('Keliling telapak',{n:`2*${g.K}`,p:ft,x:ft,t:S.ft[1]})))}
-  const blk=(nm,tl,s,b,pl)=>{const ib=tb(I(`Beton ${nm} ${s[0]}/${s[1]}`,'beton',...AX('Jalur '+nm,jy*tl,jx*tl,{l:cm(s[0]),t:cm(s[1])})));besi(nm,ib,`${nm[0].toUpperCase()+nm.slice(1)} ${s[0]}/${s[1]}`,batang(s));E.push(I(`Bekisting ${nm}`,b,...AX('Dua sisi samping'+(pl?' dan bawah':''),jy*tl,jx*tl,{l:pl?`2*${N(cm(s[1]))}+${N(cm(s[0]))}`:`2*${N(cm(s[1]))}`})))};
+    E.push(I('Bekisting pondasi telapak','bT',H('Keliling telapak',btl,{g:'s4'})))}
+  const blk=(nm,tl,s,b,pl)=>{const ib=tb(I(`Beton ${nm} ${s[0]}/${s[1]}`,'beton',...AX('Jalur '+nm,jy*tl,jx*tl,{l:cm(s[0]),t:cm(s[1])})));besi(nm,ib,`${nm[0].toUpperCase()+nm.slice(1)} ${s[0]}/${s[1]}`,batang(s));E.push(I(`Bekisting ${nm}`,b,H(pl?'Dua sisi dan bawah':'Dua sisi samping',ib,{g:pl?'s3':'s2'})))};
   blk('sloof',1,S.sl,'bS');
   const hk=`${n}*${N(h)}${kombi?'+1,2':''}`,ko=S.ko;
-  besi('kolom',tb(I(`Beton kolom ${ko[0]}/${ko[1]}`,'beton',R(`${g.K} kolom`,{n:g.K,t:hk,l:cm(ko[0]),b:cm(ko[1])}))),`Kolom ${ko[0]}/${ko[1]}`,batang(ko));
-  E.push(I('Bekisting kolom','bK',R('Empat sisi',{n:g.K,t:hk,l:`4*${N(cm(ko[0]))}`})));
+  const bko=tb(I(`Beton kolom ${ko[0]}/${ko[1]}`,'beton',R(`${g.K} kolom`,{n:g.K,t:hk,l:cm(ko[0]),b:cm(ko[1])})));besi('kolom',bko,`Kolom ${ko[0]}/${ko[1]}`,batang(ko));
+  E.push(I('Bekisting kolom','bK',H('Empat sisi',bko,{g:'s4'})));if(kombi)kbl.vol.push(H('Kolom di dalam tanah',bko,{f:`(${N(tp)}-0,1-${N(S.ft[1])})/(${hk})`},1));
   E.push(I('Kolom praktis 11/11','prak',R('Tiap 3 m dinding dalam',{n:Math.max(2,Math.round(g.di*n/3)),t:h})));
   if(F){blk('balok lantai',tg,S.ba,'bB',1);const lub={n:tg,p:3,l:2};
-    E.push(I('Beton plat lantai 12 cm','beton',R('Luas plat',{...lt0,n:tg,b:.12}),R('Lubang tangga',{...lub,b:.12},1)));besi('plat lantai',E.at(-1),'Plat lantai 12 cm',pelat('0,12',10),1);
-    E.push(I('Bekisting plat lantai','bP',R('Bidang bawah plat',{...lt0,n:tg}),R('Lubang tangga',lub,1)),
+    const bpl=tb(I('Beton plat lantai 12 cm','beton',R('Luas plat',{...lt0,n:tg,b:.12}),R('Lubang tangga',{...lub,b:.12},1)));besi('plat lantai',bpl,'Plat lantai 12 cm',pelat('0,12',10),1);
+    E.push(I('Bekisting plat lantai','bP',H('Bidang bawah plat',bpl,{g:'ls'})),
       I('Beton tangga dan bordes','beton',R('Plat miring',{n:`2*${tg}`,p:2.6,l:1,b:.14}),R('Bordes',{n:tg,p:2.1,l:1,b:.14}),R('Anak tangga',{n:`18*${tg}`,p:1,l:.28,t:'0,18/2'})));
     besi('tangga',E.at(-1),'Tangga dan bordes',[bl({k:'Anak tangga',a:'1*0,28',d:'13',j:'6',db:'8',pb:bgl('0,28','0,18'),jb:'1/0,15'}),bl({k:'Plat tangga',a:'0,14*1',d:'13',j:'1/0,15',db:'8',pb:'0,03*2+(1-0,04)+(0,14-0,04)*2*2',jb:'1/0,15'})],1);
     E.push(I('Bekisting tangga','bG',R('Bidang bawah',{n:tg,p:'2*2,6+2,1',l:1}),R('Sisi dan tanjakan',{n:`18*${tg}`,l:1,t:.18})))}
   blk('ring balok',1,S.ri,'bB');
-  if(dak){E.push(I('Beton dak atap 10 cm','beton',R('Luas dak',{...lt0,b:.1})));besi('dak atap',E.at(-1),'Dak atap 10 cm',pelat('0,1',8),1);E.push(I('Bekisting dak atap','bP',R('Bidang bawah dak',lt0)))}
+  if(dak){const bdk=tb(I('Beton dak atap 10 cm','beton',R('Luas dak',{...lt0,b:.1})));besi('dak atap',bdk,'Dak atap 10 cm',pelat('0,1',8),1);E.push(I('Bekisting dak atap','bP',H('Bidang bawah dak',bdk,{g:'ls'})))}
   E.push(I('Pemadatan beton dengan vibrator','vib',{k:'Seluruh beton struktur',tot:'beton'}),I('Bongkar bekisting','bong',{k:'Seluruh bekisting',tot:'bekisting'}));
   D.push(['Pekerjaan struktur beton',E]);
   const bg=(t,i)=>Math.round(t/n*(i+1))-Math.round(t/n*i),pj=i=>({pu:i?0:pu,rd:i?0:rd,pk:bg(pk,i),km:bg(km,i),J:bg(J,i)});
   const rdl=gud?4:3,rdt=gud?3.5:2.7;
-  const buka=(o,s)=>[o.pu&&R('Pintu utama',{n:s*o.pu,l:1.6,t:2.2},1),o.rd&&R('Rolling door',{n:s*o.rd,l:rdl,t:rdt},1),o.pk&&R('Pintu kamar/ruang',{n:s*o.pk,l:.9,t:2.1},1),o.km&&R('Pintu KM',{n:s*o.km,l:.7,t:2},1),o.J&&R('Jendela',{n:s*o.J,l:1.2,t:1.4},1)].filter(Boolean);
+  /* pintu dan jendela dibuat lebih dulu: luasnya mengurangi dinding, jumlahnya menentukan kusen, kunci, engsel, dan kait angin */
+  const Pu=pu&&I('Pintu utama dobel','ptu',R('Daun 1,6 × 2,2 m',{n:pu,l:1.6,t:2.2})),Ro=rd&&I('Rolling door','roll',R('Bukaan depan',{n:rd,l:rdl,t:rdt})),Pk=pk&&I('Pintu kamar dan ruang','pkm',R('Daun 0,9 × 2,1 m',{n:pk,l:.9,t:2.1})),Pm=km&&I('Pintu KM','pkmm',R('Unit',{n:km})),Jd=I('Jendela kaca rangka aluminium','jdl',R('1,2 × 1,4 m',{n:J,l:1.2,t:1.4}));
+  const buka=o=>[o.pu&&H('Pintu utama',Pu,{},1),o.rd&&H('Rolling door',Ro,{},1),o.pk&&H('Pintu kamar/ruang',Pk,{f:B_(o.pk,pk)},1),o.km&&H('Pintu KM 0,7 × 2 m',Pm,{g:'n',f:B_(o.km,km,'0,7*2')},1),o.J&&H('Jendela',Jd,{f:B_(o.J,J)},1)].filter(Boolean);
   const luar=(s,k='Dinding luar')=>AX(k,2*s,2*s,{t:hw});
-  const wall=(i,s)=>[...luar(s),g.di&&R('Dinding dalam, kedua arah',{n:s,p:g.di,t:hw}),pj(i).km&&R('Sekat KM',{n:s*pj(i).km,p:3.5,t:2.4})].filter(Boolean).concat(buka(pj(i),s));
-  const W=[];each(i=>{W.push(I('Pasangan dinding'+lt(i),'ddg',...wall(i,1)))});
-  each(i=>W.push(I('Plesteran dinding'+lt(i),'plst',...wall(i,2))));
-  each(i=>W.push(I('Acian dinding'+lt(i),'aci',...wall(i,2),...(pj(i).km?[R('Bidang keramik KM',{n:pj(i).km,p:7,t:1.8},1)]:[]))));
-  if(km)W.push(I('Keramik dinding KM tinggi 1,8 m','kdd',R('Keliling KM 1,5 × 2 m',{n:km,p:7,t:1.8}),R('Pintu KM',{n:km,l:.7,t:1.8},1)));
-  D.push(['Pekerjaan dinding',W]);
-  const pl=r2((g.ext+2*g.di)*n-pk*1.8-km*.7);
+  const wall=i=>[...luar(1),g.di&&R('Dinding dalam, kedua arah',{p:g.di,t:hw}),pj(i).km&&R('Sekat KM',{n:pj(i).km,p:3.5,t:2.4})].filter(Boolean).concat(buka(pj(i)));
+  const kdd=km&&I('Keramik dinding KM tinggi 1,8 m','kdd',R('Keliling KM 1,5 × 2 m',{n:km,p:7,t:1.8}),H('Pintu KM 0,7 × 1,8 m',Pm,{g:'n',f:'0,7*1,8'},1)),dd=each(i=>I('Pasangan dinding'+lt(i),'ddg',...wall(i))),ps=each(i=>I('Plesteran dinding'+lt(i),'plst',H('Dua sisi dinding',dd[i],{f:2}))),ac=each(i=>I('Acian dinding'+lt(i),'aci',H('Plesteran',ps[i]),...(pj(i).km?[H('Keramik dinding KM',kdd,{f:B_(pj(i).km,km)},1)]:[])));
+  D.push(['Pekerjaan dinding',[...dd,...ps,...ac,...(kdd?[kdd]:[])]]);
+  const ltk=km&&I('Lantai KM antislip','ltk',R('KM 1,5 × 2 m',{n:km,p:1.5,l:2}));
   D.push(['Pekerjaan lantai',[I('Rabat beton lantai dasar 5 cm','lk',R('Luas lantai dasar',{...lt0,b:.05})),
-    ...(gud?[]:[...each(i=>I('Penutup lantai'+lt(i),'lt',R('Luas lantai',lt0),...(pj(i).km?[R('Area KM',{n:pj(i).km,p:1.5,l:2},1)]:[]),...(i?[R('Lubang tangga',{p:3,l:2},1)]:[]))),
-    ...(km?[I('Lantai KM antislip','ltk',R('KM 1,5 × 2 m',{n:km,p:1.5,l:2}))]:[]),I('Plint lantai','plint',R('Keliling ruang dikurangi pintu',{p:pl}))])]]);
-  if(!gud)D.push(['Pekerjaan plafon',[I('Rangka plafon','rpl',R('Luas plafon',{...lt0,n})),I('Penutup plafon','plf',R('Luas plafon',{...lt0,n})),I('List plafon','lis',R('Keliling ruang',{n,p:r2(g.ext+2*g.di)}))]]);
+    ...(gud?[]:[...each(i=>I('Penutup lantai'+lt(i),'lt',R('Luas lantai',lt0),...(pj(i).km?[H('Lantai KM',ltk,{f:B_(pj(i).km,km)},1)]:[]),...(i?[R('Lubang tangga',{p:3,l:2},1)]:[]))),
+    ...(km?[ltk]:[]),I('Plint lantai','plint',R('Keliling ruang',{n,p:r2(g.ext+2*g.di)}),...(pk?[H('Pintu kamar/ruang, dua sisi',Pk,{g:'n',f:'2*0,9'},1)]:[]),...(km?[H('Pintu KM',Pm,{g:'n',f:'0,7'},1)]:[]))])]]);
+  const rpl=I('Rangka plafon','rpl',R('Luas plafon',{...lt0,n})),plf=I('Penutup plafon','plf',H('Rangka plafon',rpl));
+  if(!gud)D.push(['Pekerjaan plafon',[rpl,plf,I('List plafon','lis',R('Keliling ruang',{n,p:r2(g.ext+2*g.di)}))]]);
   const lu=q.bentuk==='limas',mi=q.bentuk==='miring',ms=`Bidang atap miring ${mi?15:30}°, teritis 0,8 m`,bA={p:Af,l:Bf,f:mi?'1/0,966':'1/0,866'},ls=o=>[R('Keliling tritisan',{n:2,p:Af,x:Bf,...o})],pj2=P>=L,sm=v=>pj2?{p:v}:{x:v};
+  const rat=I('Rangka atap','rat',R(ms,bA)),lsp=I('Lisplank','lsp',...ls());
   D.push(['Pekerjaan atap',dak?[I('Waterproofing dak','wp',R('Luas dak',lt0),...AX('Naik parapet 20 cm',2,2,{t:.2})),I('Talang tegak PVC 3 inci','pb',R('Empat titik',{n:4,t:n*h}))]:
-    [I('Rangka atap','rat',R(ms,bA)),I('Penutup atap','atp',R(ms,bA)),
+    [rat,I('Penutup atap','atp',H('Rangka atap',rat)),
      I(lu?'Nok dan jurai':'Nok atap','nok',...(mi?[]:[lu?R('Nok',sm(Math.max(.5,Math.abs(P-L)))):R('Nok',sm(Math.max(P,L)+1.6))]),...(lu?[R('Jurai',{n:4,p:r2((Math.min(P,L)/2+.8)*Math.sqrt(2+1/3))})]:[])),
-     I('Lisplank','lsp',...ls()),I('Talang horizontal','tal',R('Sisi datar atap',{n:mi?1:2,...sm(Math.max(P,L)+1.6)}))]]);
-  const O=[I('Kusen pintu dan jendela','kus',...(pu?[R('Pintu utama',{n:pu,p:'2*2,2+1,6'})]:[]),...(pk?[R('Pintu kamar/ruang',{n:pk,p:'2*2,1+0,9'})]:[]),R('Jendela 1,2 × 1,4 m',{n:J,p:'2*1,2+3*1,4'}))];
-  if(pu)O.push(I('Pintu utama dobel','ptu',R('Daun 1,6 × 2,2 m',{n:pu,l:1.6,t:2.2})));if(rd)O.push(I('Rolling door','roll',R('Bukaan depan',{l:rdl,t:rdt})));
-  if(pk)O.push(I('Pintu kamar dan ruang','pkm',R('Daun 0,9 × 2,1 m',{n:pk,l:.9,t:2.1})));if(km)O.push(I('Pintu KM','pkmm',R('Unit',{n:km})));
-  if(pu+pk)O.push(I('Kunci tanam','kun',R('Tiap pintu',{n:pu+pk})),I('Engsel pintu','eng',...(pu?[R('Pintu utama',{n:6*pu})]:[]),...(pk?[R('3 buah tiap pintu',{n:`3*${pk}`})]:[])));
-  O.push(I('Jendela kaca rangka aluminium','jdl',R('1,2 × 1,4 m',{n:J,l:1.2,t:1.4})),I('Engsel jendela','ejd',R('2 daun, 2 engsel',{n:`4*${J}`})),I('Kait angin','kait',R('2 buah tiap jendela',{n:`2*${J}`})));
+     lsp,I('Talang horizontal','tal',R('Sisi datar atap',{n:mi?1:2,...sm(Math.max(P,L)+1.6)}))]]);
+  const bn=(k,it,f)=>H(k,it,{g:'n',f}),O=[I('Kusen pintu dan jendela','kus',...(pu?[bn('Pintu utama, 2 tiang dan ambang',Pu,'2*2,2+1,6')]:[]),...(pk?[bn('Pintu kamar/ruang, 2 tiang dan ambang',Pk,'2*2,1+0,9')]:[]),bn('Jendela, 2 ambang dan 3 tiang',Jd,'2*1,2+3*1,4'))];
+  O.push(...[Pu,Ro,Pk,Pm].filter(Boolean));
+  if(pu+pk)O.push(I('Kunci tanam','kun',...(pu?[bn('Pintu utama',Pu)]:[]),...(pk?[bn('Pintu kamar/ruang',Pk)]:[])),I('Engsel pintu','eng',...(pu?[bn('6 buah tiap pintu utama',Pu,6)]:[]),...(pk?[bn('3 buah tiap pintu',Pk,3)]:[])));
+  O.push(Jd,I('Engsel jendela','ejd',bn('2 daun, 2 engsel',Jd,4)),I('Kait angin','kait',bn('2 buah tiap jendela',Jd,2)));
   D.push(['Pekerjaan pintu dan jendela',O]);
-  const gr=Math.ceil(km/5),u1=(k,n)=>R(k,{n}),pp=(k,n,p)=>R(k,{n,p});
-  if(km)D.push(['Pekerjaan sanitasi dan plambing',[I('Kloset','klo',u1('Tiap KM',km)),I('Shower set','shw',u1('Tiap KM',km)),I('Kran air ½ inci','krn',u1('Tiap KM',km),u1('Dapur dan halaman',2)),I('Floor drain','fd',u1('Tiap KM',km)),
-    I('Wastafel','wst',u1('Per lantai',n)),I('Pipa air bersih ½ inci','pa',pp('Cabang tiap KM',km,8),pp('Pipa utama',1,`${N(P)}+${N(L)}+${N(n*h)}`)),I('Pipa air kotor 4 inci','pk',pp('Cabang tiap KM',km,3),pp('Ke septic tank',1,`${N(P)}+${N(n*h)}`)),I('Pipa air bekas 3 inci','pb',pp('Cabang tiap KM',km,4),pp('Ke resapan',1,`${N(P)}+${N(n*h)}`)),
+  const klo=km&&I('Kloset','klo',R('Tiap KM',{n:km})),gr=Math.ceil(km/5),u1=(k,n)=>R(k,{n}),pp=(k,n,p)=>R(k,{n,p});
+  if(km)D.push(['Pekerjaan sanitasi dan plambing',[klo,I('Shower set','shw',H('Tiap kloset',klo)),I('Kran air ½ inci','krn',H('Tiap kloset',klo),u1('Dapur dan halaman',2)),I('Floor drain','fd',H('Tiap kloset',klo)),
+    I('Wastafel','wst',u1('Per lantai',n)),I('Pipa air bersih ½ inci','pa',H('Cabang 8 m tiap kloset',klo,{f:8}),pp('Pipa utama',1,`${N(P)}+${N(L)}+${N(n*h)}`)),I('Pipa air kotor 4 inci','pk',H('Cabang 3 m tiap kloset',klo,{f:3}),pp('Ke septic tank',1,`${N(P)}+${N(n*h)}`)),I('Pipa air bekas 3 inci','pb',H('Cabang 4 m tiap kloset',klo,{f:4}),pp('Ke resapan',1,`${N(P)}+${N(n*h)}`)),
     I('Septic tank biofilter','sep',u1('1 unit per 5 KM',gr)),I('Sumur resapan','res',u1('Unit',gr)),I('Tandon air','tdn',u1('1 unit per 5 KM',gr)),I('Pompa air','pmp',u1('Unit',1))]]);
   const tl=gud?Math.ceil(LK/25):kt+km+5*n+2*Math.max(0,n-1),sk2=gud?6:`${kt}*2+4*${n}`;
-  D.push(['Pekerjaan listrik',[I('Instalasi titik lampu','ilp',u1(gud?'1 titik per 25 m²':'Kamar, KM, ruang bersama, teras',tl)),I('Lampu LED','lmp',u1('Tiap titik',tl)),I('Saklar','skl',u1('6 dari 10 titik lampu',Math.ceil(tl*.6))),I('Instalasi stop kontak','isk',u1(gud?'Dinding':'2 per kamar, 4 per lantai',sk2)),I('Stop kontak','stk',u1('Tiap titik',sk2)),I('Box MCB','mcb',u1('Per lantai',n)),I('Grounding','gnd',u1('Unit',1))]]);
-  const jn=R('Jendela',{n:J,l:1.2,t:1.4},1);
-  D.push(['Pekerjaan pengecatan',[I('Cat dinding luar','cl',...luar(n),jn,...(pu?[R('Pintu utama',{l:1.6,t:2.2},1)]:[])),
-    I('Cat dinding dalam','cd',...luar(n,'Sisi dalam dinding luar'),...(g.di?[R('Dinding dalam dua sisi',{n:2*n,p:g.di,t:hw})]:[]),{...jn},...(pk?[R('Pintu dua sisi',{n:2*pk,l:.9,t:2.1},1)]:[])),
-    ...(!gud?[I('Cat plafon','cp',R('Luas plafon',{...lt0,n}))]:[]),...(dak?[]:[I('Cat lisplank','cls',...ls({t:.2}))])]]);
+  const ilp=I('Instalasi titik lampu','ilp',u1(gud?'1 titik per 25 m²':'Kamar, KM, ruang bersama, teras',tl)),isk=I('Instalasi stop kontak','isk',u1(gud?'Dinding':'2 per kamar, 4 per lantai',sk2));
+  D.push(['Pekerjaan listrik',[ilp,I('Lampu LED','lmp',H('Tiap titik lampu',ilp)),I('Saklar','skl',u1('6 dari 10 titik lampu',Math.ceil(tl*.6))),isk,I('Stop kontak','stk',H('Tiap titik stop kontak',isk)),I('Box MCB','mcb',u1('Per lantai',n)),I('Grounding','gnd',u1('Unit',1))]]);
+  const cl=I('Cat dinding luar','cl',...luar(n),H('Jendela',Jd,{},1),...(Pu?[H('Pintu utama',Pu,{},1)]:[]),...(Ro?[H('Rolling door',Ro,{},1)]:[]));
+  D.push(['Pekerjaan pengecatan',[cl,I('Cat dinding dalam','cd',...ac.map((a,i)=>H('Acian dinding'+lt(i),a)),H('Cat dinding luar',cl,{},1)),
+    ...(!gud?[I('Cat plafon','cp',H('Penutup plafon',plf))]:[]),...(dak?[]:[I('Cat lisplank','cls',H('Lebar 20 cm',lsp,{f:.2}))])]]);
   D.push(['Pekerjaan akhir',[I('Pembersihan akhir dan serah terima','akhir',R('Luas bangunan',{...lt0,n}))]]);
   /* waktu: [mulai, lama] sebagai bagian dari durasi */
   const T={'Pekerjaan persiapan':[0,.1],'Pekerjaan tanah dan pondasi':[.04,.18],'Pekerjaan struktur beton':[.14,.38],'Pekerjaan dinding':[.34,.36],'Pekerjaan atap':[.5,.18],'Pekerjaan pintu dan jendela':[.6,.25],'Pekerjaan sanitasi dan plambing':[.5,.35],'Pekerjaan listrik':[.5,.38],'Pekerjaan plafon':[.64,.2],'Pekerjaan lantai':[.66,.24],'Pekerjaan pengecatan':[.76,.2],'Pekerjaan akhir':[.95,.05]};
@@ -557,7 +583,7 @@ const baruDari=it=>{if(it.a==='D.15'){const n=it.n.toLowerCase();return C_(/tela
 /* analisa lama yang tetap ditawarkan karena tidak ada di SE 47/2026 */
 const LUAR=['A.04','A.05','J.10','N.01','G.04','I.02','I.03'];
 const durasi=q=>Math.max(8,Math.min(60,Math.round(9+q.P*q.L*q.n*.05+q.n*2)));
-function proyek(nama,q,o={}){const D=q?rancang(q):[];return{id:uid(),v:5,nama,lokasi:'',pemilik:'',tahun:String(new Date().getFullYear()),penyusun:'',periksa:'',setuju:'',upd:Date.now(),
+function proyek(nama,q,o={}){const D=q?rancang(q):[];return{id:uid(),v:6,kt:1,nama,lokasi:'',pemilik:'',tahun:String(new Date().getFullYear()),penyusun:'',periksa:'',setuju:'',upd:Date.now(),
   set:{buk:10,ppn:11,smkk:!q?.int,fu:1,fb:1,fa:1,bh:1,bt:1000},q:clone(q),hg:{},res:{},ah:{},real:{},
   smkk:SMKK.map((n,i)=>({n,u:['set','kali','set','ls','OB','set','ls','OJ','ls'][i],v:[1,2,10,1,0,1,1,0,1][i],h:[500000,350000,375000,2500000,5500000,850000,600000,750000,1500000][i]})),
   divs:D,besi:D.besi||[],...o}}
@@ -901,14 +927,16 @@ function rancangI(q){const z=v=>v===undefined||v===''?'':typeof v==='number'?nx(
   if(q.trip&&total)taruh('siap',{id:'siap.mob',n:'Mobilisasi dan demobilisasi',a:'IN.9.01',pr:'u',vol:[R('Angkut material dan furnitur',{n:q.trip})]});if(q.air)taruh('siap',{id:'siap.air',n:'Air kerja dan listrik kerja',a:'A.04',pr:'u',vol:[R('Selama pelaksanaan',{n:Math.max(1,Math.round(q.dur/4.3))})]});
   const F={};
   q.R.forEach(r=>{const{P,L,T}=r,w=r.w,ru=r.id,N=nmR(r);
-    const A=(k,...vol)=>{vol=vol.filter(Boolean);if(!w[k]||!vol.length)return;const id=k+'.'+w[k],it=ada[id]??=taruh(PKI[k][1],{id,n:nm(k,w[k]),a:w[k],pr:k,vol:[]});it.vol.push(...vol)},V=(t,o,m)=>R(N+(t?', '+t:''),{...o,ru},m),luas=()=>V('',{p:P,l:L}),kel=(o={})=>V('keliling',{n:2,p:P,x:L,...o});
-    A('bl',luas());A('bp',luas());A('lt',luas());A('pn',kel(),r.pt&&V('pintu',{n:r.pt,p:r.pl},1));
+    const A=(k,...vol)=>{vol=vol.filter(Boolean);if(!w[k]||!vol.length)return;const id=k+'.'+w[k],it=ada[id]??=taruh(PKI[k][1],{id,n:nm(k,w[k]),a:w[k],pr:k,vol:[]});it.vol.push(...vol)},V=(t,o,m)=>R(N+(t?', '+t:''),{...o,ru},m),
+      /* baris terhubung ke pekerjaan k di ruangan yang sama */
+      H=(t,k,o={},m)=>({k:N+(t?', '+t:''),iv:k+'.'+w[k],g:o.g||'',f:z(o.f),ru,...(m?{m:1}:{})}),luas=()=>V('',{p:P,l:L}),kel=(o={})=>V('keliling',{n:2,p:P,x:L,...o});
+    A('bl',luas());A('bp',luas());A('lt',luas());const pd=w.pd&&r.pt;A('pn',kel(),r.pt&&(w.pd?H('pintu','pd',{g:'n',f:r.pl},1):V('pintu',{n:r.pt,p:r.pl},1)));
     const tk=w.kd?Math.min(r.tk,T):0,penuh=tk>=T-.01,tp=Math.min(2.1,T),td=Math.min(tk,tp),jen=r.jd?{n:r.jd,l:r.jl,t:Math.min(r.jt,T)}:0;
-    if(!penuh)A('dd',kel({t:T}),r.pt&&V('pintu',{n:r.pt,l:r.pl,t:tp},1),jen&&V('jendela',jen,1),tk&&V('bidang keramik',{n:2,p:P,x:L,t:tk},1),tk&&r.pt&&V('pintu pada bidang keramik',{n:r.pt,l:r.pl,t:td}));
+    if(!penuh)A('dd',kel({t:T}),r.pt&&V('pintu',{n:r.pt,l:r.pl,t:tp},1),jen&&V('jendela',jen,1),tk&&H('bidang keramik','kd',{},1));
     A('kd',kel({t:tk}),r.pt&&V('pintu',{n:r.pt,l:r.pl,t:td},1),penuh&&jen&&V('jendela',jen,1));
-    if(w.pd&&r.pt){A('pd',V('daun pintu',{n:r.pt,l:r.pl,t:tp}));A('ks',V('kusen',{n:r.pt,p:`2*${nx(tp)}+${nx(r.pl)}`}));A('en',V('3 buah tiap pintu',{n:3*r.pt}));A('ku',V('tiap pintu',{n:r.pt}))}
-    if(w.pl)A('rp',luas());A('pl',luas());A('ls',kel());A('cp',luas());
-    const u=(k,n)=>n&&A(k,V('',{n}));u('il',r.tl);u('lp',r.tl);u('sl',r.sk);u('ik',r.ss);u('st',r.ss);if(r.ab)A('ab',V('',{p:r.ab}));if(r.ak)A('ak',V('',{p:r.ak}));
+    if(pd){A('pd',V('daun pintu',{n:r.pt,l:r.pl,t:tp}));A('ks',H('2 tiang dan ambang tiap pintu','pd',{g:'n',f:`2*${nx(tp)}+${nx(r.pl)}`}));A('en',H('3 buah tiap pintu','pd',{g:'n',f:3}));A('ku',H('tiap pintu','pd',{g:'n'}))}
+    if(w.pl)A('rp',luas());A('pl',w.rp?H('','rp'):luas());A('ls',kel());A('cp',w.pl?H('','pl'):luas());
+    const u=(k,n)=>n&&A(k,V('',{n}));u('il',r.tl);if(r.tl)A('lp',w.il?H('tiap titik','il'):V('',{n:r.tl}));u('sl',r.sk);u('ik',r.ss);if(r.ss)A('st',w.ik?H('tiap titik','ik'):V('',{n:r.ss}));if(r.ab)A('ab',V('',{p:r.ab}));if(r.ak)A('ak',V('',{p:r.ak}));
     r.f.forEach(f=>{const a=f.a&&(AH[f.a]||AHP[f.a]),s=satuF(f.a?a?.u:f.u),g=kelF(f),it={id:r.id+'.f.'+f.id,n:(f.n||PDK[f.a]?.n||'Furnitur')+(g==='int'?'':', '+N),a:f.a,pr:'f',...(f.a?{}:{u:f.u,h:f.h}),vol:[R(s===2?'Panjang × tinggi':s===1?'Panjang':'Jumlah',{n:f.j,...(s?{p:f.p}:{}),...(s===2?{t:f.t}:{}),ru})]};
       if(g==='int')(F[r.id]??=[]).push(it);else taruh(g,it)})});
   if(q.akhir&&total)taruh('akhir',{id:'akhir.b',n:'Pembersihan akhir dan serah terima',a:'N.01',pr:'z',vol:q.R.map(r=>R(nmR(r),{p:r.P,l:r.L}))});
@@ -916,7 +944,7 @@ function rancangI(q){const z=v=>v===undefined||v===''?'':typeof v==='number'?nx(
   for(const k of UKI)if(k==='int')q.R.forEach(r=>{if(F[r.id])jw({id:'r.'+r.id,n:'Pekerjaan interior '+nmR(r),items:F[r.id]},KI.int[2]+.15*i++/n,.4)});else if(D[k])jw(D[k],KI[k][2],KI[k][3]);
   H.besi=[];return H}
 /* biaya satu ruangan: bagian tiap uraian menurut volume ruangan itu */
-function biayaR(divs,c){const B={};let sisa=0;divs.forEach((d,i)=>d.items.forEach((it,j)=>{const z=c.divs[i].items[j],v={};let t=0;it.vol.forEach(r=>{const x=rowVal(r).v;t+=x;if(r.ru)v[r.ru]=(v[r.ru]||0)+x});let pakai=0;for(const k in v){const s=t?z.j*v[k]/t:0;B[k]=(B[k]||0)+s;pakai+=s}sisa+=z.j-pakai}));return{B,sisa}}
+function biayaR(divs,c){const dulu=CTX;pakai({divs,besi:[],ah:AHP});const B={};let sisa=0;divs.forEach((d,i)=>d.items.forEach((it,j)=>{const z=c.divs[i].items[j],v={};let t=0;it.vol.forEach(r=>{const x=rowVal(r).v;t+=x;if(r.ru)v[r.ru]=(v[r.ru]||0)+x});let jm=0;for(const k in v){const s=t?z.j*v[k]/t:0;B[k]=(B[k]||0)+s;jm+=s}sisa+=z.j-jm}));if(dulu)pakai(dulu);return{B,sisa}}
 /* susun ulang RAB dari ruangan ; jadwal yang sudah diatur tetap selama durasinya sama */
 function susunI(p,dur){const lama={};if(dur===p.q.dur)p.divs.forEach(d=>lama[d.id]=d);const D=rancangI(p.q);D.forEach(d=>{const l=lama[d.id];if(l&&D.length===p.divs.length){d.s=l.s;d.w=l.w}});p.divs=D;p.besi=[]}
 
@@ -995,10 +1023,11 @@ function halMulai(){const K=[['fis','Isi ukuran bangunan. Pondasi, struktur, pem
   L=terkunci()?[]:Object.values(S.P).filter(p=>!p.contoh).sort((a,b)=>b.upd-a.upd).slice(0,5);
   return`<section class="bk"><h1>Mau menghitung apa?</h1><p>Pilih salah satu untuk mulai menyusun RAB. Anda bisa berpindah kapan saja, proyeknya tersimpan terpisah.</p></section>
   <section class="pl2">${K.map(([k,d])=>`<button type="button" data-act="mode" data-a="${k}"><img src="${GBR[k][2]}" width="${GBR[k][0]}" height="${GBR[k][1]}" alt="" decoding="async"><span><b>${judulM[k]}</b><span class="d">${d}</span><span class="g">Mulai menghitung</span></span></button>`).join('')}</section>
+  <section style="padding-top:38px"><h2>Mulai dari template</h2><p class="mut" style="margin:6px 0 14px">Uraian pekerjaan dan volumenya langsung tersusun, dari persiapan sampai pembersihan akhir. Ukuran dan isinya tetap bisa diubah.</p><div class="tp3">${['r1','r2'].map(k=>{const[n,d,q]=TPL[k],l=q.P*q.L*q.n;return`<button type="button" data-act="tplB" data-a="${k}"><b>${n}</b><span class="u">${nx(q.P)} × ${nx(q.L)} m${q.n>1?' tiap lantai':''}, luas ${nf(l)} m²</span><span>${d}</span><span class="g">Pakai template</span></button>`}).join('')}</div></section>
   ${L.length?`<section style="padding-top:38px"><h2 style="margin-bottom:8px">Lanjutkan proyek</h2>${L.map(p=>`<button type="button" class="lj" data-act="lanjut" data-a="${h(p.id)}"><span><b>${h(p.nama)}</b><br><span class="mut">Diubah ${new Date(p.upd).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</span></span><span class="tag K">${MD[modeP(p)]}</span><b>${rp(calc(p).bulat)}</b></button>`).join('')}</section>`:''}
   <section style="padding:38px 0 10px"><div class="fk4">${[[nf(jumlahB('CK')+jumlahB('BM'))+' analisa','AHSP Cipta Karya dan Bina Marga dari SE DJBK 47/2026'],[nf(jumlahB('IN'))+' AHSP Interior','Kitchen set, lemari, panel dinding, lantai, sampai gorden'],['Excel berumus dan PDF','Rekap, rincian, volume, AHSP, dan harga siap dicetak'],['Harga daerah Anda','Upah, bahan, alat, dan koefisien bisa disesuaikan']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div></section>`}
 /* pilihan yang diambil sebelum masuk, dijalankan setelah masuk */
-const simpanMau=m=>{try{m?sessionStorage.setItem('rab.mau',m):sessionStorage.removeItem('rab.mau')}catch{}},bacaMau=()=>{try{const m=sessionStorage.getItem('rab.mau');return MD[m]?m:''}catch{return''}};
+const simpanMau=m=>{try{m?sessionStorage.setItem('rab.mau',m):sessionStorage.removeItem('rab.mau')}catch{}},bacaMau=()=>{try{const m=sessionStorage.getItem('rab.mau')||'';return MD[m]||/^t:/.test(m)&&TPL[m.slice(2)]?m:''}catch{return''}};
 const simpanMode=()=>{try{S.m?sessionStorage.setItem('rab.hitung',S.m):sessionStorage.removeItem('rab.hitung')}catch{}},bacaMode=()=>{try{const m=sessionStorage.getItem('rab.hitung');return MD[m]?m:''}catch{return''}};
 const contohI=()=>proyek('Interior rumah tinggal (contoh)',contohQ(),{contoh:true,lokasi:'Morowali, Sulawesi Tengah'}),contohM=m=>m==='int'?contohI():contoh();
 /* proyek terakhir untuk jenis perhitungan ini ; kalau belum ada, pakai contoh */
@@ -1059,7 +1088,7 @@ async function buatExcel(EJ,p){
    for(const m of[`A${n}:A${n+1}`,`B${n}:B${n+1}`,`C${n}:D${n}`,`H${n}:I${n}`,`H${n+1}:I${n+1}`,`K${n}:K${n+1}`])Vs.mergeCells(m);[a,b].forEach(r=>r.eachCell({includeEmpty:true},(x,k)=>{x.alignment={wrapText:true,vertical:'middle',horizontal:k>2?'center':'left'};x.border={top:{style:'thin',color:{argb:'FFFFFFFF'}},left:{style:'thin',color:{argb:'FFFFFFFF'}},bottom:{style:'thin',color:{argb:'FFFFFFFF'}},right:{style:'thin',color:{argb:'FFFFFFFF'}}}}));Vs.views=[{state:'frozen',ySplit:n+1,showGridLines:false}]}
   const vr=[],isi=x=>{const e=ev(x);return e.e?null:e.bad?String(x):/^[\d.,]+$/.test(String(x).trim())?e.v:xl(x).includes('POWER2')?e.v:f(xl(x),e.v)};
   /* Pembesian: kebutuhan besi per m3 beton tiap elemen, susunannya seperti backup pembesian */
-  const eb={},link=[],jml=[],nV={};
+  const eb={},link=[],jml=[],smb=[],bR=new Map(),nV={};
   if(Bs){const cl=k=>Bs.getColumn(k).letter,g0=11,g1=g0+DB.length-1,cM=g1+1;jd(Bs,'Kebutuhan besi per m3 beton');
     const a=th(Bs,['No','Elemen','Penampang','Volume','Tulangan','','Beugel','','','','Berat satuan besi (kg)',...DB.slice(1).map(()=>''),'Berat besi (kg)','','','']),b=th(Bs,['','','(m2)','(m3)','Ø',"Pnjng/m'",'Ø','Pnjng/bh',"Pnjng/m'","Jumlah/m'",...DB,"/ m'",'/ m3','Ø ≥ 12 / m3','Ø < 12 / m3']),w0=th(Bs,['','','','','','','','','','',...DB.map(kgm),'','','','']),H=b.number,W=w0.number,gr={style:'thin',color:{argb:'FFFFFFFF'}};
     for(const m of[`A${H-1}:A${W}`,`B${H-1}:B${W}`,`E${H-1}:F${H-1}`,`G${H-1}:J${H-1}`,`${cl(g0)}${H-1}:${cl(g1)}${H-1}`,`${cl(cM)}${H-1}:${cl(cM+3)}${H-1}`])Bs.mergeCells(m);
@@ -1072,12 +1101,18 @@ async function buatExcel(EJ,p){
       const r1=Bs.rowCount,E2=E;if(e.R.length>1){const w=Bs.addRow(['','Jumlah '+e.n,...Array(cM-1).fill('').slice(1),...[E2.q,E2.S,E2.P].map((v,q)=>f(`SUM(${cl(cM+1+q)}${r0}:${cl(cM+1+q)}${r1})`,v))]);w.font={bold:true};for(let k=cM;k<cM+4;k++)w.getCell(k).numFmt=vf;w.eachCell({includeEmpty:true},y=>y.border=bd)}
       eb[e.id]=c=>e.R.length?`SUM(Pembesian!${cl(cM+1+(c==='S'?1:c==='P'?2:0))}${r0}:${cl(cM+1+(c==='S'?1:c==='P'?2:0))}${r1})`:'0'})}
   p.divs.forEach((d,i)=>{const t=Vs.addRow([abjad(i),d.n]);t.font={bold:true,size:12};vr.push(d.items.map((it,j)=>{const x=c.divs[i].items[j];Vs.addRow([j+1,it.n]).font={bold:true};const s0=Vs.rowCount+1;
-      for(const r of it.vol){if(r.e===undefined)continue;const v=rowVal(r),n=Vs.rowCount+1,w=Vs.addRow(['',(r.m?'Dikurangi ':'')+(r.k||'Tulangan')+', volume beton × besi per m3','','','','','',r.vi?v.V:isi(r.vb),'m3',null,eb[r.e]?f(eb[r.e](r.c),v.q):0,f(`${r.m?'-':''}H${n}*K${n}`,v.v)]);if(r.vi)link.push([n,r.vi,v.V]);w.getCell(8).numFmt=w.getCell(11).numFmt=w.getCell(12).numFmt=vf;w.eachCell({includeEmpty:true},y=>y.border=bd)}
-      for(const r of it.vol){if(!r.tot)continue;const t=TOT[r.tot],n=Vs.rowCount+1,w=Vs.addRow(['',(r.k||'Jumlah')+' ('+t.L.join(', ')+')','','','','','','','','','',rowVal(r).v]);jml.push([n,t.id,rowVal(r).v,r.m]);w.getCell(12).numFmt=vf;w.eachCell({includeEmpty:true},y=>y.border=bd)}
-      for(const r of it.vol){if(r.e!==undefined||r.tot)continue;const n=Vs.rowCount+1,v=rowVal(r),w=Vs.addRow(['',(r.m?'Dikurangi ':'')+r.k,...UKUR.map(k=>isi(r[k])),f(`IF(COUNT(C${n}:G${n})=0,"",PRODUCT(IF(COUNT(C${n}:D${n})=0,1,SUM(C${n}:D${n})),E${n}:G${n}))`,v.c?v.u:''),f(`IF(COUNT(C${n}:G${n})=0,"",CHOOSE(MIN(1,COUNT(C${n}:D${n}))+COUNT(E${n}:G${n}),"m'","m2","m3","?"))`,v.c?["m'",'m2','m3','?'][v.c-1]:''),isi(r.n),isi(r.f),f(`${r.m?'-':''}PRODUCT(H${n},J${n}:K${n})`,v.v)]);
+      for(const r of it.vol){if(r.e===undefined)continue;const v=rowVal(r),n=Vs.rowCount+1,w=Vs.addRow(['',(r.m?'Dikurangi ':'')+(r.k||'Tulangan')+', volume beton × besi per m3','','','','','',r.vi?v.V:isi(r.vb),'m3',null,eb[r.e]?f(eb[r.e](r.c),v.q):0,f(`${r.m?'-':''}H${n}*K${n}`,v.v)]);bR.set(r,n);if(r.vi)link.push([n,r.vi,v.V]);w.getCell(8).numFmt=w.getCell(11).numFmt=w.getCell(12).numFmt=vf;w.eachCell({includeEmpty:true},y=>y.border=bd)}
+      for(const r of it.vol){if(!r.tot)continue;const t=TOT[r.tot],n=Vs.rowCount+1,w=Vs.addRow(['',(r.k||'Jumlah')+' ('+t.L.join(', ')+')','','','','','','','','','',rowVal(r).v]);bR.set(r,n);jml.push([n,t.id,rowVal(r).v,r.m]);w.getCell(12).numFmt=vf;w.eachCell({includeEmpty:true},y=>y.border=bd)}
+      for(const r of it.vol){if(!polos(r))continue;const n=Vs.rowCount+1,v=rowVal(r);bR.set(r,n);const w=Vs.addRow(['',(r.m?'Dikurangi ':'')+r.k,...UKUR.map(k=>isi(r[k])),f(`IF(COUNT(C${n}:G${n})=0,"",PRODUCT(IF(COUNT(C${n}:D${n})=0,1,SUM(C${n}:D${n})),E${n}:G${n}))`,v.c?v.u:''),f(`IF(COUNT(C${n}:G${n})=0,"",CHOOSE(MIN(1,COUNT(C${n}:D${n}))+COUNT(E${n}:G${n}),"m'","m2","m3","?"))`,v.c?["m'",'m2','m3','?'][v.c-1]:''),isi(r.n),isi(r.f),f(`${r.m?'-':''}PRODUCT(H${n},J${n}:K${n})`,v.v)]);
         for(const k of[3,4,5,6,7,10,11]){w.getCell(k).font=blue;w.getCell(k).numFmt='#,##0.00##'}w.getCell(8).numFmt=w.getCell(12).numFmt=vf;w.eachCell({includeEmpty:true},y=>y.border=bd)}
+      /* baris terhubung: ukurannya rumus ke uraian sumber, diisi setelah semua uraian ditulis */
+      for(const r of it.vol){if(r.iv===undefined)continue;const v=rowVal(r),s=IX[r.iv],n=Vs.rowCount+1,ff=!ev(r.f).e,w=Vs.addRow(['',(r.m?'Dikurangi ':'')+(r.k||'Dari uraian lain')+(s?` (${r.g?AMB[r.g][0].toLowerCase()+' ':''}${NX[r.iv]} ${s.n})`:''),'','','','','',v.V,r.g?AMB[r.g][1]:s&&(c.A[s.a]?c.A[s.a].u:s.u)||'','',isi(r.f),f(`${r.m?'-':''}H${n}${ff?`*K${n}`:''}`,v.v)]);
+        bR.set(r,n);smb.push([n,r,v.V]);w.getCell(11).font=blue;w.getCell(11).numFmt='#,##0.00##';w.getCell(8).numFmt=w.getCell(12).numFmt=vf;w.eachCell({includeEmpty:true},y=>y.border=bd)}
       const n=Vs.rowCount,w=Vs.addRow(['','Volume','','','','','','','','',x.u||'',it.vol.length?f(`ROUND(ROUND(MAX(0,SUM(L${s0}:L${n})),6),2)`,x.v):0]);w.font={bold:true};w.getCell(12).numFmt=vf;nV[it.id]=n+1;return n+1}))});
   for(const[n,L,v,m]of jml)if(L.length)Vs.getCell('L'+n).value=f((m?'-(':'')+L.map(id=>'L'+nV[id]).join('+')+(m?')':''),v);
+  for(const[n,r,v]of smb){const s=IX[r.iv];if(!s)continue;const R=s.vol.filter(a=>cocokR(s,r,a)&&(!r.g||polos(a)));
+    Vs.getCell('H'+n).value=!r.g&&!r.ru?f('L'+nV[r.iv],v):R.length?f(R.map(a=>{const m=bR.get(a);if(!r.g)return'L'+m;const y=k=>!ev(a[k]).e&&!ev(a[k]).bad,L=y('p')||y('x')?`SUM(C${m}:D${m})`:'',l=y('l')?'E'+m:'0',t=y('t')?'F'+m:'0',b=y('b')?'G'+m:'0',u=r.g==='n'?'1':r.g==='pj'?L||'0':r.g==='ls'?`${L||0}*${l}`:r.g==='s2'?`${L||0}*2*${t}`:r.g==='s3'?`${L||0}*(2*${t}+${l})`:L?`2*(${L}+${l})*${y('t')?t:b}`:`2*(${l}+${b})*${t}`;
+      return DIM.some(y)?(a.m?'-':'')+u+(y('n')?`*J${m}`:'')+(y('f')?`*K${m}`:''):'0'}).join('+').replace(/\+-/g,'-'),v):0}
   for(const[n,id,v]of link)if(nV[id])Vs.getCell('H'+n).value=f(`L${nV[id]}`,v);
   /* RAB */
   jd(E,'Rencana anggaran biaya');th(E,['No','Uraian pekerjaan','Volume','Satuan','Harga satuan (Rp)','Jumlah (Rp)','Bobot','Kode AHSP']);const st=[],rows=[],by={};
@@ -1225,7 +1260,7 @@ function gantiAkun(s){
   if(!Object.keys(S.P).length){const c=contoh();S.P[c.id]=c}
   pilih(S.P[d.cur]?d.cur:Object.values(S.P).sort((a,b)=>b.upd-a.upd)[0].id);simpanLokal();
   if(tamu.length){try{localStorage.removeItem('rab.v1')}catch{}toast(`${tamu.length} proyek di browser ini dipindahkan ke akun Anda`)}
-  sambung();render(1);if(baru&&AK.mode!=='sandi'){const mau=bacaMau();simpanMau('');if(mau)masukMode(mau);ke(mau?'otomatis':'mulai');scrollTo(0,0);render(1);if(!tamu.length)toast((AK.konf?'Email dikonfirmasi':'Anda sudah masuk')+(mau?'. '+judulM[mau]+' siap dipakai.':'. Pilih jenis perhitungan untuk mulai.'))}AK.konf=0}
+  sambung();render(1);if(baru&&AK.mode!=='sandi'){const mau=bacaMau();simpanMau('');if(mau.startsWith('t:')){buatT(mau.slice(2));return}if(mau)masukMode(mau);ke(mau?'otomatis':'mulai');scrollTo(0,0);render(1);if(!tamu.length)toast((AK.konf?'Email dikonfirmasi':'Anda sudah masuk')+(mau?'. '+judulM[mau]+' siap dipakai.':'. Pilih jenis perhitungan untuk mulai.'))}AK.konf=0}
 /* koleksi proyek dengan bentuk yang sama seperti penyimpanan di Claude */
 const galat=e=>{const x=new Error(e.message);x.code=/batas_proyek/.test(e.message)?'quota_exceeded':e.code==='23514'?'invalid_argument':e.code;return x};
 const kolAkun=uid=>{const T=()=>AK.sb.from('proyek');return{
@@ -1333,12 +1368,28 @@ let C,DC;
 const sehat=p=>{const b=proyek('Proyek',null);p={...b,v:1,...p};p.set={...b.set,...p.set};p.q=sehatQ(p.q);for(const k of['hg','res','ah','real'])p[k]=p[k]&&typeof p[k]==='object'?p[k]:{};
   p.divs=(Array.isArray(p.divs)?p.divs:[]).map(d=>({id:d.id||uid(),n:String(d.n??''),s:+d.s||1,w:+d.w||1,items:(d.items||[]).map(i=>({...i,id:i.id||uid(),n:String(i.n??''),vol:Array.isArray(i.vol)?i.vol:[]}))}));
   for(const k in p.ah)if(!Array.isArray(p.ah[k]?.k))delete p.ah[k];else p.ah[k].bid=AH[k]?AH[k].bid:'KU';
-  if(p.contoh&&p.v<5&&!p.q.int)return{...contoh(),id:p.id};if(p.v<3&&p.q&&!p.ubah)kolomBaru(p);
+  if(p.contoh&&p.v<6&&!p.q.int)return{...contoh(),id:p.id};if(p.v<3&&p.q&&!p.ubah)kolomBaru(p);
   p.besi=(Array.isArray(p.besi)?p.besi:[]).map(e=>({id:e.id||uid(),n:String(e.n??''),R:Array.isArray(e.R)?e.R:[]}));
   /* pemadatan beton dan bongkar bekisting mengikuti jumlahnya, hanya bila angkanya memang sama */
-  if(p.v<5){const A={vib:'beton',bong:'bekisting'};pakai(p);p.divs.forEach(d=>d.items.forEach(i=>{const k=A[i.pr],r=i.vol[0];if(k&&i.vol.length===1&&!r.tot&&!r.m&&r2(rowVal(r).v)===jumlahV(p,k).v)i.vol=[{k:r.k,tot:k}]}))}p.v=5;return p};
+  if(p.v<5){const A={vib:'beton',bong:'bekisting'};pakai(p);p.divs.forEach(d=>d.items.forEach(i=>{const k=A[i.pr],r=i.vol[0];if(k&&i.vol.length===1&&!r.tot&&!r.m&&r2(rowVal(r).v)===jumlahV(p,k).v)i.vol=[{k:r.k,tot:k}]}))}
+  /* volume terhubung: dipasang sendiri hanya kalau angkanya tetap sama, sisanya ditawarkan di halaman Volume */
+  if(p.v<6){pakai(p);const K=kandidat(p);let beda=0;p.divs.forEach(d=>d.items.forEach(i=>{const c=K[i.id];if(!c)return;if(c.v===volI(i.id).v)c.ok=1;else beda++}));p.divs.forEach(d=>d.items.forEach(i=>{if(K[i.id]?.ok)i.vol=K[i.id].vol}));p.kt=beda?0:1}p.v=6;return p};
+/* uraian lama yang sebenarnya bisa mengambil volume uraian lain: {id: {vol, v}} menurut susunan RAB otomatis */
+function kandidat(p){const H={},nm=i=>p.q.int?i.id:i.pr+'|'+i.n,ada={},baru={};if(!p.q||!p.divs.length)return H;let N;try{N=rancang(p.q)}catch{return H}
+  p.divs.forEach(d=>d.items.forEach(i=>{const k=nm(i);ada[k]=k in ada?null:i}));N.forEach(d=>d.items.forEach(i=>baru[i.id]=nm(i)));
+  N.forEach(d=>d.items.forEach(i=>{const o=ada[nm(i)];if(!o||!i.vol.some(r=>r.iv!==undefined)||o.vol.some(r=>r.iv!==undefined))return;const vol=[];for(const r of i.vol){if(r.iv===undefined){vol.push({...r});continue}const t=ada[baru[r.iv]];if(t)vol.push({...r,iv:t.id});else if(!r.m)return}
+    const X=bergantung(o.id);if(vol.some(r=>X.has(r.iv)))return;let v=0;for(const r of vol){const x=rowVal(r);if(x.bad)return;v+=x.v}H[o.id]={vol,v:r2(Math.max(0,v))}}));return H}
+/* baris terhubung menjadi isian sendiri, angkanya tetap. Ukuran sumber ikut disalin kalau bisa */
+function bebas(it,ids){it.vol=it.vol.flatMap(r=>{if(r.iv===undefined||ids&&!ids.has(r.iv))return[r];if(ids&&r.m)return[];const s=IX[r.iv];if(s&&!r.g&&!r.ru&&ev(r.f).e&&s.vol.length&&s.vol.every(polos))return s.vol.map(a=>{const{m,ru,...b}=a;return{...b,...(!m!==!r.m?{m:1}:{})}});
+  return[{...R0(),k:r.k,n:nx(Math.abs(rowVal(r).v),4),...(r.ru?{ru:r.ru}:{}),...(r.m?{m:1}:{})}]})}
+/* sebelum uraian dihapus: uraian yang memakai volumenya disesuaikan. Hasilnya daftar nama untuk pemberitahuan */
+function putus(p,ids){const L=[];p.divs.forEach(d=>d.items.forEach(i=>{if(!ids.has(i.id)&&i.vol.some(r=>ids.has(r.iv))){bebas(i,ids);L.push(i.n)}}));return L.length?`. Disesuaikan: ${L.slice(0,3).join(', ')}${L.length>3?` dan ${L.length-3} lagi`:''}`:''}
 /* RAB otomatis lama yang belum diubah: pindahkan ukurannya ke kolom sumbu Y, sumbu X, dan tebal. Volume harus sama */
 function kolomBaru(p){const jml=v=>r2(Math.max(0,v.reduce((s,r)=>s+rowVal(r).v,0))),N={};try{rancang(p.q).forEach(d=>d.items.forEach(i=>(N[d.n+'|'+i.n]??=i.vol)))}catch{return}p.divs.forEach(d=>d.items.forEach(i=>{const b=N[d.n+'|'+i.n];if(b&&!b.some(r=>r.e!==undefined||r.tot)&&jml(b)===jml(i.vol))i.vol=b}))}
+/* proyek baru dari template ; harga dan AHSP dibawa dari proyek fisik terakhir */
+const namaT=k=>{const a=TPL[k][0];let n=a,i=1;while(Object.values(S.P).some(p=>p.nama===n))n=`${a} ${++i}`;return n};
+function buatT(k){const o=Object.values(S.P).filter(p=>!p.q.int).sort((a,b)=>!!a.contoh-!!b.contoh||b.upd-a.upd)[0],n=proyek(namaT(k),tplQ(k));if(o)Object.assign(n,clone({hg:o.hg,res:o.res,ah:o.ah,set:o.set}));S.P[n.id]=n;masukMode('fis');pilih(n.id);simpanLokal();antre(n.id);ke('rab');scrollTo(0,0);render(1);
+  toast(`${n.nama} dibuat: ${n.divs.reduce((s,d)=>s+d.items.length,0)} uraian pekerjaan lengkap dengan volumenya`)}
 const contoh=()=>proyek('Rumah kost 2 lantai (contoh)',Q0,{contoh:true,lokasi:'Morowali, Sulawesi Tengah'});
 const me=()=>S.P[S.cur];
 const simpanLokal=()=>{try{localStorage.setItem(KEY,JSON.stringify({cur:S.cur,P:S.P}))}catch{}};
@@ -1411,7 +1462,7 @@ V.otomatis=p=>{if(p.q.int)return halRuang(p);const q=S.q,c=DC||C,divs=DC?S.dv:p.
   pr=Object.keys(PRE).find(k=>Object.entries(PRE[k]).every(([a,b])=>a==='nm'||q[a]===b&&!(QP[a]||[]).some(r=>q.ah[r]))),luas=q.P*q.L*q.n,g=grid(q);
   return`<section class="hero"><div class="gb"><h1>RAB otomatis</h1><div class="big">${rp(c.bulat)}</div><p>${nf(luas,luas%1?1:0)} m², ${rpS(luas?c.sum/luas:0)} per m² sebelum PPN${p.contoh?'. Proyek dan harga contoh.':''}</p><div class="m3h">${M3.st==='ada'?seg('m3t',[['0','Utuh'],['1','Terurai']],S.m3t?'1':'0'):''}<div class="row" style="gap:8px"><span>Atap</span>${seg('atapB',[['pelana','Pelana'],['limas','Limas'],['miring','Miring'],['datar','Datar']],q.atap==='dak'?'datar':q.bentuk)}</div></div>
   ${q.bentuk==='miring'&&/^3\.1\.1\./.test(q.atap)?'<p style="font-size:14.5px">Genteng umumnya butuh kemiringan lebih dari 15°. Untuk atap miring satu arah, metal lebih cocok.</p>':''}<div id="m3c" data-beku></div>${M3.st==='ada'?`<div class="m3b">${B('m3z','+','1','i','aria-label="Perbesar" title="Perbesar"')}${B('m3z','−','-1','i','aria-label="Perkecil" title="Perkecil"')}${B('m3z','Atur ulang','0')}</div><p style="font-size:14.5px;opacity:.85;margin-top:8px">Geser gambar untuk memutar. Warna dan letak pintu, jendela, serta sekat hanya ilustrasi.</p>`:rumah(q,c,divs,Math.floor((lebar?S.W*1.3/2.3:S.W)-2*Math.max(16,S.W*.022)))}</div>
-  <div class="fm"><h2>Ukuran bangunan</h2><div class="fg">${sel('Jenis','jenis',OPT.jenis,q.jenis)}${num('Panjang (m)','P')}${num('Lebar (m)','L')}${sel('Jumlah lantai','n',{1:'1 lantai',2:'2 lantai',3:'3 lantai'},q.n)}${num('Tinggi lantai (m)','h')}${num('Jarak kolom maks. (m)','s')}${num('Kamar tidur','kt')}${num('Kamar mandi','km')}${num('Durasi (minggu)','dur')}</div>
+  <div class="fm"><h2>Ukuran bangunan</h2><div class="row" style="gap:10px;margin:2px 0 14px;flex-wrap:wrap"><span class="mut">Template</span>${seg('tpl',['r1','r2'].map(k=>[k,TPL[k][0]]),tplK(q))}</div><div class="fg">${sel('Jenis','jenis',OPT.jenis,q.jenis)}${num('Panjang (m)','P')}${num('Lebar (m)','L')}${sel('Jumlah lantai','n',{1:'1 lantai',2:'2 lantai',3:'3 lantai'},q.n)}${num('Tinggi lantai (m)','h')}${num('Jarak kolom maks. (m)','s')}${num('Kamar tidur','kt')}${num('Kamar mandi','km')}${num('Durasi (minggu)','dur')}</div>
   <h2>Spesifikasi</h2><div>${seg('pre',Object.entries(PRE).map(([k,v])=>[k,v.nm]),pr)}</div>
   <div class="fg w">${sel('Pondasi','pondasi',OPT.pondasi,q.pondasi)}${sel('Pembuatan beton','beton',OPT.beton,q.beton)}${selA('Mutu beton','mutu',mutuOpt(q),q.mutu)}${selA('Dinding','dinding',OPT.dinding,q.dinding)}${selA('Lantai','lantai',OPT.lantai,q.lantai)}${selA('Plafon','plafon',OPT.plafon,q.plafon)}${selA('Atap','atap',OPT.atap,q.atap)}${sel('Bentuk atap','bentuk',OPT.bentuk,q.bentuk)}${selA('Pintu kamar','pintu',OPT.pintu,q.pintu)}${selA('Kloset','kloset',OPT.kloset,q.kloset)}</div>
   <div class="row">${B('terap','Terapkan ke RAB','','p',beda?'':'disabled')}${B('ke','Buka rincian RAB','rab')}</div>
@@ -1446,7 +1497,7 @@ const kepalaV=`<div class="vr vh" aria-hidden="true"><span class="k">Keterangan<
 /* satuan di kolom kosong: pekerjaan yang dihitung per buah, titik, unit, dan sejenisnya hanya perlu kolom Banyak */
 const CACAH=/^(buah|bh|unit|titik|set|ls|jam|batang|btg|tunggul|bulan|oh|ob|oj|orang|hari|paket|lembar|roll|sak|pasang|trip)$/i;
 const satV=(a,u)=>{const c=CACAH.test(u||'');return a==='n'?c?u:'bh':c?'–':"m'"};
-const barisV=(i,j,it)=>it.vol.map((r,k)=>{if(r.e!==undefined||r.tot)return'';const u=C.divs[i]?.items[j]?.u,b=`divs/${i}/items/${j}/vol/${k}/`,v=rowVal(r),sel=(a,t)=>`<div class="c" data-l="${t}">${I(b+a,r[a]??'','ex',{l:t,ph:satV(a,u),c:'n'+(ev(r[a]).bad?' e':'')})}</div>`;
+const barisV=(i,j,it)=>it.vol.map((r,k)=>{if(!polos(r))return'';const u=C.divs[i]?.items[j]?.u,b=`divs/${i}/items/${j}/vol/${k}/`,v=rowVal(r),sel=(a,t)=>`<div class="c" data-l="${t}">${I(b+a,r[a]??'','ex',{l:t,ph:satV(a,u),c:'n'+(ev(r[a]).bad?' e':'')})}</div>`;
   return`<div class="vr${r.m?' ku':''}"><div class="k">${I(b+'k',r.k,'text',{l:'Keterangan',ph:'Keterangan'})}${ev(r.f).e?'':`<label class="fk"><span>× faktor</span>${I(b+'f',r.f,'ex',{l:'Faktor',c:'n'+(ev(r.f).bad?' e':'')})}</label>`}</div>${kol.map(([a,t])=>sel(a,t)).join('')}<div class="c o" data-l="Luas"><output>${v.c>3?`<b class="wr" title="Isi paling banyak 3 ukuran dalam satu baris. Sumbu Y dan Sumbu X dihitung satu ukuran">${v.c} ukuran</b>`:v.c&&!v.bad?`${nf(v.u,2)}<small> ${SL[v.c]}</small>`:''}</output></div>${sel('n','Banyak')}<div class="c o h" data-l="Hasil"><output>${v.bad?'<b class="wr">Salah</b>':nf(v.v,2)}</output></div>${B('minus',r.m?'−':'+',`${i},${j},${k}`,'i sg '+(r.m?'min':''),`aria-label="${r.m?'Pengurang, ubah jadi penambah':'Penambah, ubah jadi pengurang'}" title="${r.m?'Pengurang':'Penambah'}"`)}${ib('xvol','x','Hapus baris',`${i},${j},${k}`,'','del')}</div>`}).join('');
 const alatV=(i,j,k,r)=>B('minus',r.m?'−':'+',`${i},${j},${k}`,'i sg '+(r.m?'min':''),`aria-label="${r.m?'Pengurang, ubah jadi penambah':'Penambah, ubah jadi pengurang'}" title="${r.m?'Pengurang':'Penambah'}"`)+ib('xvol','x','Hapus baris',`${i},${j},${k}`,'','del');
 const pilS=(path,v,o,l)=>`<select id="i-${h(path)}" data-s="${h(path)}" data-t="text" aria-label="${h(l)}">${(o.some(x=>x[0]===(v||''))?o:[[v,'Sudah dihapus, pilih lagi'],...o]).map(([a,t])=>`<option value="${h(a)}" ${a===(v||'')?'selected':''}>${h(t)}</option>`).join('')}</select>`;
@@ -1458,9 +1509,22 @@ const barisE=(i,j,r,k)=>{const b=`divs/${i}/items/${j}/vol/${k}/`,v=rowVal(r),c=
 /* baris yang mengikuti jumlah seluruh beton atau bekisting */
 const barisT=(i,j,r,k)=>{const b=`divs/${i}/items/${j}/vol/${k}/`,t=TOT[r.tot]||{v:0,L:[]},[n,u]=JML[r.tot];return`<div class="vr bt"><div class="k">${I(b+'k',r.k,'text',{l:'Keterangan',ph:'Keterangan'})}</div><p>${t.L.length?`Jumlah otomatis ${n}: ${t.L.join(', ')}`:`Belum ada uraian ${n}`}. <button type="button" class="lk" data-act="lepas" data-a="${i},${j},${k}">Isi sendiri</button></p><div class="o h"><output>${nf(rowVal(r).v,2)}<small> ${u}</small></output></div>${alatV(i,j,k,r)}</div>`};
 const IKUT={vib:'beton',bong:'bekisting'};
+/* baris yang mengambil ukuran uraian lain. Uraian yang bergantung pada uraian ini tidak ditawarkan, supaya hitungannya tidak berputar */
+const sumberI=it=>{const X=bergantung(it.id);return me().divs.map((d,i)=>[`${abjad(i)}. ${d.n}`,d.items.filter(x=>!X.has(x.id)).map(x=>[x.id,`${NX[x.id]} ${x.n}`])]).filter(x=>x[1].length)};
+const kepalaS=`<div class="vr sb vh" aria-hidden="true">${['Keterangan','Ambil dari uraian','Yang diambil','Ukuran','× Faktor','Hasil'].map(t=>`<span>${t}</span>`).join('')}</div>`;
+const barisS=(i,j,r,k,G)=>{const b=`divs/${i}/items/${j}/vol/${k}/`,v=rowVal(r),c=(l,x,k='')=>`<div class="c ${k}" data-l="${l}">${x}</div>`,s=IX[r.iv],u=r.g?AMB[r.g]?.[1]:s&&(C.A[s.a]?C.A[s.a].u:s.u)||'',op=G.some(x=>x[1].some(y=>y[0]===r.iv));
+  return`<div class="vr sb${r.m?' ku':''}"><div class="k">${I(b+'k',r.k,'text',{l:'Keterangan',ph:'Keterangan'})}</div>${c('Ambil dari uraian',`<select id="i-${h(b)}iv" data-s="${h(b)}iv" data-t="text" aria-label="Dari uraian">${op?'':`<option value="${h(r.iv)}" selected>${r.iv?s?h(NX[r.iv]+' '+s.n):'Sudah dihapus, pilih lagi':'Pilih uraian'}</option>`}${G.map(([t,L])=>`<optgroup label="${h(t)}">${L.map(([a,n])=>`<option value="${h(a)}" ${a===r.iv?'selected':''}>${h(n)}</option>`).join('')}</optgroup>`).join('')}</select>`,'w')}${c('Yang diambil',pilS(b+'g',r.g||'',Object.entries(AMB).map(([a,x])=>[a,x[0]]),'Yang diambil'),'a')}${c('Ukuran',`<output>${s?`${nf(v.V,2)}<small> ${h(u)}</small>`:''}</output>`,'o')}${c('× Faktor',I(b+'f',r.f??'','ex',{l:'Faktor',ph:'1',c:'n'+(ev(r.f).bad?' e':'')}))}${c('Hasil',`<output>${!r.iv?'':v.bad&&!v.v?'<b class="wr">Salah</b>':nf(v.v,2)}</output>`,'o h')}${alatV(i,j,k,r)}</div>`};
+/* uraian yang memakai volume uraian ini */
+const pemakai=p=>{const M={};p.divs.forEach(d=>d.items.forEach(i=>new Set(butuhI(i)).forEach(a=>(M[a]??=[]).push(i))));return M};
+const dipakaiV=(it,M)=>{const L=M[it.id];return L?`<p class="dp">Dipakai di ${L.map(x=>`<button type="button" class="lk" data-act="kevol" data-a="${h(x.id)}">${NX[x.id]} ${h(x.n)}</button>`).join(', ')}</p>`:''};
+const kePilihV=id=>{const p=me();S.vd=Math.max(0,p.divs.findIndex(d=>d.items.some(i=>i.id===id)));S.dlg=null;ke('volume');render();requestAnimationFrame(()=>requestAnimationFrame(()=>{const e=document.getElementById('v-'+id);if(!e)return;e.scrollIntoView({block:'center',behavior:tenang()?'auto':'smooth'});e.classList.add('kilat');setTimeout(()=>e.classList.remove('kilat'),1600)}))};
 /* satu uraian: baris tulangan dulu, lalu baris ukuran biasa kalau ada */
-const volT=(i,j,it)=>{const bs=adaBesi(it,C.A[it.a]),L=it.vol.map((r,k)=>[r,k]),a=L.filter(x=>x[0].e!==undefined),t=L.filter(x=>x[0].tot),b=L.length-a.length-t.length;
-  return`${bs&&(a.length||!b)?kepalaE+a.map(([r,k])=>barisE(i,j,r,k)).join(''):''}${t.map(([r,k])=>barisT(i,j,r,k)).join('')}${b||!bs&&!t.length?kepalaV+barisV(i,j,it):''}<div class="row" style="margin-top:8px">${B('avol','Tambah baris',`${i},${j}`)}${IKUT[it.pr]&&!t.length?B('ikut',`Ikuti jumlah ${JML[IKUT[it.pr]][0]}`,`${i},${j}`):''}</div>`};
+const volT=(i,j,it,K=kandidat(me()))=>{const bs=adaBesi(it,C.A[it.a]),L=it.vol.map((r,k)=>[r,k]),a=L.filter(x=>x[0].e!==undefined),t=L.filter(x=>x[0].tot),s=L.filter(x=>x[0].iv!==undefined),b=L.some(x=>polos(x[0])),c=K[it.id],x=C.divs[i]?.items[j],G=s.length?sumberI(it):0;
+  return`${bs&&(a.length||!b&&!s.length)?kepalaE+a.map(([r,k])=>barisE(i,j,r,k)).join(''):''}${t.map(([r,k])=>barisT(i,j,r,k)).join('')}${b||!bs&&!t.length&&!s.length?kepalaV+barisV(i,j,it):''}${s.length?kepalaS+s.map(([r,k])=>barisS(i,j,r,k,G)).join(''):''}<div class="row" style="margin-top:8px">${B('avol','Tambah baris',`${i},${j}`)}${B('asb','Ambil dari uraian lain',`${i},${j}`)}${s.length?B('lepasS','Isi sendiri',`${i},${j}`):''}${IKUT[it.pr]&&!t.length?B('ikut',`Ikuti jumlah ${JML[IKUT[it.pr]][0]}`,`${i},${j}`):''}${c?B('kait',`Hubungkan${c.v===x?.v?'':`, ${nf(x?.v,2)} → ${nf(c.v,2)} ${h(x?.u||'')}`}`,`${i},${j}`):''}</div>`};
+/* proyek lama: uraian yang angkanya berubah kalau dihubungkan */
+function kabarV(p,K){if(p.kt)return'';if(!p.divs.some(d=>d.items.some(i=>K[i.id])))return'';const L=[],q=clone(p);q.divs.forEach(d=>d.items.forEach(i=>{if(K[i.id])i.vol=K[i.id].vol}));const Z=calc(q),s=Z.sum-C.sum;pakai(p);
+  p.divs.forEach((d,i)=>d.items.forEach((it,j)=>{const x=C.divs[i].items[j],z=Z.divs[i].items[j];if(z.v!==x.v)L.push([it,x,z])}));if(!L.length)return'';
+  return`<div class="nt" style="margin-bottom:18px"><p><b>${L.length} uraian di proyek ini belum terhubung.</b> Kalau dihubungkan, jumlah pekerjaan ${s?`${s>0?'naik':'turun'} ${rp(Math.abs(s))}`:'tetap sama'}.</p><p>${L.slice(0,8).map(([it,x,c])=>`${NX[it.id]} ${h(it.n)}: ${nf(x.v,2)} → ${nf(c.v,2)} ${h(x.u)}`).join('<br>')}${L.length>8?`<br>dan ${L.length-8} uraian lagi`:''}</p><div class="row" style="margin-top:10px">${B('kaitS','Hubungkan semua','','p')}${B('kaitN','Biarkan')}</div></div>`}
 /* halaman Pembesian: kebutuhan besi per m3 beton tiap elemen */
 const kolB=[['a','Penampang (m²)','m²'],['d','Ø tulangan','mm'],['j',"Panjang/m'","m'"],['db','Ø beugel','mm'],['pb','Panjang/bh',"m'"],['jb',"Jumlah/m'",'bh']];
 const kepalaB=`<div class="vr bs vh" aria-hidden="true"><span class="k">Keterangan</span><span class="g1">Tulangan</span><span class="g2">Beugel</span><span class="g3">Berat besi (kg)</span>${['Penampang<br>(m²)','Volume<br>(m³)','Ø<br>(mm)',"Panjang<br>/m'",'Ø<br>(mm)','Panjang/bh<br>(m\')',"Jumlah<br>/m'","Panjang<br>/m'","/m'",'/m³'].map((t,i)=>`<span class="q${i+1}">${t}</span>`).join('')}</div>`;
@@ -1475,11 +1539,11 @@ function halBesi(p){const dipakai=id=>p.divs.flatMap((d,i)=>d.items.map((it,j)=>
   ${kepalaB}${e.R.map((r,k)=>barisB(i,r,k,E.L[k])).join('')}<div class="row" style="margin-top:8px">${B('eba','Tambah baris',i)}${B('esal','Salin',i)}${B('ex','Hapus elemen',i,'d')}</div></div>`}).join('')||'<p class="nt">Belum ada elemen. Tambah elemen beton untuk menghitung kebutuhan besinya per m³.</p>'}
   <div style="margin:18px 0 26px">${B('ea','Tambah elemen','','p')}</div>
   <div class="nt"><b>Berat satuan besi (kg per m')</b><p style="margin-top:4px;max-width:none">${Object.keys(KGM).map(d=>`Ø${d}: ${nf(KGM[d],3)}`).join(' &nbsp; ')}</p><p class="mut">Diameter lain dihitung 0,006165 × Ø².</p></div>`}
-V.volume=p=>{const bs=S.vd==='besi'&&!p.q.int,i=bs?-1:Math.min(S.vd,Math.max(0,p.divs.length-1)),d=p.divs[i],chip=(a,t,on)=>`<button type="button" data-act="vd" data-a="${a}" aria-pressed="${on}">${h(t)}</button>`,
+V.volume=p=>{const bs=S.vd==='besi'&&!p.q.int,K=bs?{}:kandidat(p),M=bs?{}:pemakai(p),i=bs?-1:Math.min(S.vd,Math.max(0,p.divs.length-1)),d=p.divs[i],chip=(a,t,on)=>`<button type="button" data-act="vd" data-a="${a}" aria-pressed="${on}">${h(t)}</button>`,
     /* Pembesian diletakkan sesudah kelompok yang memuat tulangan */
     L=p.divs.map((x,k)=>chip(k,(x.n.replace(/^(Pekerjaan|Pemasangan (jaringan|instalasi)) /,'')||'Tanpa nama').replace(/^./,c=>c.toUpperCase()),k===i)),at=p.divs.reduce((m,x,k)=>x.items.some(it=>adaBesi(it,C.A[it.a]))?k+1:m,0);
   if(!p.q.int)L.splice(at||L.length,0,chip('besi','Pembesian',bs));
-  return hd('Perhitungan volume',bs?"Kebutuhan besi untuk tiap 1 m³ beton, dihitung per 1 m' elemen: berat besi per m' ÷ volume beton per m'. Hasilnya dipakai uraian tulangan di Struktur beton: volume beton × besi per m³.":'Isi kolom yang diperlukan saja. Luas = (Sumbu Y + Sumbu X) × Lebar × Tinggi × Tebal, lalu Hasil = Luas × Banyak. Untuk luas lantai, isi panjangnya di salah satu sumbu dan lebarnya di Lebar. Kolom boleh berisi rumus, misalnya (0,3+0,6)/2.')+`<section><div class="chips" role="group" aria-label="Kelompok pekerjaan">${L.join('')}</div>${bs?halBesi(p):d?d.items.map((it,j)=>{const x=C.divs[i].items[j];return`<div class="vi"><div class="vt"><b>${j+1}. ${h(it.n)}</b><strong>${nf(x.v,2)} ${h(x.u)}</strong></div>${volT(i,j,it)}</div>`}).join('')||'<p class="nt">Belum ada uraian di kelompok ini.</p>':'<p class="nt">RAB masih kosong.</p>'}</section>`};
+  return hd('Perhitungan volume',bs?"Kebutuhan besi untuk tiap 1 m³ beton, dihitung per 1 m' elemen: berat besi per m' ÷ volume beton per m'. Hasilnya dipakai uraian tulangan di Struktur beton: volume beton × besi per m³.":'Isi kolom yang diperlukan saja. Luas = (Sumbu Y + Sumbu X) × Lebar × Tinggi × Tebal, lalu Hasil = Luas × Banyak. Uraian yang membutuhkan volume lain mengambilnya sendiri, misalnya urugan kembali = galian − pasir urug − aanstamping − pondasi. Untuk luas lantai, isi panjangnya di salah satu sumbu dan lebarnya di Lebar. Kolom boleh berisi rumus, misalnya (0,3+0,6)/2.')+`<section><div class="chips" role="group" aria-label="Kelompok pekerjaan">${L.join('')}</div>${bs?halBesi(p):kabarV(p,K)+(d?d.items.map((it,j)=>{const x=C.divs[i].items[j];return`<div class="vi" id="v-${h(it.id)}"><div class="vt"><b>${j+1}. ${h(it.n)}</b><strong>${nf(x.v,2)} ${h(x.u)}</strong></div>${dipakaiV(it,M)}${volT(i,j,it,K)}</div>`}).join('')||'<p class="nt">Belum ada uraian di kelompok ini.</p>':'<p class="nt">RAB masih kosong.</p>')}</section>`};
 
 /* ---------- Cari dan saring AHSP ---------- */
 const ACU={CK:'CIPTA KARYA 2026',BM:'BINA MARGA 2026',IN:'AHSP INTERIOR',KU:'Buatan sendiri',LS:'Praktis, di luar SE 47/2026'},UR={IN:-1,CK:0,BM:1,KU:2,LS:3};
@@ -1549,7 +1613,7 @@ const tutup=()=>ib('tutup','x','Tutup');
 D.item=o=>{const{i,j}=o,it=me().divs[i]?.items[j];if(!it)return'';const x=C.divs[i].items[j];return`<div class="dg"><div class="vt"><h2>${abjad(i)}.${j+1} Uraian pekerjaan</h2>${tutup()}</div>${F('Uraian',`divs/${i}/items/${j}/n`,it.n)}
   <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--pn);border-radius:8px;padding:12px 14px;margin:12px 0"><div><span class="mut" style="font-size:14px">Analisa</span><div><b>${x.a?h(x.a.n):'Harga langsung, tanpa AHSP'}</b></div>${x.a?`<span>${h(kd(x.a))}${x.a.hal?`, hal. ${nf(x.a.hal)}`:''}. ${rp(x.h)} per ${h(x.u)}</span>${x.no?` <b class="wr">${x.no} harga kosong</b>`:''}${x.a.cat?`<p class="wr" style="font-size:14.5px">${h(x.a.cat)}</p>`:''}`:''}</div><div class="row" style="justify-content:end;flex:0 0 auto;max-width:45%">${x.a?B('lihat','Lihat',x.a.id):''}${B('gantiA','Pilih AHSP lain',`${i},${j}`,'p')}</div></div>
   ${x.a?'':`<div class="fg" style="margin-bottom:12px">${F('Satuan',`divs/${i}/items/${j}/u`,it.u||'ls')}${F('Harga satuan (Rp)',`divs/${i}/items/${j}/h`,nf(it.h||0),'num')}</div>`}
-  <h3 style="margin:16px 0 8px">Volume</h3>${volT(i,j,it)}
+  <h3 style="margin:16px 0 8px">Volume</h3>${dipakaiV(it,pemakai(me()))}${volT(i,j,it)}
   <div style="background:var(--bt);color:#fff;border-radius:8px;padding:14px 18px;margin:16px 0;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;font-size:18px"><span>${nf(x.v,2)} ${h(x.u)} × ${nf(x.h)}</span><b>${rp(x.j)}</b></div>
   <div class="row">${ib('mitem','up','Naikkan',`${i},${j},-1`,j?'':'disabled')}${ib('mitem','dn','Turunkan',`${i},${j},1`,j<me().divs[i].items.length-1?'':'disabled')}${B('sitem','Salin',`${i},${j}`)}${B('xitem','Hapus',`${i},${j}`,'d')}<span style="margin-inline-start:auto"></span>${B('tutup','Selesai','','p')}</div></div>`};
 /* dialog pilih AHSP: o.i,o.j = uraian ; o.i saja = uraian baru ; o.pr = pekerjaan di halaman Otomatis */
@@ -1564,7 +1628,7 @@ D.komp=o=>{const w=norm(S.cariK||'').split(/\s+/),L=Object.values(C.R).filter(r=
 D.kelom=o=>`<div class="dg"><div class="vt"><h2>Masukkan ke kelompok mana?</h2>${tutup()}</div><p style="margin-bottom:10px">${h(C.A[o.a].n)}</p><div class="ls" style="max-height:52vh">${me().divs.map((d,i)=>`<button type="button" data-act="masuk" data-a="${i}"><span>${abjad(i)}. ${h(d.n)}</span><b>${nf(C.divs[i].t)}</b></button>`).join('')}</div></div>`;
 D.tempel=()=>`<div class="dg"><div class="vt"><h2>Tempel harga dari Excel</h2>${tutup()}</div><p style="margin-bottom:10px">Salin dua kolom dari Excel: kode atau nama, lalu harga. Satu baris untuk tiap komponen.</p><textarea id="tp" rows="10" aria-label="Daftar harga" placeholder="M01&#9;1650&#10;Besi beton polos/ulir&#9;15200"></textarea><div class="row" style="margin-top:12px;justify-content:end">${B('prosesT','Perbarui harga','','p')}</div></div>`;
 D.res=()=>`<div class="dg"><form id="fres"><div class="vt"><h2>Tambah komponen harga</h2>${tutup()}</div><div class="fg w"><label><span>Jenis</span><select name="t">${JT.map(([k,n])=>`<option value="${k}" ${k===S.ht?'selected':''}>${n}</option>`).join('')}</select></label><label><span>Nama</span><input name="n" required></label><label><span>Satuan</span><input name="u" required></label><label><span>Harga (Rp)</span><input name="p" inputmode="decimal" required></label></div><div class="row" style="margin-top:14px;justify-content:end"><button class="b p">Tambah</button></div></form></div>`;
-D.baru=()=>`<div class="dg"><form id="fbaru"><div class="vt"><h2>Proyek baru</h2>${tutup()}</div><div class="fg w"><label><span>Nama proyek</span><input name="n" required></label><label><span>Lokasi</span><input name="l"></label><label><span>Isi awal</span><select name="i"><option value="o">${me().q.int?'Contoh 3 ruangan':'Otomatis dari ukuran'}</option><option value="k">Kosong</option></select></label></div><label class="row" style="margin-top:12px"><input type="checkbox" name="h" checked style="width:20px;height:20px"> Bawa harga dan AHSP dari proyek ini</label><div class="row" style="margin-top:14px;justify-content:end"><button class="b p">Buat proyek</button></div></form></div>`;
+D.baru=()=>`<div class="dg"><form id="fbaru"><div class="vt"><h2>Proyek baru</h2>${tutup()}</div><div class="fg w"><label><span>Nama proyek</span><input name="n" ${me().q.int?'required':'placeholder="Nama template, kalau kosong"'}></label><label><span>Lokasi</span><input name="l"></label><label><span>Isi awal</span><select name="i">${me().q.int?'<option value="o">Contoh 3 ruangan</option>':Object.entries(TPL).map(([k,v])=>`<option value="t:${k}">Template ${v[0].toLowerCase()}</option>`).join('')+'<option value="o">Ukuran proyek ini</option>'}<option value="k">Kosong</option></select></label></div><label class="row" style="margin-top:12px"><input type="checkbox" name="h" checked style="width:20px;height:20px"> Bawa harga dan AHSP dari proyek ini</label><div class="row" style="margin-top:14px;justify-content:end"><button class="b p">Buat proyek</button></div></form></div>`;
 /* pilihan kertas PDF diingat di browser ini */
 let KR=null;const kertas=()=>{if(!KR){let d={};try{d=JSON.parse(localStorage.getItem('rab.kertas'))||{}}catch{}KR={k:KERTAS[d.k]?d.k:'a4',r:d.r==='l'?'l':'p'}}return KR},aturKertas=o=>{KR={...kertas(),...o};try{localStorage.setItem('rab.kertas',JSON.stringify(KR))}catch{}render()};
 D.pdf=()=>{const{k,r}=kertas(),[n,a,b]=KERTAS[k],[w,t]=r==='l'?[b,a]:[a,b],s=.3,gb=(x,y)=>`<svg width="${x}" height="${y}" viewBox="0 0 ${x} ${y}" aria-hidden="true"><rect x="1" y="1" width="${x-2}" height="${y-2}" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`,W=w*s,H=t*s;
@@ -1617,7 +1681,7 @@ const X=Object.assign(XI,{
   smkk:()=>ubah(p=>{p.set.smkk=!p.set.smkk}),
   adiv:()=>{S.cari='';ubah(p=>p.divs.push({id:uid(),n:'Pekerjaan baru',s:1,w:1,items:[]}),{manual:1});keGulir(me().divs.length-1)},
   mdiv:a=>{const[i,d]=ns(a);ubah(p=>{[p.divs[i],p.divs[i+d]]=[p.divs[i+d],p.divs[i]]},{manual:1})},
-  xdiv:a=>{const n=me().divs[a].n;ubah(p=>p.divs.splice(a,1),{manual:1});toast(`${n} dihapus`,'Batalkan',X.undo)},
+  xdiv:a=>{const n=me().divs[a].n;let s='';ubah(p=>{s=putus(p,new Set(p.divs[a].items.map(i=>i.id)));p.divs.splice(a,1)},{manual:1});toast(`${n} dihapus${s}`,'Batalkan',X.undo)},
   item:a=>{const[i,j]=ns(a);buka('item',{i,j})},
   aitem:a=>{S.g={...S.g,c:'',s:'',t:0,n:40,r:S.g.r||'CK'};S.rin='';buka('pilih',{i:+a})},
   gantiA:a=>{const[i,j]=ns(a),A=C.A[me().divs[i].items[j].a],b=A&&baruDari(me().divs[i].items[j]);keDaftar('g',A?.bid==='LS'&&AH[b]?AH[b]:A);S.sm=0;buka('pilih',{i,j})},
@@ -1635,9 +1699,14 @@ const X=Object.assign(XI,{
   masuk:x=>{const a=S.dlg.a,A=C.A[a],i=+x;S.dlg=null;ubah(p=>p.divs[i].items.push({id:uid(),n:A.n,a,vol:[R0(A)]}),{manual:1});ke('rab');buka('item',{i,j:me().divs[i].items.length-1})},
   mitem:a=>{const[i,j,d]=ns(a);S.dlg={t:'item',i,j:j+d};ubah(p=>{const L=p.divs[i].items;[L[j],L[j+d]]=[L[j+d],L[j]]},{manual:1})},
   sitem:a=>{const[i,j]=ns(a);S.dlg={t:'item',i,j:j+1};ubah(p=>{const c=clone(p.divs[i].items[j]);c.id=uid();c.n+=' (salinan)';p.divs[i].items.splice(j+1,0,c)},{manual:1})},
-  xitem:a=>{const[i,j]=ns(a),n=me().divs[i].items[j].n;S.dlg=null;ubah(p=>p.divs[i].items.splice(j,1),{manual:1});toast(`${n} dihapus`,'Batalkan',X.undo)},
+  xitem:a=>{const[i,j]=ns(a),n=me().divs[i].items[j].n;S.dlg=null;let s='';ubah(p=>{s=putus(p,new Set([p.divs[i].items[j].id]));p.divs[i].items.splice(j,1)},{manual:1});toast(`${n} dihapus${s}`,'Batalkan',X.undo)},
   avol:a=>{const[i,j]=ns(a);ubah(p=>{const it=p.divs[i].items[j],A=C.A[it.a];it.vol.push(R0(adaBesi(it,A)?{u:'kg',n:'penulangan'}:A))},{manual:1})},xvol:a=>{const[i,j,k]=ns(a);ubah(p=>p.divs[i].items[j].vol.splice(k,1),{manual:1})},
   lepas:a=>{const[i,j,k]=ns(a);ubah(p=>{const r=p.divs[i].items[j].vol[k];p.divs[i].items[j].vol[k]={...R0(),k:r.k,n:nx(Math.abs(rowVal(r).v),2),...(r.m?{m:1}:{})}},{manual:1})},
+  kevol:a=>kePilihV(a),asb:a=>{const[i,j]=ns(a);ubah(p=>{const it=p.divs[i].items[j];it.vol=it.vol.filter(r=>!polos(r)||r.ru||DIM.some(k=>k!=='n'&&!ev(r[k]).e)||r.k);it.vol.push({k:'',iv:'',g:'',f:''})},{manual:1})},
+  lepasS:a=>{const[i,j]=ns(a);ubah(p=>bebas(p.divs[i].items[j]),{manual:1});toast('Volume sekarang diisi sendiri','Batalkan',X.undo)},
+  kait:a=>{const[i,j]=ns(a);ubah(p=>{const it=p.divs[i].items[j],c=kandidat(p)[it.id];if(c)it.vol=c.vol},{manual:1});toast('Volume sekarang terhubung','Batalkan',X.undo)},
+  kaitS:()=>{ubah(p=>{const K=kandidat(p);p.divs.forEach(d=>d.items.forEach(i=>{if(K[i.id])i.vol=K[i.id].vol}));p.kt=1},{manual:1});toast('Volume di proyek ini sekarang saling terhubung','Batalkan',X.undo)},kaitN:()=>ubah(p=>{p.kt=1}),
+  tpl:a=>{Object.assign(S.q,TPL[a][2]);hitung();render(1)},tplB:k=>{if(terkunci()){simpanMau('t:'+k);AK.salah='';AK.info=`Masuk atau daftar dulu untuk memakai template ${TPL[k][0].toLowerCase()}.`;ke('akun');scrollTo(0,0);render(1);return}buatT(k)},
   ikut:a=>{const[i,j]=ns(a);ubah(p=>{const it=p.divs[i].items[j],t=IKUT[it.pr];it.vol=[{k:t==='beton'?'Seluruh beton struktur':'Seluruh bekisting',tot:t}]},{manual:1});toast('Volume sekarang mengikuti jumlahnya','Batalkan',X.undo)},
   minus:a=>{const[i,j,k]=ns(a);ubah(p=>{const r=p.divs[i].items[j].vol[k];r.m?delete r.m:r.m=1},{manual:1})},
   vd:a=>{S.vd=a==='besi'?a:+a;render()},
@@ -1690,7 +1759,7 @@ document.addEventListener('change',e=>{const t=e.target;
     ubah(p=>{if(path[0]==='ah')punya(p,path[1]);let o=p;for(const k of path.slice(0,-1))o=o[k];del?delete o[path.at(-1)]:o[path.at(-1)]=v},{manual:path[0]==='besi'||path[0]==='divs'&&!['s','w'].includes(path[2])});render(1)}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='fak'){kirimAkun(e.target);return}const f=new FormData(e.target);
   if(e.target.id==='fres'){const t=f.get('t');S.dlg=null;S.ht=t;S.cariH='';S.hf='ubah';ubah(p=>{let i=1;while(p.res['Y'+String(i).padStart(2,'0')])i++;const id='Y'+String(i).padStart(2,'0');p.res[id]={id,t,n:f.get('n').trim(),u:f.get('u').trim(),p:parseNum(f.get('p'))}});toast('Komponen ditambahkan')}
-  if(e.target.id==='fbaru'){const o=me(),n=proyek(f.get('n').trim(),o.q.int?f.get('i')==='k'?sehatI({int:1,R:[]}):contohQ():Q0,{lokasi:f.get('l').trim()});if(f.get('i')==='k')n.divs=[];if(f.get('h'))Object.assign(n,clone({hg:o.hg,res:o.res,ah:o.ah,set:o.set}));S.P[n.id]=n;S.dlg=null;pilih(n.id);simpanLokal();antre(n.id);render(1);ke(f.get('i')==='k'&&!n.q.int?'rab':'otomatis')}});
+  if(e.target.id==='fbaru'){const o=me(),i=f.get('i'),t=i.startsWith('t:')&&TPL[i.slice(2)]?i.slice(2):'',n=proyek(f.get('n').trim()||(t?namaT(t):'Proyek baru'),o.q.int?i==='k'?sehatI({int:1,R:[]}):contohQ():t?tplQ(t):clone(o.q),{lokasi:f.get('l').trim()});if(f.get('i')==='k')n.divs=[];if(f.get('h'))Object.assign(n,clone({hg:o.hg,res:o.res,ah:o.ah,set:o.set}));S.P[n.id]=n;S.dlg=null;pilih(n.id);simpanLokal();antre(n.id);render(1);ke(f.get('i')==='k'&&!n.q.int?'rab':'otomatis')}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-s],input[data-q]'))e.target.blur();if((e.ctrlKey||e.metaKey)&&!e.target.matches('input,textarea')){const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();e.shiftKey?X.redo():X.undo()}if(k==='y'){e.preventDefault();X.redo()}}});
 addEventListener('hashchange',arah);
 async function mulai(d){const v=$('#view');

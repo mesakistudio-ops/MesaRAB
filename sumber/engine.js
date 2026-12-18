@@ -36,19 +36,37 @@ function elemenBesi(e){let a0=0,S=0,P=0,bad=0;const L=(e.R||[]).map(r=>{const g=
     S+=(d>=12?q(u):0)+(db>=12?q(b):0);P+=(d<12?q(u):0)+(db<12?q(b):0);return{a,d,j,db,lb,u,b,m:u+b,q:q(u+b)}});
   return{L,S,P,q:S+P,bad}}
 /* baris tulangan di RAB: volume beton (vi uraian beton, atau vb diisi sendiri) x besi per m3 elemen e ; c: S >= 12 mm, P < 12 mm */
-let EB={},VB={},TOT={};
+let EB={},TOT={};
+/* VOLUME TERHUBUNG. Baris {iv: uraian sumber, g: yang diambil, f: faktor, m: pengurang} memakai ukuran uraian lain.
+   g kosong = volume uraian itu ; pj, ls, s2, s3, s4, n dihitung dari kolom ukurannya. Baris ber-ru hanya mengambil ruangan yang sama (RAB interior).
+   IX: id -> uraian, NX: id -> nomor seperti B.4, VOL: volume yang sudah dihitung ; null = sedang dihitung, jadi kalau ketemu lagi berarti berputar */
+let IX={},NX={},VOL={},CTX=null;
+const AMB={'':['Volume',''],n:['Banyaknya','bh'],pj:['Panjang',"m'"],ls:['Luas, panjang × lebar','m²'],s2:['Dua sisi samping','m²'],s3:['Dua sisi dan bawah','m²'],s4:['Keliling sisi','m²']};
+const polos=r=>r.e===undefined&&!r.tot&&r.iv===undefined;
+function volI(id){if(VOL[id]!==undefined)return VOL[id]||{v:0,bad:1};const it=IX[id];if(!it)return{v:0,bad:1,hilang:1};VOL[id]=null;let v=0,bad=0;for(const r of it.vol){const x=rowVal(r);v+=x.v;bad|=x.bad}return VOL[id]={v:r2(Math.max(0,v)),bad}}
+/* ukuran g dari satu baris biasa: panjang L, lebar l, tinggi t, tebal b */
+function ambil(r,g){const x=k=>{const e=ev(r[k]);return e.e||e.bad?null:e.v},p=x('p'),q=x('x'),l=x('l'),t=x('t'),b=x('b'),L=p===null&&q===null?null:(p||0)+(q||0),k=(x('n')??1)*(x('f')??1)*(r.m?-1:1);if(!DIM.some(a=>x(a)!==null))return 0;
+  return k*(g==='n'?1:g==='pj'?L||0:g==='ls'?(L||0)*(l||0):g==='s2'?(L||0)*2*(t||0):g==='s3'?(L||0)*(2*(t||0)+(l||0)):L===null?2*((l||0)+(b||0))*(t||0):2*(L+(l||0))*(t??b??0))}
+/* baris ber-ru mengambil ruangan yang sama ; kalau uraian sumbernya tidak dirinci per ruangan, seluruhnya */
+const cocokR=(it,r,a)=>!r.ru||a.ru===r.ru||!it.vol.some(b=>b.ru);
+function sambungVal(r){const it=IX[r.iv],x=ev(r.f),F=x.e?1:x.v,o={iv:1,V:0,F,v:0,u:0,c:0,bad:0};if(r.iv==='')return o;if(!it||x.bad)return{...o,bad:1,hilang:!it};
+  if(r.g||r.ru){if(VOL[r.iv]===null)return{...o,bad:1};const d=VOL[r.iv]===undefined;if(d)VOL[r.iv]=null;for(const a of it.vol)if(cocokR(it,r,a)){if(r.g){if(polos(a))o.V+=ambil(a,r.g)}else{const y=rowVal(a);o.V+=y.v;o.bad|=y.bad}}if(d)delete VOL[r.iv]}
+  else{const y=volI(r.iv);o.V=y.v;o.bad=y.bad}
+  o.v=(r.m?-1:1)*o.V*F;return o}
+/* uraian yang dibutuhkan satu uraian, dan semua yang bergantung padanya (agar tidak berputar) */
+const butuhI=it=>it.vol.flatMap(r=>r.iv!==undefined?[r.iv]:r.vi?[r.vi]:r.tot?TOT[r.tot]?.id||[]:[]);
+function bergantung(id){const S=new Set([id]);let n;do{n=S.size;for(const k in IX)if(!S.has(k)&&butuhI(IX[k]).some(a=>S.has(a)))S.add(k)}while(S.size>n);return S}
 /* baris jumlah otomatis (tot): seluruh beton struktur atau seluruh bekisting, tidak termasuk lantai kerja dan rabat */
 const JML={beton:['beton struktur','m³',['beton'],/^(1 m³ )?beton\b/i,/lantai kerja|rabat|pracetak|aspal/i],bekisting:['bekisting','m²',['bT','bS','bK','bB','bP','bG'],/bekisting/i,/bongkar/i]};
 const anggota=(it,k,A)=>{const[,u,pr,ya,bkn]=JML[k];return pr.includes(it.pr)||ya.test(it.n)&&!bkn.test(it.n)&&it.pr!=='bong'&&it.pr!=='vib'&&(!A[it.a]?it.u===u:A[it.a].u===u)};
-function jumlahV(p,k){const A=ahOf(p),o={v:0,L:[],id:[]};p.divs.forEach((d,i)=>d.items.forEach((it,j)=>{if(it.vol.some(r=>r.tot)||!anggota(it,k,A))return;o.v+=r2(Math.max(0,it.vol.reduce((s,r)=>s+rowVal(r).v,0)));o.L.push(abjad(i)+'.'+(j+1));o.id.push(it.id)}));o.v=r2(o.v);return o}
-function pakai(p){EB={};for(const e of p.besi||[])EB[e.id]=elemenBesi(e);VB={};const cari=new Set();p.divs.forEach(d=>d.items.forEach(i=>i.vol.forEach(r=>r.vi&&cari.add(r.vi))));
-  if(cari.size)p.divs.forEach(d=>d.items.forEach(i=>{if(cari.has(i.id))VB[i.id]=r2(Math.max(0,i.vol.reduce((s,r)=>s+(r.e===undefined&&!r.tot?rowVal(r).v:0),0)))}));
-  TOT={};for(const k in JML)if(p.divs.some(d=>d.items.some(i=>i.vol.some(r=>r.tot===k))))TOT[k]=jumlahV(p,k)}
-function besiVal(r){const E=EB[r.e],x=ev(r.vb),V=r.vi?VB[r.vi]:x.v,q=E?r.c==='S'?E.S:r.c==='P'?E.P:E.q:0,bad=r.e&&!E||r.vi&&V===undefined||!r.vi&&x.bad||E?.bad?1:0;
-  return{besi:1,V:V||0,q,bad,v:bad?0:(r.m?-1:1)*V*q,u:0,c:0}}
+function jumlahV(p,k){const A=ahOf(p),o={v:0,L:[],id:[]};p.divs.forEach((d,i)=>d.items.forEach((it,j)=>{if(it.vol.some(r=>r.tot)||!anggota(it,k,A))return;const y=volI(it.id);o.v+=y.v;o.bad|=y.bad;o.L.push(abjad(i)+'.'+(j+1));o.id.push(it.id)}));o.v=r2(o.v);return o}
+function pakai(p){CTX=p;EB={};for(const e of p.besi||[])EB[e.id]=elemenBesi(e);IX={};NX={};VOL={};TOT={};p.divs.forEach((d,i)=>d.items.forEach((it,j)=>{IX[it.id]=it;NX[it.id]=abjad(i)+'.'+(j+1)}));
+  for(const k in JML)if(p.divs.some(d=>d.items.some(i=>i.vol.some(r=>r.tot===k)))){TOT[k]={v:0,L:[],id:[],bad:1};TOT[k]=jumlahV(p,k)}}
+function besiVal(r){const E=EB[r.e],x=ev(r.vb),y=r.vi?volI(r.vi):0,V=r.vi?y.hilang?undefined:y.v:x.v,q=E?r.c==='S'?E.S:r.c==='P'?E.P:E.q:0,bad=r.e&&!E||r.vi&&V===undefined||!r.vi&&x.bad||E?.bad||y.bad?1:0;
+  return{besi:1,V:V||0,q,bad,v:bad&&!(y.bad&&!y.hilang)?0:(r.m?-1:1)*V*q,u:0,c:0}}
 const besiA=a=>!!a&&SAT0(a.u)==='kg'&&/penulangan|baja tulangan|besi tulangan/i.test(a.n)&&!/wire ?mesh|menaikkan|mengangkut|anyaman/i.test(a.n),SAT0=u=>String(u||'').toLowerCase();
 const adaBesi=(it,a)=>it.vol.some(r=>r.e!==undefined)||besiA(a);
-function rowVal(r){if(r.e!==undefined)return besiVal(r);if(r.tot){const v=TOT[r.tot]?.v||0;return{v:r.m?-v:v,u:0,c:0,bad:0}}let pj=0,ap=0,u=1,v=1,c=0,any=0,bad=0;for(const k of DIM){const x=ev(r[k]);if(x.bad)bad=1;if(x.e)continue;any=1;if(k==='p'||k==='x'){pj+=x.v;ap=1}else if(k==='n'||k==='f')v*=x.v;else{u*=x.v;c++}}
+function rowVal(r){if(r.e!==undefined)return besiVal(r);if(r.iv!==undefined)return sambungVal(r);if(r.tot){const v=TOT[r.tot]?.v||0;return{v:r.m?-v:v,u:0,c:0,bad:TOT[r.tot]?.bad?1:0}}let pj=0,ap=0,u=1,v=1,c=0,any=0,bad=0;for(const k of DIM){const x=ev(r[k]);if(x.bad)bad=1;if(x.e)continue;any=1;if(k==='p'||k==='x'){pj+=x.v;ap=1}else if(k==='n'||k==='f')v*=x.v;else{u*=x.v;c++}}
   if(ap){u*=pj;c++}v*=u;return{v:any&&!bad?(r.m?-v:v):0,u:c&&!bad?u:0,c,bad}}
 
 /* ---------- Perhitungan proyek ---------- */
@@ -112,6 +130,11 @@ const PRE={hemat:{nm:'Hemat',beton:'manual',mutu:20,dinding:'3.6.1.9',lantai:'3.
   standar:{nm:'Standar',beton:'molen',mutu:21,dinding:'3.6.1.8',lantai:'3.9.8.6',plafon:'3.5.2.1',atap:'3.1.3.7',pintu:'3.11.1.12',kloset:'3.18.3.1'},
   premium:{nm:'Premium',beton:'ready',mutu:25,dinding:'3.6.4.2',lantai:'3.9.5.3',plafon:'3.5.2.1',atap:'3.1.1.4',pintu:'3.11.1.17',kloset:'3.18.3.1'}};
 const Q0={jenis:'kost',P:15,L:9,n:2,h:3.5,s:3.5,kt:8,km:8,pondasi:'kombi',beton:'molen',mutu:21,dinding:'3.6.1.8',lantai:'3.9.8.6',plafon:'3.5.2.1',atap:'3.1.3.7',bentuk:'pelana',pintu:'3.11.1.12',kloset:'3.18.3.1',dur:26,ah:{}};
+/* template bangunan: ukuran dan susunan ruang ; spesifikasinya Standar */
+const TPL={r1:['Rumah 1 lantai','3 kamar tidur, 2 kamar mandi. Pondasi batu belah, atap limas.',{jenis:'rumah',P:10,L:8,n:1,h:3.5,s:3.5,kt:3,km:2,pondasi:'batu',bentuk:'limas',dur:16}],
+  r2:['Rumah 2 lantai','4 kamar tidur, 3 kamar mandi. Pondasi telapak dan batu belah, plat lantai beton, atap limas.',{jenis:'rumah',P:12,L:8,n:2,h:3.5,s:3.5,kt:4,km:3,pondasi:'kombi',bentuk:'limas',dur:24}],
+  kost:['Rumah kost 2 lantai','8 kamar dengan kamar mandi dalam. Pondasi telapak dan batu belah, atap pelana.',{jenis:'kost',P:15,L:9,n:2,h:3.5,s:3.5,kt:8,km:8,pondasi:'kombi',bentuk:'pelana',dur:26}]};
+const tplQ=k=>{const{nm,...s}=PRE.standar;return sehatQ({...Q0,...s,...TPL[k][2],ah:{}})},tplK=q=>Object.keys(TPL).find(k=>Object.entries(TPL[k][2]).every(([a,b])=>q[a]===b))||'';
 /* nilai pilihan versi lama */
 const QL={beton:{'D.07':'molen','D.05':'manual','D.08':'ready'},dinding:{'E.01':'3.6.1.8','E.03':'3.6.4.2','E.04':'3.6.5.2'},lantai:{'F.01':'3.9.8.6','F.02':'3.9.5.3'},plafon:{'G.02':'3.5.2.1','G.04':'3.5.2.1'},atap:{'H.02':'3.1.3.7','H.03':'3.1.3.8','H.04':'3.1.1.4'},kloset:{'J.01':'3.18.3.1','J.02':'3.18.3.2'}};
 const sehatQ=q=>{if(q?.int)return sehatI(q);q={...Q0,...q,ah:{...(q?.ah||{})}};delete q.bek;for(const k in QL)q[k]=QL[k][q[k]]||q[k];for(const k of['jenis','pondasi','beton','dinding','lantai','plafon','atap','bentuk','pintu','kloset'])if(!OPT[k][q[k]])q[k]=Q0[k];if(!BT[q.beton][q.mutu])q.mutu=21;return q};
@@ -139,7 +162,9 @@ function rancang(q){if(q.int)return rancangI(q);
   const R=(k,o={},m)=>({k,p:z(o.p),x:z(o.x),l:z(o.l),t:z(o.t),b:z(o.b),n:z(o.n??1),f:z(o.f),...(m?{m:1}:{})});
   /* sumbu Y = panjang bangunan, sumbu X = lebar bangunan. Banyaknya sama: satu baris, sumbu Y + sumbu X */
   const AX=(k,ny,nx,o={})=>ny===nx?[R(k,{...o,p:P,x:L,n:ny})]:[R(k+', sumbu Y',{...o,p:P,n:ny}),R(k+', sumbu X',{...o,x:L,n:nx})];
-  const I=(n,a,...vol)=>({id:uid(),n,a:ahPeran(q,a),pr:a,vol}),cm=x=>x/100,sk=([b,t])=>r2(2*(cm(b)+cm(t))-.1);
+  const I=(n,a,...vol)=>({id:uid(),n,a:ahPeran(q,a),pr:a,vol}),
+    /* baris terhubung ke uraian it ; B_ bagian lantai ke-i dari jumlah seluruh lantai */
+    H=(k,it,o={},m)=>({k,iv:it.id,g:o.g||'',f:z(o.f),...(m?{m:1}:{})}),B_=(a,t,f='')=>a===t?f:(f?f+'*':'')+`${a}/${t}`,cm=x=>x/100,sk=([b,t])=>r2(2*(cm(b)+cm(t))-.1);
   const lt=i=>n>1?` lantai ${i+1}`:'',each=f=>Array.from({length:n},(_,i)=>f(i));
   const pu=gud||q.jenis==='ruko'?0:1,rd=gud||q.jenis==='ruko'?1:0,pk=kt+(gud?0:n),J=gud?4:kt+2*n;
   const hw=r2(h-(F?.35:.2)),LK=P*L*n,tg=n-1,ft=S.ft[0],N=x=>nx(x,3),Af=`${N(P)}+1,6`,Bf=`${N(L)}+1,6`,D=[],bln=Math.max(1,Math.round(q.dur/4.3));
@@ -150,15 +175,13 @@ function rancang(q){if(q.int)return rancangI(q);
     I('Air kerja dan listrik kerja','kerja',R('Selama pelaksanaan',{n:bln})),
     ...(F?[I('Scaffolding','scaf',...AX('Bidang ÷ 3,06 m², 2 bulan','2*2','2*2',{t:n*h,f:'1/3,06'}))]:[])]]);
   const tp=kombi?1.5:0,fa=d=>`${N(ft)}+${d}`;
-  D.push(['Pekerjaan tanah dan pondasi',[
-    I('Galian tanah pondasi batu belah','gali1',...jalur('Jalur pondasi',{l:'(0,8+0,7)/2',t:.75})),
-    ...(kombi?[I('Galian tanah pondasi telapak','gali2',R(`Telapak ${N(ft)} × ${N(ft)} m + ruang kerja`,{n:g.K,p:fa('0,4'),l:fa('0,4'),t:tp}))]:[]),
-    I('Urugan pasir bawah pondasi','pasir',...jalur('Jalur pondasi',{l:.7,b:.05}),...(kombi?[R('Bawah telapak',{n:g.K,p:fa('0,2'),l:fa('0,2'),b:.05})]:[])),
-    I('Pasangan batu kosong (aanstamping)','aanst',...jalur('Jalur pondasi',{l:.7,b:.15})),
-    I('Pondasi batu belah','pond',...jalur('Trapesium atas 0,3 bawah 0,6',{l:'(0,3+0,6)/2',t:.6})),
-    I('Urugan kembali bekas galian','kembali',...jalur('⅓ galian jalur pondasi',{l:'(0,8+0,7)/2',t:.75,f:'1/3'}),...(kombi?[R('⅔ galian telapak',{n:g.K,p:fa('0,4'),l:fa('0,4'),t:tp,f:'2/3'})]:[])),
-    I('Urugan tanah peninggian lantai','tanah',R('Luas lantai dasar',{...lt0,b:.2})),
-    I('Pemadatan tanah urugan','padat',R('Luas lantai dasar',{...lt0,b:.2})),
+  const gal1=I('Galian tanah pondasi batu belah','gali1',...jalur('Jalur pondasi',{l:'(0,8+0,7)/2',t:.75})),gal2=kombi&&I('Galian tanah pondasi telapak','gali2',R(`Telapak ${N(ft)} × ${N(ft)} m + ruang kerja`,{n:g.K,p:fa('0,4'),l:fa('0,4'),t:tp})),
+    psr=I('Urugan pasir bawah pondasi','pasir',...jalur('Jalur pondasi',{l:.7,b:.05}),...(kombi?[R('Bawah telapak',{n:g.K,p:fa('0,2'),l:fa('0,2'),b:.05})]:[])),
+    aan=I('Pasangan batu kosong (aanstamping)','aanst',...jalur('Jalur pondasi',{l:.7,b:.15})),pnd=I('Pondasi batu belah','pond',...jalur('Trapesium atas 0,3 bawah 0,6',{l:'(0,3+0,6)/2',t:.6})),
+    kbl=I('Urugan kembali bekas galian','kembali',H('Galian jalur pondasi',gal1),...(kombi?[H('Galian telapak',gal2)]:[]),H('Pasir urug',psr,{},1),H('Aanstamping',aan,{},1),H('Pondasi batu belah',pnd,{},1)),
+    tnh=I('Urugan tanah peninggian lantai','tanah',R('Luas lantai dasar',{...lt0,b:.2}));
+  D.push(['Pekerjaan tanah dan pondasi',[gal1,...(kombi?[gal2]:[]),psr,aan,pnd,kbl,tnh,
+    I('Pemadatan tanah urugan','padat',H('Urugan tanah',tnh)),
     I('Urugan pasir bawah lantai','pasir',R('Luas lantai dasar',{...lt0,b:.05}))]]);
   /* ib: uraian beton yang volumenya dipakai ; el: baris elemen di Pembesian */
   const E=[],BE=[],besi=(nm,ib,n,el,plat)=>{const e={id:uid(),n,R:el},x=elemenBesi(e),k=['S','P'].filter(c=>x[c]>0);BE.push(e);k.forEach(c=>E.push(I(`Tulangan ${nm}${k.length>1?c==='P'?' < 12 mm':' ≥ 12 mm':''}`,(plat?'s':'t')+c,{k:ib.n,vi:ib.id,vb:'',e:e.id,c:k.length>1?c:''})))};
@@ -166,62 +189,62 @@ function rancang(q){if(q.int)return rancangI(q);
   /* pelat per 1 m lebar: dua lapis, lapis pertama bertekuk di tepi */
   const pelat=(t,d,db=d)=>[bl({k:'Lapis 1',a:`${t}*1`,d:z(d),j:'1/0,15',db:z(db),pb:`0,03*2+(1-0,04)+(${t}-0,04)*2*2`,jb:'1/0,15'}),bl({k:'Lapis 2',d:z(d),j:`${t}/0,15`,db:z(db),pb:'0,03*2+(1-0,04)*2',jb:'1/0,15'})];
   const batang=([b,t,j,d],k='Tulangan dan beugel')=>[bl({k,a:`${N(cm(b))}*${N(cm(t))}`,d:z(d),j:z(j),db:'8',pb:bgl(N(cm(b)),N(cm(t))),jb:'1/0,15'})];
-  if(kombi){E.push(I('Lantai kerja bawah telapak','lk',R('Telapak + 10 cm keliling',{n:g.K,p:fa('0,2'),l:fa('0,2'),b:.05})),
-    I('Beton pondasi telapak','beton',R(`Telapak ${N(ft*100)} × ${N(ft*100)} × ${N(S.ft[1]*100)} cm`,{n:g.K,p:ft,l:ft,b:S.ft[1]})));
+  let btl;if(kombi){const lk=I('Lantai kerja bawah telapak','lk',R('Telapak + 10 cm keliling',{n:g.K,p:fa('0,2'),l:fa('0,2'),b:.05}));
+    btl=I('Beton pondasi telapak','beton',R(`Telapak ${N(ft*100)} × ${N(ft*100)} × ${N(S.ft[1]*100)} cm`,{n:g.K,p:ft,l:ft,b:S.ft[1]}));E.push(lk,btl);kbl.vol.push(H('Lantai kerja telapak',lk,{},1),H('Beton telapak',btl,{},1));
     {const[,tf,d]=S.ft,w=N(ft),o={d:z(d),j:`${w}/0,15`,db:z(d),jb:'1/0,15*2'};besi('pondasi telapak',E.at(-1),`Pondasi telapak ${N(ft*100)} × ${N(ft*100)} × ${N(tf*100)}`,[bl({k:'Lapis 1',a:`${w}*${N(tf)}`,...o,pb:`0,03*2+(${w}-0,04)+(${N(tf)}-0,04)*2`}),bl({k:'Lapis 2',...o,pb:`0,03*2+(${w}-0,04)`})],1)}
-    E.push(I('Bekisting pondasi telapak','bT',R('Keliling telapak',{n:`2*${g.K}`,p:ft,x:ft,t:S.ft[1]})))}
-  const blk=(nm,tl,s,b,pl)=>{const ib=tb(I(`Beton ${nm} ${s[0]}/${s[1]}`,'beton',...AX('Jalur '+nm,jy*tl,jx*tl,{l:cm(s[0]),t:cm(s[1])})));besi(nm,ib,`${nm[0].toUpperCase()+nm.slice(1)} ${s[0]}/${s[1]}`,batang(s));E.push(I(`Bekisting ${nm}`,b,...AX('Dua sisi samping'+(pl?' dan bawah':''),jy*tl,jx*tl,{l:pl?`2*${N(cm(s[1]))}+${N(cm(s[0]))}`:`2*${N(cm(s[1]))}`})))};
+    E.push(I('Bekisting pondasi telapak','bT',H('Keliling telapak',btl,{g:'s4'})))}
+  const blk=(nm,tl,s,b,pl)=>{const ib=tb(I(`Beton ${nm} ${s[0]}/${s[1]}`,'beton',...AX('Jalur '+nm,jy*tl,jx*tl,{l:cm(s[0]),t:cm(s[1])})));besi(nm,ib,`${nm[0].toUpperCase()+nm.slice(1)} ${s[0]}/${s[1]}`,batang(s));E.push(I(`Bekisting ${nm}`,b,H(pl?'Dua sisi dan bawah':'Dua sisi samping',ib,{g:pl?'s3':'s2'})))};
   blk('sloof',1,S.sl,'bS');
   const hk=`${n}*${N(h)}${kombi?'+1,2':''}`,ko=S.ko;
-  besi('kolom',tb(I(`Beton kolom ${ko[0]}/${ko[1]}`,'beton',R(`${g.K} kolom`,{n:g.K,t:hk,l:cm(ko[0]),b:cm(ko[1])}))),`Kolom ${ko[0]}/${ko[1]}`,batang(ko));
-  E.push(I('Bekisting kolom','bK',R('Empat sisi',{n:g.K,t:hk,l:`4*${N(cm(ko[0]))}`})));
+  const bko=tb(I(`Beton kolom ${ko[0]}/${ko[1]}`,'beton',R(`${g.K} kolom`,{n:g.K,t:hk,l:cm(ko[0]),b:cm(ko[1])})));besi('kolom',bko,`Kolom ${ko[0]}/${ko[1]}`,batang(ko));
+  E.push(I('Bekisting kolom','bK',H('Empat sisi',bko,{g:'s4'})));if(kombi)kbl.vol.push(H('Kolom di dalam tanah',bko,{f:`(${N(tp)}-0,1-${N(S.ft[1])})/(${hk})`},1));
   E.push(I('Kolom praktis 11/11','prak',R('Tiap 3 m dinding dalam',{n:Math.max(2,Math.round(g.di*n/3)),t:h})));
   if(F){blk('balok lantai',tg,S.ba,'bB',1);const lub={n:tg,p:3,l:2};
-    E.push(I('Beton plat lantai 12 cm','beton',R('Luas plat',{...lt0,n:tg,b:.12}),R('Lubang tangga',{...lub,b:.12},1)));besi('plat lantai',E.at(-1),'Plat lantai 12 cm',pelat('0,12',10),1);
-    E.push(I('Bekisting plat lantai','bP',R('Bidang bawah plat',{...lt0,n:tg}),R('Lubang tangga',lub,1)),
+    const bpl=tb(I('Beton plat lantai 12 cm','beton',R('Luas plat',{...lt0,n:tg,b:.12}),R('Lubang tangga',{...lub,b:.12},1)));besi('plat lantai',bpl,'Plat lantai 12 cm',pelat('0,12',10),1);
+    E.push(I('Bekisting plat lantai','bP',H('Bidang bawah plat',bpl,{g:'ls'})),
       I('Beton tangga dan bordes','beton',R('Plat miring',{n:`2*${tg}`,p:2.6,l:1,b:.14}),R('Bordes',{n:tg,p:2.1,l:1,b:.14}),R('Anak tangga',{n:`18*${tg}`,p:1,l:.28,t:'0,18/2'})));
     besi('tangga',E.at(-1),'Tangga dan bordes',[bl({k:'Anak tangga',a:'1*0,28',d:'13',j:'6',db:'8',pb:bgl('0,28','0,18'),jb:'1/0,15'}),bl({k:'Plat tangga',a:'0,14*1',d:'13',j:'1/0,15',db:'8',pb:'0,03*2+(1-0,04)+(0,14-0,04)*2*2',jb:'1/0,15'})],1);
     E.push(I('Bekisting tangga','bG',R('Bidang bawah',{n:tg,p:'2*2,6+2,1',l:1}),R('Sisi dan tanjakan',{n:`18*${tg}`,l:1,t:.18})))}
   blk('ring balok',1,S.ri,'bB');
-  if(dak){E.push(I('Beton dak atap 10 cm','beton',R('Luas dak',{...lt0,b:.1})));besi('dak atap',E.at(-1),'Dak atap 10 cm',pelat('0,1',8),1);E.push(I('Bekisting dak atap','bP',R('Bidang bawah dak',lt0)))}
+  if(dak){const bdk=tb(I('Beton dak atap 10 cm','beton',R('Luas dak',{...lt0,b:.1})));besi('dak atap',bdk,'Dak atap 10 cm',pelat('0,1',8),1);E.push(I('Bekisting dak atap','bP',H('Bidang bawah dak',bdk,{g:'ls'})))}
   E.push(I('Pemadatan beton dengan vibrator','vib',{k:'Seluruh beton struktur',tot:'beton'}),I('Bongkar bekisting','bong',{k:'Seluruh bekisting',tot:'bekisting'}));
   D.push(['Pekerjaan struktur beton',E]);
   const bg=(t,i)=>Math.round(t/n*(i+1))-Math.round(t/n*i),pj=i=>({pu:i?0:pu,rd:i?0:rd,pk:bg(pk,i),km:bg(km,i),J:bg(J,i)});
   const rdl=gud?4:3,rdt=gud?3.5:2.7;
-  const buka=(o,s)=>[o.pu&&R('Pintu utama',{n:s*o.pu,l:1.6,t:2.2},1),o.rd&&R('Rolling door',{n:s*o.rd,l:rdl,t:rdt},1),o.pk&&R('Pintu kamar/ruang',{n:s*o.pk,l:.9,t:2.1},1),o.km&&R('Pintu KM',{n:s*o.km,l:.7,t:2},1),o.J&&R('Jendela',{n:s*o.J,l:1.2,t:1.4},1)].filter(Boolean);
+  /* pintu dan jendela dibuat lebih dulu: luasnya mengurangi dinding, jumlahnya menentukan kusen, kunci, engsel, dan kait angin */
+  const Pu=pu&&I('Pintu utama dobel','ptu',R('Daun 1,6 × 2,2 m',{n:pu,l:1.6,t:2.2})),Ro=rd&&I('Rolling door','roll',R('Bukaan depan',{n:rd,l:rdl,t:rdt})),Pk=pk&&I('Pintu kamar dan ruang','pkm',R('Daun 0,9 × 2,1 m',{n:pk,l:.9,t:2.1})),Pm=km&&I('Pintu KM','pkmm',R('Unit',{n:km})),Jd=I('Jendela kaca rangka aluminium','jdl',R('1,2 × 1,4 m',{n:J,l:1.2,t:1.4}));
+  const buka=o=>[o.pu&&H('Pintu utama',Pu,{},1),o.rd&&H('Rolling door',Ro,{},1),o.pk&&H('Pintu kamar/ruang',Pk,{f:B_(o.pk,pk)},1),o.km&&H('Pintu KM 0,7 × 2 m',Pm,{g:'n',f:B_(o.km,km,'0,7*2')},1),o.J&&H('Jendela',Jd,{f:B_(o.J,J)},1)].filter(Boolean);
   const luar=(s,k='Dinding luar')=>AX(k,2*s,2*s,{t:hw});
-  const wall=(i,s)=>[...luar(s),g.di&&R('Dinding dalam, kedua arah',{n:s,p:g.di,t:hw}),pj(i).km&&R('Sekat KM',{n:s*pj(i).km,p:3.5,t:2.4})].filter(Boolean).concat(buka(pj(i),s));
-  const W=[];each(i=>{W.push(I('Pasangan dinding'+lt(i),'ddg',...wall(i,1)))});
-  each(i=>W.push(I('Plesteran dinding'+lt(i),'plst',...wall(i,2))));
-  each(i=>W.push(I('Acian dinding'+lt(i),'aci',...wall(i,2),...(pj(i).km?[R('Bidang keramik KM',{n:pj(i).km,p:7,t:1.8},1)]:[]))));
-  if(km)W.push(I('Keramik dinding KM tinggi 1,8 m','kdd',R('Keliling KM 1,5 × 2 m',{n:km,p:7,t:1.8}),R('Pintu KM',{n:km,l:.7,t:1.8},1)));
-  D.push(['Pekerjaan dinding',W]);
-  const pl=r2((g.ext+2*g.di)*n-pk*1.8-km*.7);
+  const wall=i=>[...luar(1),g.di&&R('Dinding dalam, kedua arah',{p:g.di,t:hw}),pj(i).km&&R('Sekat KM',{n:pj(i).km,p:3.5,t:2.4})].filter(Boolean).concat(buka(pj(i)));
+  const kdd=km&&I('Keramik dinding KM tinggi 1,8 m','kdd',R('Keliling KM 1,5 × 2 m',{n:km,p:7,t:1.8}),H('Pintu KM 0,7 × 1,8 m',Pm,{g:'n',f:'0,7*1,8'},1)),dd=each(i=>I('Pasangan dinding'+lt(i),'ddg',...wall(i))),ps=each(i=>I('Plesteran dinding'+lt(i),'plst',H('Dua sisi dinding',dd[i],{f:2}))),ac=each(i=>I('Acian dinding'+lt(i),'aci',H('Plesteran',ps[i]),...(pj(i).km?[H('Keramik dinding KM',kdd,{f:B_(pj(i).km,km)},1)]:[])));
+  D.push(['Pekerjaan dinding',[...dd,...ps,...ac,...(kdd?[kdd]:[])]]);
+  const ltk=km&&I('Lantai KM antislip','ltk',R('KM 1,5 × 2 m',{n:km,p:1.5,l:2}));
   D.push(['Pekerjaan lantai',[I('Rabat beton lantai dasar 5 cm','lk',R('Luas lantai dasar',{...lt0,b:.05})),
-    ...(gud?[]:[...each(i=>I('Penutup lantai'+lt(i),'lt',R('Luas lantai',lt0),...(pj(i).km?[R('Area KM',{n:pj(i).km,p:1.5,l:2},1)]:[]),...(i?[R('Lubang tangga',{p:3,l:2},1)]:[]))),
-    ...(km?[I('Lantai KM antislip','ltk',R('KM 1,5 × 2 m',{n:km,p:1.5,l:2}))]:[]),I('Plint lantai','plint',R('Keliling ruang dikurangi pintu',{p:pl}))])]]);
-  if(!gud)D.push(['Pekerjaan plafon',[I('Rangka plafon','rpl',R('Luas plafon',{...lt0,n})),I('Penutup plafon','plf',R('Luas plafon',{...lt0,n})),I('List plafon','lis',R('Keliling ruang',{n,p:r2(g.ext+2*g.di)}))]]);
+    ...(gud?[]:[...each(i=>I('Penutup lantai'+lt(i),'lt',R('Luas lantai',lt0),...(pj(i).km?[H('Lantai KM',ltk,{f:B_(pj(i).km,km)},1)]:[]),...(i?[R('Lubang tangga',{p:3,l:2},1)]:[]))),
+    ...(km?[ltk]:[]),I('Plint lantai','plint',R('Keliling ruang',{n,p:r2(g.ext+2*g.di)}),...(pk?[H('Pintu kamar/ruang, dua sisi',Pk,{g:'n',f:'2*0,9'},1)]:[]),...(km?[H('Pintu KM',Pm,{g:'n',f:'0,7'},1)]:[]))])]]);
+  const rpl=I('Rangka plafon','rpl',R('Luas plafon',{...lt0,n})),plf=I('Penutup plafon','plf',H('Rangka plafon',rpl));
+  if(!gud)D.push(['Pekerjaan plafon',[rpl,plf,I('List plafon','lis',R('Keliling ruang',{n,p:r2(g.ext+2*g.di)}))]]);
   const lu=q.bentuk==='limas',mi=q.bentuk==='miring',ms=`Bidang atap miring ${mi?15:30}°, teritis 0,8 m`,bA={p:Af,l:Bf,f:mi?'1/0,966':'1/0,866'},ls=o=>[R('Keliling tritisan',{n:2,p:Af,x:Bf,...o})],pj2=P>=L,sm=v=>pj2?{p:v}:{x:v};
+  const rat=I('Rangka atap','rat',R(ms,bA)),lsp=I('Lisplank','lsp',...ls());
   D.push(['Pekerjaan atap',dak?[I('Waterproofing dak','wp',R('Luas dak',lt0),...AX('Naik parapet 20 cm',2,2,{t:.2})),I('Talang tegak PVC 3 inci','pb',R('Empat titik',{n:4,t:n*h}))]:
-    [I('Rangka atap','rat',R(ms,bA)),I('Penutup atap','atp',R(ms,bA)),
+    [rat,I('Penutup atap','atp',H('Rangka atap',rat)),
      I(lu?'Nok dan jurai':'Nok atap','nok',...(mi?[]:[lu?R('Nok',sm(Math.max(.5,Math.abs(P-L)))):R('Nok',sm(Math.max(P,L)+1.6))]),...(lu?[R('Jurai',{n:4,p:r2((Math.min(P,L)/2+.8)*Math.sqrt(2+1/3))})]:[])),
-     I('Lisplank','lsp',...ls()),I('Talang horizontal','tal',R('Sisi datar atap',{n:mi?1:2,...sm(Math.max(P,L)+1.6)}))]]);
-  const O=[I('Kusen pintu dan jendela','kus',...(pu?[R('Pintu utama',{n:pu,p:'2*2,2+1,6'})]:[]),...(pk?[R('Pintu kamar/ruang',{n:pk,p:'2*2,1+0,9'})]:[]),R('Jendela 1,2 × 1,4 m',{n:J,p:'2*1,2+3*1,4'}))];
-  if(pu)O.push(I('Pintu utama dobel','ptu',R('Daun 1,6 × 2,2 m',{n:pu,l:1.6,t:2.2})));if(rd)O.push(I('Rolling door','roll',R('Bukaan depan',{l:rdl,t:rdt})));
-  if(pk)O.push(I('Pintu kamar dan ruang','pkm',R('Daun 0,9 × 2,1 m',{n:pk,l:.9,t:2.1})));if(km)O.push(I('Pintu KM','pkmm',R('Unit',{n:km})));
-  if(pu+pk)O.push(I('Kunci tanam','kun',R('Tiap pintu',{n:pu+pk})),I('Engsel pintu','eng',...(pu?[R('Pintu utama',{n:6*pu})]:[]),...(pk?[R('3 buah tiap pintu',{n:`3*${pk}`})]:[])));
-  O.push(I('Jendela kaca rangka aluminium','jdl',R('1,2 × 1,4 m',{n:J,l:1.2,t:1.4})),I('Engsel jendela','ejd',R('2 daun, 2 engsel',{n:`4*${J}`})),I('Kait angin','kait',R('2 buah tiap jendela',{n:`2*${J}`})));
+     lsp,I('Talang horizontal','tal',R('Sisi datar atap',{n:mi?1:2,...sm(Math.max(P,L)+1.6)}))]]);
+  const bn=(k,it,f)=>H(k,it,{g:'n',f}),O=[I('Kusen pintu dan jendela','kus',...(pu?[bn('Pintu utama, 2 tiang dan ambang',Pu,'2*2,2+1,6')]:[]),...(pk?[bn('Pintu kamar/ruang, 2 tiang dan ambang',Pk,'2*2,1+0,9')]:[]),bn('Jendela, 2 ambang dan 3 tiang',Jd,'2*1,2+3*1,4'))];
+  O.push(...[Pu,Ro,Pk,Pm].filter(Boolean));
+  if(pu+pk)O.push(I('Kunci tanam','kun',...(pu?[bn('Pintu utama',Pu)]:[]),...(pk?[bn('Pintu kamar/ruang',Pk)]:[])),I('Engsel pintu','eng',...(pu?[bn('6 buah tiap pintu utama',Pu,6)]:[]),...(pk?[bn('3 buah tiap pintu',Pk,3)]:[])));
+  O.push(Jd,I('Engsel jendela','ejd',bn('2 daun, 2 engsel',Jd,4)),I('Kait angin','kait',bn('2 buah tiap jendela',Jd,2)));
   D.push(['Pekerjaan pintu dan jendela',O]);
-  const gr=Math.ceil(km/5),u1=(k,n)=>R(k,{n}),pp=(k,n,p)=>R(k,{n,p});
-  if(km)D.push(['Pekerjaan sanitasi dan plambing',[I('Kloset','klo',u1('Tiap KM',km)),I('Shower set','shw',u1('Tiap KM',km)),I('Kran air ½ inci','krn',u1('Tiap KM',km),u1('Dapur dan halaman',2)),I('Floor drain','fd',u1('Tiap KM',km)),
-    I('Wastafel','wst',u1('Per lantai',n)),I('Pipa air bersih ½ inci','pa',pp('Cabang tiap KM',km,8),pp('Pipa utama',1,`${N(P)}+${N(L)}+${N(n*h)}`)),I('Pipa air kotor 4 inci','pk',pp('Cabang tiap KM',km,3),pp('Ke septic tank',1,`${N(P)}+${N(n*h)}`)),I('Pipa air bekas 3 inci','pb',pp('Cabang tiap KM',km,4),pp('Ke resapan',1,`${N(P)}+${N(n*h)}`)),
+  const klo=km&&I('Kloset','klo',R('Tiap KM',{n:km})),gr=Math.ceil(km/5),u1=(k,n)=>R(k,{n}),pp=(k,n,p)=>R(k,{n,p});
+  if(km)D.push(['Pekerjaan sanitasi dan plambing',[klo,I('Shower set','shw',H('Tiap kloset',klo)),I('Kran air ½ inci','krn',H('Tiap kloset',klo),u1('Dapur dan halaman',2)),I('Floor drain','fd',H('Tiap kloset',klo)),
+    I('Wastafel','wst',u1('Per lantai',n)),I('Pipa air bersih ½ inci','pa',H('Cabang 8 m tiap kloset',klo,{f:8}),pp('Pipa utama',1,`${N(P)}+${N(L)}+${N(n*h)}`)),I('Pipa air kotor 4 inci','pk',H('Cabang 3 m tiap kloset',klo,{f:3}),pp('Ke septic tank',1,`${N(P)}+${N(n*h)}`)),I('Pipa air bekas 3 inci','pb',H('Cabang 4 m tiap kloset',klo,{f:4}),pp('Ke resapan',1,`${N(P)}+${N(n*h)}`)),
     I('Septic tank biofilter','sep',u1('1 unit per 5 KM',gr)),I('Sumur resapan','res',u1('Unit',gr)),I('Tandon air','tdn',u1('1 unit per 5 KM',gr)),I('Pompa air','pmp',u1('Unit',1))]]);
   const tl=gud?Math.ceil(LK/25):kt+km+5*n+2*Math.max(0,n-1),sk2=gud?6:`${kt}*2+4*${n}`;
-  D.push(['Pekerjaan listrik',[I('Instalasi titik lampu','ilp',u1(gud?'1 titik per 25 m²':'Kamar, KM, ruang bersama, teras',tl)),I('Lampu LED','lmp',u1('Tiap titik',tl)),I('Saklar','skl',u1('6 dari 10 titik lampu',Math.ceil(tl*.6))),I('Instalasi stop kontak','isk',u1(gud?'Dinding':'2 per kamar, 4 per lantai',sk2)),I('Stop kontak','stk',u1('Tiap titik',sk2)),I('Box MCB','mcb',u1('Per lantai',n)),I('Grounding','gnd',u1('Unit',1))]]);
-  const jn=R('Jendela',{n:J,l:1.2,t:1.4},1);
-  D.push(['Pekerjaan pengecatan',[I('Cat dinding luar','cl',...luar(n),jn,...(pu?[R('Pintu utama',{l:1.6,t:2.2},1)]:[])),
-    I('Cat dinding dalam','cd',...luar(n,'Sisi dalam dinding luar'),...(g.di?[R('Dinding dalam dua sisi',{n:2*n,p:g.di,t:hw})]:[]),{...jn},...(pk?[R('Pintu dua sisi',{n:2*pk,l:.9,t:2.1},1)]:[])),
-    ...(!gud?[I('Cat plafon','cp',R('Luas plafon',{...lt0,n}))]:[]),...(dak?[]:[I('Cat lisplank','cls',...ls({t:.2}))])]]);
+  const ilp=I('Instalasi titik lampu','ilp',u1(gud?'1 titik per 25 m²':'Kamar, KM, ruang bersama, teras',tl)),isk=I('Instalasi stop kontak','isk',u1(gud?'Dinding':'2 per kamar, 4 per lantai',sk2));
+  D.push(['Pekerjaan listrik',[ilp,I('Lampu LED','lmp',H('Tiap titik lampu',ilp)),I('Saklar','skl',u1('6 dari 10 titik lampu',Math.ceil(tl*.6))),isk,I('Stop kontak','stk',H('Tiap titik stop kontak',isk)),I('Box MCB','mcb',u1('Per lantai',n)),I('Grounding','gnd',u1('Unit',1))]]);
+  const cl=I('Cat dinding luar','cl',...luar(n),H('Jendela',Jd,{},1),...(Pu?[H('Pintu utama',Pu,{},1)]:[]),...(Ro?[H('Rolling door',Ro,{},1)]:[]));
+  D.push(['Pekerjaan pengecatan',[cl,I('Cat dinding dalam','cd',...ac.map((a,i)=>H('Acian dinding'+lt(i),a)),H('Cat dinding luar',cl,{},1)),
+    ...(!gud?[I('Cat plafon','cp',H('Penutup plafon',plf))]:[]),...(dak?[]:[I('Cat lisplank','cls',H('Lebar 20 cm',lsp,{f:.2}))])]]);
   D.push(['Pekerjaan akhir',[I('Pembersihan akhir dan serah terima','akhir',R('Luas bangunan',{...lt0,n}))]]);
   /* waktu: [mulai, lama] sebagai bagian dari durasi */
   const T={'Pekerjaan persiapan':[0,.1],'Pekerjaan tanah dan pondasi':[.04,.18],'Pekerjaan struktur beton':[.14,.38],'Pekerjaan dinding':[.34,.36],'Pekerjaan atap':[.5,.18],'Pekerjaan pintu dan jendela':[.6,.25],'Pekerjaan sanitasi dan plambing':[.5,.35],'Pekerjaan listrik':[.5,.38],'Pekerjaan plafon':[.64,.2],'Pekerjaan lantai':[.66,.24],'Pekerjaan pengecatan':[.76,.2],'Pekerjaan akhir':[.95,.05]};
@@ -232,7 +255,7 @@ const baruDari=it=>{if(it.a==='D.15'){const n=it.n.toLowerCase();return C_(/tela
 /* analisa lama yang tetap ditawarkan karena tidak ada di SE 47/2026 */
 const LUAR=['A.04','A.05','J.10','N.01','G.04','I.02','I.03'];
 const durasi=q=>Math.max(8,Math.min(60,Math.round(9+q.P*q.L*q.n*.05+q.n*2)));
-function proyek(nama,q,o={}){const D=q?rancang(q):[];return{id:uid(),v:5,nama,lokasi:'',pemilik:'',tahun:String(new Date().getFullYear()),penyusun:'',periksa:'',setuju:'',upd:Date.now(),
+function proyek(nama,q,o={}){const D=q?rancang(q):[];return{id:uid(),v:6,kt:1,nama,lokasi:'',pemilik:'',tahun:String(new Date().getFullYear()),penyusun:'',periksa:'',setuju:'',upd:Date.now(),
   set:{buk:10,ppn:11,smkk:!q?.int,fu:1,fb:1,fa:1,bh:1,bt:1000},q:clone(q),hg:{},res:{},ah:{},real:{},
   smkk:SMKK.map((n,i)=>({n,u:['set','kali','set','ls','OB','set','ls','OJ','ls'][i],v:[1,2,10,1,0,1,1,0,1][i],h:[500000,350000,375000,2500000,5500000,850000,600000,750000,1500000][i]})),
   divs:D,besi:D.besi||[],...o}}

@@ -143,14 +143,16 @@ function rancangI(q){const z=v=>v===undefined||v===''?'':typeof v==='number'?nx(
   if(q.trip&&total)taruh('siap',{id:'siap.mob',n:'Mobilisasi dan demobilisasi',a:'IN.9.01',pr:'u',vol:[R('Angkut material dan furnitur',{n:q.trip})]});if(q.air)taruh('siap',{id:'siap.air',n:'Air kerja dan listrik kerja',a:'A.04',pr:'u',vol:[R('Selama pelaksanaan',{n:Math.max(1,Math.round(q.dur/4.3))})]});
   const F={};
   q.R.forEach(r=>{const{P,L,T}=r,w=r.w,ru=r.id,N=nmR(r);
-    const A=(k,...vol)=>{vol=vol.filter(Boolean);if(!w[k]||!vol.length)return;const id=k+'.'+w[k],it=ada[id]??=taruh(PKI[k][1],{id,n:nm(k,w[k]),a:w[k],pr:k,vol:[]});it.vol.push(...vol)},V=(t,o,m)=>R(N+(t?', '+t:''),{...o,ru},m),luas=()=>V('',{p:P,l:L}),kel=(o={})=>V('keliling',{n:2,p:P,x:L,...o});
-    A('bl',luas());A('bp',luas());A('lt',luas());A('pn',kel(),r.pt&&V('pintu',{n:r.pt,p:r.pl},1));
+    const A=(k,...vol)=>{vol=vol.filter(Boolean);if(!w[k]||!vol.length)return;const id=k+'.'+w[k],it=ada[id]??=taruh(PKI[k][1],{id,n:nm(k,w[k]),a:w[k],pr:k,vol:[]});it.vol.push(...vol)},V=(t,o,m)=>R(N+(t?', '+t:''),{...o,ru},m),
+      /* baris terhubung ke pekerjaan k di ruangan yang sama */
+      H=(t,k,o={},m)=>({k:N+(t?', '+t:''),iv:k+'.'+w[k],g:o.g||'',f:z(o.f),ru,...(m?{m:1}:{})}),luas=()=>V('',{p:P,l:L}),kel=(o={})=>V('keliling',{n:2,p:P,x:L,...o});
+    A('bl',luas());A('bp',luas());A('lt',luas());const pd=w.pd&&r.pt;A('pn',kel(),r.pt&&(w.pd?H('pintu','pd',{g:'n',f:r.pl},1):V('pintu',{n:r.pt,p:r.pl},1)));
     const tk=w.kd?Math.min(r.tk,T):0,penuh=tk>=T-.01,tp=Math.min(2.1,T),td=Math.min(tk,tp),jen=r.jd?{n:r.jd,l:r.jl,t:Math.min(r.jt,T)}:0;
-    if(!penuh)A('dd',kel({t:T}),r.pt&&V('pintu',{n:r.pt,l:r.pl,t:tp},1),jen&&V('jendela',jen,1),tk&&V('bidang keramik',{n:2,p:P,x:L,t:tk},1),tk&&r.pt&&V('pintu pada bidang keramik',{n:r.pt,l:r.pl,t:td}));
+    if(!penuh)A('dd',kel({t:T}),r.pt&&V('pintu',{n:r.pt,l:r.pl,t:tp},1),jen&&V('jendela',jen,1),tk&&H('bidang keramik','kd',{},1));
     A('kd',kel({t:tk}),r.pt&&V('pintu',{n:r.pt,l:r.pl,t:td},1),penuh&&jen&&V('jendela',jen,1));
-    if(w.pd&&r.pt){A('pd',V('daun pintu',{n:r.pt,l:r.pl,t:tp}));A('ks',V('kusen',{n:r.pt,p:`2*${nx(tp)}+${nx(r.pl)}`}));A('en',V('3 buah tiap pintu',{n:3*r.pt}));A('ku',V('tiap pintu',{n:r.pt}))}
-    if(w.pl)A('rp',luas());A('pl',luas());A('ls',kel());A('cp',luas());
-    const u=(k,n)=>n&&A(k,V('',{n}));u('il',r.tl);u('lp',r.tl);u('sl',r.sk);u('ik',r.ss);u('st',r.ss);if(r.ab)A('ab',V('',{p:r.ab}));if(r.ak)A('ak',V('',{p:r.ak}));
+    if(pd){A('pd',V('daun pintu',{n:r.pt,l:r.pl,t:tp}));A('ks',H('2 tiang dan ambang tiap pintu','pd',{g:'n',f:`2*${nx(tp)}+${nx(r.pl)}`}));A('en',H('3 buah tiap pintu','pd',{g:'n',f:3}));A('ku',H('tiap pintu','pd',{g:'n'}))}
+    if(w.pl)A('rp',luas());A('pl',w.rp?H('','rp'):luas());A('ls',kel());A('cp',w.pl?H('','pl'):luas());
+    const u=(k,n)=>n&&A(k,V('',{n}));u('il',r.tl);if(r.tl)A('lp',w.il?H('tiap titik','il'):V('',{n:r.tl}));u('sl',r.sk);u('ik',r.ss);if(r.ss)A('st',w.ik?H('tiap titik','ik'):V('',{n:r.ss}));if(r.ab)A('ab',V('',{p:r.ab}));if(r.ak)A('ak',V('',{p:r.ak}));
     r.f.forEach(f=>{const a=f.a&&(AH[f.a]||AHP[f.a]),s=satuF(f.a?a?.u:f.u),g=kelF(f),it={id:r.id+'.f.'+f.id,n:(f.n||PDK[f.a]?.n||'Furnitur')+(g==='int'?'':', '+N),a:f.a,pr:'f',...(f.a?{}:{u:f.u,h:f.h}),vol:[R(s===2?'Panjang × tinggi':s===1?'Panjang':'Jumlah',{n:f.j,...(s?{p:f.p}:{}),...(s===2?{t:f.t}:{}),ru})]};
       if(g==='int')(F[r.id]??=[]).push(it);else taruh(g,it)})});
   if(q.akhir&&total)taruh('akhir',{id:'akhir.b',n:'Pembersihan akhir dan serah terima',a:'N.01',pr:'z',vol:q.R.map(r=>R(nmR(r),{p:r.P,l:r.L}))});
@@ -158,7 +160,7 @@ function rancangI(q){const z=v=>v===undefined||v===''?'':typeof v==='number'?nx(
   for(const k of UKI)if(k==='int')q.R.forEach(r=>{if(F[r.id])jw({id:'r.'+r.id,n:'Pekerjaan interior '+nmR(r),items:F[r.id]},KI.int[2]+.15*i++/n,.4)});else if(D[k])jw(D[k],KI[k][2],KI[k][3]);
   H.besi=[];return H}
 /* biaya satu ruangan: bagian tiap uraian menurut volume ruangan itu */
-function biayaR(divs,c){const B={};let sisa=0;divs.forEach((d,i)=>d.items.forEach((it,j)=>{const z=c.divs[i].items[j],v={};let t=0;it.vol.forEach(r=>{const x=rowVal(r).v;t+=x;if(r.ru)v[r.ru]=(v[r.ru]||0)+x});let pakai=0;for(const k in v){const s=t?z.j*v[k]/t:0;B[k]=(B[k]||0)+s;pakai+=s}sisa+=z.j-pakai}));return{B,sisa}}
+function biayaR(divs,c){const dulu=CTX;pakai({divs,besi:[],ah:AHP});const B={};let sisa=0;divs.forEach((d,i)=>d.items.forEach((it,j)=>{const z=c.divs[i].items[j],v={};let t=0;it.vol.forEach(r=>{const x=rowVal(r).v;t+=x;if(r.ru)v[r.ru]=(v[r.ru]||0)+x});let jm=0;for(const k in v){const s=t?z.j*v[k]/t:0;B[k]=(B[k]||0)+s;jm+=s}sisa+=z.j-jm}));if(dulu)pakai(dulu);return{B,sisa}}
 /* susun ulang RAB dari ruangan ; jadwal yang sudah diatur tetap selama durasinya sama */
 function susunI(p,dur){const lama={};if(dur===p.q.dur)p.divs.forEach(d=>lama[d.id]=d);const D=rancangI(p.q);D.forEach(d=>{const l=lama[d.id];if(l&&D.length===p.divs.length){d.s=l.s;d.w=l.w}});p.divs=D;p.besi=[]}
 
@@ -237,10 +239,11 @@ function halMulai(){const K=[['fis','Isi ukuran bangunan. Pondasi, struktur, pem
   L=terkunci()?[]:Object.values(S.P).filter(p=>!p.contoh).sort((a,b)=>b.upd-a.upd).slice(0,5);
   return`<section class="bk"><h1>Mau menghitung apa?</h1><p>Pilih salah satu untuk mulai menyusun RAB. Anda bisa berpindah kapan saja, proyeknya tersimpan terpisah.</p></section>
   <section class="pl2">${K.map(([k,d])=>`<button type="button" data-act="mode" data-a="${k}"><img src="${GBR[k][2]}" width="${GBR[k][0]}" height="${GBR[k][1]}" alt="" decoding="async"><span><b>${judulM[k]}</b><span class="d">${d}</span><span class="g">Mulai menghitung</span></span></button>`).join('')}</section>
+  <section style="padding-top:38px"><h2>Mulai dari template</h2><p class="mut" style="margin:6px 0 14px">Uraian pekerjaan dan volumenya langsung tersusun, dari persiapan sampai pembersihan akhir. Ukuran dan isinya tetap bisa diubah.</p><div class="tp3">${['r1','r2'].map(k=>{const[n,d,q]=TPL[k],l=q.P*q.L*q.n;return`<button type="button" data-act="tplB" data-a="${k}"><b>${n}</b><span class="u">${nx(q.P)} × ${nx(q.L)} m${q.n>1?' tiap lantai':''}, luas ${nf(l)} m²</span><span>${d}</span><span class="g">Pakai template</span></button>`}).join('')}</div></section>
   ${L.length?`<section style="padding-top:38px"><h2 style="margin-bottom:8px">Lanjutkan proyek</h2>${L.map(p=>`<button type="button" class="lj" data-act="lanjut" data-a="${h(p.id)}"><span><b>${h(p.nama)}</b><br><span class="mut">Diubah ${new Date(p.upd).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</span></span><span class="tag K">${MD[modeP(p)]}</span><b>${rp(calc(p).bulat)}</b></button>`).join('')}</section>`:''}
   <section style="padding:38px 0 10px"><div class="fk4">${[[nf(jumlahB('CK')+jumlahB('BM'))+' analisa','AHSP Cipta Karya dan Bina Marga dari SE DJBK 47/2026'],[nf(jumlahB('IN'))+' AHSP Interior','Kitchen set, lemari, panel dinding, lantai, sampai gorden'],['Excel berumus dan PDF','Rekap, rincian, volume, AHSP, dan harga siap dicetak'],['Harga daerah Anda','Upah, bahan, alat, dan koefisien bisa disesuaikan']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div></section>`}
 /* pilihan yang diambil sebelum masuk, dijalankan setelah masuk */
-const simpanMau=m=>{try{m?sessionStorage.setItem('rab.mau',m):sessionStorage.removeItem('rab.mau')}catch{}},bacaMau=()=>{try{const m=sessionStorage.getItem('rab.mau');return MD[m]?m:''}catch{return''}};
+const simpanMau=m=>{try{m?sessionStorage.setItem('rab.mau',m):sessionStorage.removeItem('rab.mau')}catch{}},bacaMau=()=>{try{const m=sessionStorage.getItem('rab.mau')||'';return MD[m]||/^t:/.test(m)&&TPL[m.slice(2)]?m:''}catch{return''}};
 const simpanMode=()=>{try{S.m?sessionStorage.setItem('rab.hitung',S.m):sessionStorage.removeItem('rab.hitung')}catch{}},bacaMode=()=>{try{const m=sessionStorage.getItem('rab.hitung');return MD[m]?m:''}catch{return''}};
 const contohI=()=>proyek('Interior rumah tinggal (contoh)',contohQ(),{contoh:true,lokasi:'Morowali, Sulawesi Tengah'}),contohM=m=>m==='int'?contohI():contoh();
 /* proyek terakhir untuk jenis perhitungan ini ; kalau belum ada, pakai contoh */

@@ -52,7 +52,7 @@ function gantiAkun(s){
   if(!Object.keys(S.P).length){const c=contoh();S.P[c.id]=c}
   pilih(S.P[d.cur]?d.cur:Object.values(S.P).sort((a,b)=>b.upd-a.upd)[0].id);simpanLokal();
   if(tamu.length){try{localStorage.removeItem('rab.v1')}catch{}toast(`${tamu.length} proyek di browser ini dipindahkan ke akun Anda`)}
-  sambung();render(1);if(baru&&AK.mode!=='sandi'){const mau=bacaMau();simpanMau('');if(mau)masukMode(mau);ke(mau?'otomatis':'mulai');scrollTo(0,0);render(1);if(!tamu.length)toast((AK.konf?'Email dikonfirmasi':'Anda sudah masuk')+(mau?'. '+judulM[mau]+' siap dipakai.':'. Pilih jenis perhitungan untuk mulai.'))}AK.konf=0}
+  sambung();render(1);if(baru&&AK.mode!=='sandi'){const mau=bacaMau();simpanMau('');if(mau.startsWith('t:')){buatT(mau.slice(2));return}if(mau)masukMode(mau);ke(mau?'otomatis':'mulai');scrollTo(0,0);render(1);if(!tamu.length)toast((AK.konf?'Email dikonfirmasi':'Anda sudah masuk')+(mau?'. '+judulM[mau]+' siap dipakai.':'. Pilih jenis perhitungan untuk mulai.'))}AK.konf=0}
 /* koleksi proyek dengan bentuk yang sama seperti penyimpanan di Claude */
 const galat=e=>{const x=new Error(e.message);x.code=/batas_proyek/.test(e.message)?'quota_exceeded':e.code==='23514'?'invalid_argument':e.code;return x};
 const kolAkun=uid=>{const T=()=>AK.sb.from('proyek');return{
