@@ -179,10 +179,10 @@ function rancang(q){if(q.int)return rancangI(q);
     psr=I('Urugan pasir bawah pondasi','pasir',...jalur('Jalur pondasi',{l:.7,b:.05}),...(kombi?[R('Bawah telapak',{n:g.K,p:fa('0,2'),l:fa('0,2'),b:.05})]:[])),
     aan=I('Pasangan batu kosong (aanstamping)','aanst',...jalur('Jalur pondasi',{l:.7,b:.15})),pnd=I('Pondasi batu belah','pond',...jalur('Trapesium atas 0,3 bawah 0,6',{l:'(0,3+0,6)/2',t:.6})),
     kbl=I('Urugan kembali bekas galian','kembali',H('Galian jalur pondasi',gal1),...(kombi?[H('Galian telapak',gal2)]:[]),H('Pasir urug',psr,{},1),H('Aanstamping',aan,{},1),H('Pondasi batu belah',pnd,{},1)),
-    tnh=I('Urugan tanah peninggian lantai','tanah',R('Luas lantai dasar',{...lt0,b:.2}));
+    tnh=I('Urugan tanah peninggian lantai','tanah'),psl=I('Urugan pasir bawah lantai','pasir');
   D.push(['Pekerjaan tanah dan pondasi',[gal1,...(kombi?[gal2]:[]),psr,aan,pnd,kbl,tnh,
     I('Pemadatan tanah urugan','padat',H('Urugan tanah',tnh)),
-    I('Urugan pasir bawah lantai','pasir',R('Luas lantai dasar',{...lt0,b:.05}))]]);
+    psl]]);
   /* ib: uraian beton yang volumenya dipakai ; el: baris elemen di Pembesian */
   const E=[],BE=[],besi=(nm,ib,n,el,plat)=>{const e={id:uid(),n,R:el},x=elemenBesi(e),k=['S','P'].filter(c=>x[c]>0);BE.push(e);k.forEach(c=>E.push(I(`Tulangan ${nm}${k.length>1?c==='P'?' < 12 mm':' ≥ 12 mm':''}`,(plat?'s':'t')+c,{k:ib.n,vi:ib.id,vb:'',e:e.id,c:k.length>1?c:''})))};
   const tb=o=>{E.push(o);return o},bl=o=>({k:'',a:'',d:'',j:'',db:'',pb:'',jb:'',...o}),bgl=(b,t)=>`((${b}-0,04)+(${t}-0,04))*2+0,03*2`;
@@ -219,8 +219,12 @@ function rancang(q){if(q.int)return rancangI(q);
   const kdd=km&&I('Keramik dinding KM tinggi 1,8 m','kdd',R('Keliling KM 1,5 × 2 m',{n:km,p:7,t:1.8}),H('Pintu KM 0,7 × 1,8 m',Pm,{g:'n',f:'0,7*1,8'},1)),dd=each(i=>I('Pasangan dinding'+lt(i),'ddg',...wall(i))),ps=each(i=>I('Plesteran dinding'+lt(i),'plst',H('Dua sisi dinding',dd[i],{f:2}))),ac=each(i=>I('Acian dinding'+lt(i),'aci',H('Plesteran',ps[i]),...(pj(i).km?[H('Keramik dinding KM',kdd,{f:B_(pj(i).km,km)},1)]:[])));
   D.push(['Pekerjaan dinding',[...dd,...ps,...ac,...(kdd?[kdd]:[])]]);
   const ltk=km&&I('Lantai KM antislip','ltk',R('KM 1,5 × 2 m',{n:km,p:1.5,l:2}));
-  D.push(['Pekerjaan lantai',[I('Rabat beton lantai dasar 5 cm','lk',R('Luas lantai dasar',{...lt0,b:.05})),
-    ...(gud?[]:[...each(i=>I('Penutup lantai'+lt(i),'lt',R('Luas lantai',lt0),...(pj(i).km?[H('Lantai KM',ltk,{f:B_(pj(i).km,km)},1)]:[]),...(i?[R('Lubang tangga',{p:3,l:2},1)]:[]))),
+  const ltp=gud?[]:each(i=>I('Penutup lantai'+lt(i),'lt',R('Luas lantai',lt0),...(pj(i).km?[H('Lantai KM',ltk,{f:B_(pj(i).km,km)},1)]:[]),...(i?[R('Lubang tangga',{p:3,l:2},1)]:[])));
+  /* lapisan di bawah lantai dasar mengikuti luas finishing lantai dasar: penutup lantai dan lantai KM di lantai dasar.
+     Gudang tanpa penutup lantai: rabat itulah finishingnya */
+  const rab=I('Rabat beton lantai dasar 5 cm','lk',...(gud?[R('Luas lantai dasar',{...lt0,b:.05})]:[])),bawah=(t,b)=>gud?[H('Luas rabat',rab,{g:'ls',f:b})]:[H('Penutup lantai dasar',ltp[0],{f:b}),...(pj(0).km?[H('Lantai KM lantai dasar',ltk,{f:B_(pj(0).km,km,b)})]:[])];
+  tnh.vol.push(...bawah(0,'0,2'));psl.vol.push(...bawah(0,'0,05'));if(!gud)rab.vol.push(...bawah(0,'0,05'));
+  D.push(['Pekerjaan lantai',[rab,...(gud?[]:[...ltp,
     ...(km?[ltk]:[]),I('Plint lantai','plint',R('Keliling ruang',{n,p:r2(g.ext+2*g.di)}),...(pk?[H('Pintu kamar/ruang, dua sisi',Pk,{g:'n',f:'2*0,9'},1)]:[]),...(km?[H('Pintu KM',Pm,{g:'n',f:'0,7'},1)]:[]))])]]);
   const rpl=I('Rangka plafon','rpl',R('Luas plafon',{...lt0,n})),plf=I('Penutup plafon','plf',H('Rangka plafon',rpl));
   if(!gud)D.push(['Pekerjaan plafon',[rpl,plf,I('List plafon','lis',R('Keliling ruang',{n,p:r2(g.ext+2*g.di)}))]]);
